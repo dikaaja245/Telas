@@ -28,6 +28,12 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
+        // Cek apakah data identitas sudah lengkap
+        $user = Auth::user();
+        if (empty($user->identifier_number) || empty($user->kelas) || empty($user->jurusan)) {
+            return redirect()->route('profile.identity.edit');
+        }
+
         return redirect()->intended(route('dashboard', absolute: false));
     }
 
