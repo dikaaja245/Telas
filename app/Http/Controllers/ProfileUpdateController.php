@@ -27,6 +27,6 @@ class ProfileUpdateController extends Controller
             'jurusan' => $request->jurusan,
         ]);
 
-        return back()->with('status', 'profile-updated');
+        return redirect()->route('dashboard')->with('status', 'profile-updated');
     }
 }
