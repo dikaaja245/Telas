@@ -24,8 +24,8 @@
             <div class="bg-white/80 backdrop-blur-xl rounded-3xl p-8 border border-white/80 shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
                 <div>
                     <span class="bg-indigo-50 text-indigo-600 border border-indigo-100 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">TELAS Smart Inventory</span>
-                    <h3 class="text-3xl font-black text-gray-900 mt-2">Katalog Perangkat & Seri</h3>
-                    <p class="text-gray-500 text-sm mt-1">Pilih kategori untuk melihat pilihan merk, seri, dan ketersediaan unit.</p>
+                    <h3 class="text-3xl font-black text-gray-900 mt-2">Daftar Inventaris</h3>
+                    <p class="text-gray-500 text-sm mt-1">Pilih kategori untuk melihat peralatan, kondisi, dan stok tersedia.</p>
                 </div>
                 <div class="bg-white backdrop-blur-md px-5 py-3 rounded-2xl border border-gray-200/80 shadow-sm flex items-center space-x-4">
                     @if(auth()->check())
@@ -33,7 +33,7 @@
                             {{ substr(auth()->user()->name, 0, 1) }}
                         </div>
                         <div>
-                            <div class="text-[10px] uppercase tracking-wider text-gray-400 font-bold">Peminjam Aktif</div>
+                            <div class="text-[10px] uppercase tracking-wider text-gray-400 font-bold">User</div>
                             <div class="text-sm font-black text-gray-900">{{ auth()->user()->name }}</div>
                         </div>
                     @else
@@ -51,7 +51,7 @@
                     @if($category->assets->isNotEmpty())
                         <div class="bg-white/80 backdrop-blur-md rounded-3xl border border-gray-200/80 shadow-xl overflow-hidden transition-all duration-300" x-data="{ open: false }">
                             
-                            <!-- Tombol Kategori (Dipencet Muncul Pilihan & Seri) -->
+                            <!-- Tombol Kategori -->
                             <button @click="open = !open" class="w-full p-6 text-left flex justify-between items-center hover:bg-indigo-50/30 transition cursor-pointer">
                                 <div class="flex items-center space-x-4">
                                     <div class="w-14 h-14 rounded-2xl bg-indigo-50 border border-indigo-100 text-indigo-600 flex items-center justify-center text-2xl shadow-inner">
@@ -63,12 +63,12 @@
                                     </div>
                                     <div>
                                         <h4 class="text-xl font-black text-gray-900 tracking-wide">{{ $category->name }}</h4>
-                                        <p class="text-xs text-gray-500 mt-0.5">Klik untuk melihat pilihan merk & seri — <span class="text-indigo-600 font-bold">{{ $category->assets->sum('available_stock') }} Unit Ready</span></p>
+                                        <p class="text-xs text-gray-500 mt-0.5">Tersedia: <span class="text-indigo-600 font-bold">{{ $category->assets->sum('available_stock') }} Unit</span></p>
                                     </div>
                                 </div>
                                 <div class="flex items-center space-x-3">
                                     <span class="bg-indigo-50 text-indigo-700 border border-indigo-100 text-xs font-bold px-3 py-1.5 rounded-xl">
-                                        {{ $category->assets->count() }} Pilihan Seri
+                                        {{ $category->assets->count() }} Pilihan
                                     </span>
                                     <div class="w-10 h-10 rounded-xl bg-gray-50 border border-gray-200 flex items-center justify-center text-gray-600 transition-transform duration-300" :class="{ 'rotate-180': open }">
                                         ↓
@@ -76,7 +76,7 @@
                                 </div>
                             </button>
 
-                            <!-- Daftar Merk & Seri (Muncul Saat Dipencet) -->
+                            <!-- Daftar Aset -->
                             <div x-show="open" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 -translate-y-2" x-transition:enter-end="opacity-100 translate-y-0" class="p-6 pt-0 border-t border-gray-100 bg-gray-50/50 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                                 @foreach($category->assets as $asset)
                                     <div class="bg-white border border-gray-200/80 rounded-2xl p-5 flex flex-col justify-between hover:border-indigo-300 hover:shadow-md transition group">
@@ -93,11 +93,11 @@
                                                 </span>
                                             </div>
                                             <h5 class="text-base font-black text-gray-900 group-hover:text-indigo-600 transition">{{ $asset->name }}</h5>
-                                            <p class="text-xs text-gray-500 mt-1">Lokasi: <span class="text-gray-700 font-medium">{{ $asset->location }}</span></p>
+                                            <p class="text-xs text-gray-500 mt-1">Lokasi: <span class="text-gray-700 font-medium font-bold">{{ $asset->location }}</span></p>
 
                                             <div class="mt-4 bg-indigo-50/50 border border-indigo-100/60 rounded-xl p-3 flex justify-between items-center text-xs">
-                                                <span class="text-gray-600">Stok Tersedia:</span>
-                                                <span class="font-black text-indigo-600 text-sm">{{ $asset->available_stock }} <span class="text-gray-400 font-normal">/ {{ $asset->total_stock }} Unit</span></span>
+                                                <span class="text-gray-600">Stok:</span>
+                                                <span class="font-black text-indigo-600 text-sm">{{ $asset->available_stock }} <span class="text-gray-400 font-normal">/ {{ $asset->total_stock }}</span></span>
                                             </div>
                                         </div>
 
@@ -106,12 +106,12 @@
                                                 @if(auth()->user()->role === 'admin' || auth()->user()->role === 'kajur')
                                                     <div class="w-full bg-blue-50 text-blue-700 font-bold py-2.5 px-4 rounded-xl text-center text-xs flex items-center justify-center space-x-2 border border-blue-100">
                                                         <span>📦</span>
-                                                        <span>Stok Tersedia: {{ $asset->available_stock }} Unit</span>
+                                                        <span>Stok: {{ $asset->available_stock }}</span>
                                                     </div>
                                                 @else
                                                     <button x-data @click="$dispatch('open-modal', 'borrow-{{ $asset->id }}')" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 px-4 rounded-xl shadow-md shadow-indigo-100 transition text-xs flex items-center justify-center space-x-2">
                                                         <span>🚀</span>
-                                                        <span>Ajukan Peminjaman</span>
+                                                        <span>Pinjam</span>
                                                     </button>
                                                 @endif
                                             @else
@@ -122,6 +122,7 @@
                                             @endif
                                         </div>
                                     </div>
+
 
                                     <!-- Modal Form Peminjaman -->
                                     <x-modal name="borrow-{{ $asset->id }}" focusable>
