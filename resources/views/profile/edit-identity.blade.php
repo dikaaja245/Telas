@@ -20,8 +20,8 @@
                     <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
                 </div>
                 <div>
-                    <h4 class="font-bold text-sm">Identitas Belum Lengkap!</h4>
-                    <p class="text-[11px] text-amber-100 leading-tight">Lengkapi data di bawah ini untuk membuka akses Katalog Aset & Peminjaman.</p>
+                    <h4 class="font-bold text-sm">Lengkapi Identitas Anda</h4>
+                    <p class="text-[11px] text-amber-100 leading-tight">Satu langkah lagi! Isi data di bawah untuk membuka akses penuh Katalog Aset & Peminjaman.</p>
                 </div>
             </div>
         @endunless
@@ -29,14 +29,14 @@
         @if (session('status') === 'profile-updated')
             <div class="mb-4 p-3.5 bg-emerald-500 text-white rounded-2xl text-xs font-bold shadow-md flex items-center gap-2.5">
                 <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                <span>Identitas berhasil diperbarui! Akses sistem Anda sudah aktif.</span>
+                <span>Identitas berhasil disimpan! Selamat datang di sistem TELAS Sekolah.</span>
             </div>
         @endif
 
         <!-- Compact Card Container -->
         <div class="bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden p-6 sm:p-8">
             <!-- User Profile Header -->
-            <div class="bg-blue-600 -mx-6 -mt-6 sm:-mx-8 sm:-mt-8 p-6 sm:p-8 text-center text-white mb-6">
+            <div class="bg-gradient-to-r from-blue-600 to-indigo-600 -mx-6 -mt-6 sm:-mx-8 sm:-mt-8 p-6 sm:p-8 text-center text-white mb-6">
                 <div class="w-20 h-20 rounded-2xl bg-white text-blue-600 font-black text-3xl flex items-center justify-center mx-auto mb-4 shadow-lg shadow-blue-900/20">
                     @php
                         $words = explode(' ', $user->name);
@@ -48,7 +48,7 @@
                     {{ $initials }}
                 </div>
                 <h3 class="text-xl font-extrabold">{{ $user->name }}</h3>
-                <p class="text-sm text-blue-100 mt-1">Update data profil untuk keperluan administrasi peminjaman</p>
+                <p class="text-xs text-blue-100 mt-1">Verifikasi & lengkapi data profil untuk administrasi peminjaman aset sekolah</p>
             </div>
 
             <!-- Stacked Compact Form -->
