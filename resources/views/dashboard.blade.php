@@ -24,39 +24,39 @@
             @if(auth()->user()->role === 'admin' || auth()->user()->role === 'kajur')
                 <!-- Statistik Utama Admin (Modern Gradient Cards) -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                    <div class="bg-gradient-to-br from-blue-600 to-blue-800 text-white p-6 rounded-3xl shadow-lg relative overflow-hidden transform transition hover:-translate-y-1">
-                        <div class="absolute -right-4 -bottom-4 text-blue-500/20 text-8xl font-black select-none">💻</div>
+                    <div class="bg-gradient-to-br from-blue-600 to-blue-800 text-white p-6 rounded-3xl shadow-lg relative overflow-hidden transform transition hover:-translate-y-1 hover:shadow-xl">
+                        <div class="absolute -right-2 -bottom-2 text-blue-400/10 text-9xl font-black select-none">💻</div>
                         <div class="relative z-10">
-                            <p class="text-xs font-bold uppercase tracking-widest text-blue-200">Total Jenis Aset</p>
-                            <h3 class="text-4xl font-black mt-3">{{ $totalAssets ?? 0 }}</h3>
-                            <p class="text-xs text-blue-100 mt-2 bg-blue-700/50 py-1 px-2.5 rounded-lg inline-block">Laptop, Kabel, & Alat Lain</p>
+                            <p class="text-[10px] font-bold uppercase tracking-widest text-blue-100/90">Total Jenis Aset</p>
+                            <h3 class="text-4xl font-black mt-2">{{ $totalAssets ?? 0 }}</h3>
+                            <p class="text-[11px] text-white/90 mt-3 bg-blue-700/60 py-1.5 px-3 rounded-lg inline-block font-medium">Laptop, Kabel, & Alat Lain</p>
                         </div>
                     </div>
 
-                    <div class="bg-gradient-to-br from-emerald-600 to-emerald-800 text-white p-6 rounded-3xl shadow-lg relative overflow-hidden transform transition hover:-translate-y-1">
-                        <div class="absolute -right-4 -bottom-4 text-emerald-500/20 text-8xl font-black select-none">📦</div>
+                    <div class="bg-gradient-to-br from-emerald-500 to-emerald-700 text-white p-6 rounded-3xl shadow-lg relative overflow-hidden transform transition hover:-translate-y-1 hover:shadow-xl">
+                        <div class="absolute -right-2 -bottom-2 text-emerald-400/10 text-9xl font-black select-none">📦</div>
                         <div class="relative z-10">
-                            <p class="text-xs font-bold uppercase tracking-widest text-emerald-200">Stok Unit Tersedia</p>
-                            <h3 class="text-4xl font-black mt-3">{{ $availableStock ?? 0 }} <span class="text-lg font-normal text-emerald-200">/ {{ $totalStock ?? 0 }}</span></h3>
-                            <p class="text-xs text-emerald-100 mt-2 bg-emerald-700/50 py-1 px-2.5 rounded-lg inline-block">Unit Siap Pinjam</p>
+                            <p class="text-[10px] font-bold uppercase tracking-widest text-emerald-100/90">Stok Unit Tersedia</p>
+                            <h3 class="text-4xl font-black mt-2">{{ $availableStock ?? 0 }} <span class="text-base font-bold text-emerald-100/70">/ {{ $totalStock ?? 0 }}</span></h3>
+                            <p class="text-[11px] text-white/90 mt-3 bg-emerald-600/60 py-1.5 px-3 rounded-lg inline-block font-medium">Unit Siap Pinjam</p>
                         </div>
                     </div>
 
-                    <div class="bg-gradient-to-br from-amber-600 to-amber-800 text-white p-6 rounded-3xl shadow-lg relative overflow-hidden transform transition hover:-translate-y-1">
-                        <div class="absolute -right-4 -bottom-4 text-amber-500/20 text-8xl font-black select-none">⚡</div>
+                    <div class="bg-gradient-to-br from-amber-500 to-amber-700 text-white p-6 rounded-3xl shadow-lg relative overflow-hidden transform transition hover:-translate-y-1 hover:shadow-xl">
+                        <div class="absolute -right-2 -bottom-2 text-amber-400/10 text-9xl font-black select-none">⚡</div>
                         <div class="relative z-10">
-                            <p class="text-xs font-bold uppercase tracking-widest text-amber-200">Pinjaman Aktif</p>
-                            <h3 class="text-4xl font-black mt-3">{{ $activeBorrowings ?? 0 }}</h3>
-                            <p class="text-xs text-amber-100 mt-2 bg-amber-700/50 py-1 px-2.5 rounded-lg inline-block">Sedang Dipinjam</p>
+                            <p class="text-[10px] font-bold uppercase tracking-widest text-amber-100/90">Pinjaman Aktif</p>
+                            <h3 class="text-4xl font-black mt-2">{{ $activeBorrowings ?? 0 }}</h3>
+                            <p class="text-[11px] text-white/90 mt-3 bg-amber-600/60 py-1.5 px-3 rounded-lg inline-block font-medium">Sedang Dipinjam</p>
                         </div>
                     </div>
 
-                    <div class="bg-gradient-to-br from-rose-600 to-rose-800 text-white p-6 rounded-3xl shadow-lg relative overflow-hidden transform transition hover:-translate-y-1">
-                        <div class="absolute -right-4 -bottom-4 text-rose-500/20 text-8xl font-black select-none">⚠️</div>
+                    <div class="bg-gradient-to-br from-rose-500 to-rose-700 text-white p-6 rounded-3xl shadow-lg relative overflow-hidden transform transition hover:-translate-y-1 hover:shadow-xl">
+                        <div class="absolute -right-2 -bottom-2 text-rose-400/10 text-9xl font-black select-none">⚠️</div>
                         <div class="relative z-10">
-                            <p class="text-xs font-bold uppercase tracking-widest text-rose-200">Terlambat & Perbaikan</p>
-                            <h3 class="text-4xl font-black mt-3">{{ $overdueBorrowings ?? 0 }} <span class="text-lg font-normal text-rose-200">/ {{ $inMaintenance ?? 0 }}</span></h3>
-                            <p class="text-xs text-rose-100 mt-2 bg-rose-700/50 py-1 px-2.5 rounded-lg inline-block">Overdue / Maintenance</p>
+                            <p class="text-[10px] font-bold uppercase tracking-widest text-rose-100/90">Terlambat & Perbaikan</p>
+                            <h3 class="text-4xl font-black mt-2">{{ $overdueBorrowings ?? 0 }} <span class="text-base font-bold text-rose-100/70">/ {{ $inMaintenance ?? 0 }}</span></h3>
+                            <p class="text-[11px] text-white/90 mt-3 bg-rose-600/60 py-1.5 px-3 rounded-lg inline-block font-medium">Overdue / Maintenance</p>
                         </div>
                     </div>
                 </div>
