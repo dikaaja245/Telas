@@ -1,15 +1,13 @@
 <aside class="fixed inset-y-0 left-0 z-50 w-64 m-4 rounded-3xl bg-gradient-to-b from-[#1E88E5] to-[#1565C0] text-white shadow-2xl shadow-blue-500/30 transform transition-all duration-300 ease-in-out md:static md:inset-auto flex flex-col justify-between" :class="sidebarOpen ? 'translate-x-0 opacity-100' : '-translate-x-full opacity-0'">
     <div class="p-6">
         <!-- 1. Logo + Nama: TELAS SEKOLAH -->
-        <div class="flex items-center gap-3 px-2 mb-8 cursor-pointer" @click="sidebarOpen = !sidebarOpen">
-            <div class="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center border border-white/30">
-                <svg viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 text-white">
-                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
-                </svg>
+        <div class="flex items-center gap-3 px-2 mb-8 cursor-pointer group" @click="sidebarOpen = !sidebarOpen">
+            <div class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center border border-white/40 shadow-lg group-hover:scale-105 transition-transform duration-300">
+                <img src="{{ asset('images/logo-sekolah.svg') }}" alt="Logo" class="w-8 h-8 object-contain">
             </div>
             <div>
-                <h1 class="text-sm font-bold opacity-90">TELAS</h1>
-                <h2 class="text-lg font-extrabold tracking-wide">SEKOLAH</h2>
+                <h1 class="text-xs font-bold opacity-80 uppercase tracking-widest">TELAS</h1>
+                <h2 class="text-xl font-black tracking-tighter text-white">SEKOLAH</h2>
             </div>
         </div>
 

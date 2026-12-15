@@ -54,7 +54,7 @@
                            required 
                            autofocus 
                            autocomplete="username" 
-                           placeholder="nama@sekolah.sch.id" 
+                           placeholder="Masukkan Email Anda" 
                            class="w-full px-5 py-3.5 rounded-full border border-gray-300/80 bg-gray-50/50 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#0052CC] focus:bg-white focus:ring-4 focus:ring-blue-100 transition shadow-xs font-medium" />
                     <x-input-error :messages="$errors->get('email')" class="mt-1.5 ml-4" />
                 </div>

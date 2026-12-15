@@ -55,29 +55,53 @@
                                         @endforeach
                                     @endif
                                 </td>
-                                <td class="p-3 border">
+                                <td class="p-3 border" x-data="{ openModal: false }">
                                     @if(auth()->user()->role === 'admin')
-                                        <form action="{{ route('borrowings.update-status', $b->id) }}" method="POST" enctype="multipart/form-data" class="space-y-2">
-                                            @csrf @method('PATCH')
-                                            
-                                            <select name="status" class="border rounded p-1 text-xs w-full" required>
-                                                <option value="approved" @selected($b->status == 'approved')>Setujui (Approved)</option>
-                                                <option value="borrowed" @selected($b->status == 'borrowed')>Serah Terima (Borrowed)</option>
-                                                <option value="returned" @selected($b->status == 'returned')>Kembalikan (Returned)</option>
-                                                <option value="rejected" @selected($b->status == 'rejected')>Tolak (Rejected)</option>
-                                            </select>
+                                        <!-- Tombol Buka Modal -->
+                                        <button @click="openModal = true" class="bg-indigo-600 text-white px-3 py-1 rounded-lg text-xs hover:bg-indigo-700 transition">
+                                            Review
+                                        </button>
 
-                                            <select name="evidence_type" class="border rounded p-1 text-xs w-full">
-                                                <option value="handover">Tipe: Serah Terima</option>
-                                                <option value="return">Tipe: Pengembalian</option>
-                                            </select>
+                                        <!-- Overlay & Modal -->
+                                        <div x-show="openModal" class="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/50" x-cloak>
+                                            <div @click.away="openModal = false" class="bg-white rounded-2xl w-full max-w-lg p-6 shadow-2xl">
+                                                <h3 class="text-lg font-bold text-gray-800 mb-4">Verifikasi Peminjaman: {{ $b->asset->name }}</h3>
+                                                
+                                                <form action="{{ route('borrowings.update-status', $b->id) }}" method="POST" enctype="multipart/form-data" class="space-y-4">
+                                                    @csrf @method('PATCH')
+                                                    
+                                                    <div class="grid grid-cols-2 gap-4 text-sm text-gray-600 bg-gray-50 p-4 rounded-xl">
+                                                        <div><span class="block font-bold">Peminjam:</span> {{ $b->user->name }}</div>
+                                                        <div><span class="block font-bold">Jumlah:</span> {{ $b->quantity }}</div>
+                                                    </div>
 
-                                            <input type="file" name="photo" class="text-xs w-full">
-                                            
-                                            <input type="text" name="admin_note" placeholder="Catatan kondisi..." class="border rounded p-1 text-xs w-full" value="{{ $b->admin_note }}">
+                                                    <div class="space-y-1">
+                                                        <label class="block text-xs font-bold text-gray-500 uppercase">Status</label>
+                                                        <select name="status" class="border border-gray-200 rounded-xl p-2.5 w-full text-sm">
+                                                            <option value="approved" @selected($b->status == 'approved')>Setujui (Approved)</option>
+                                                            <option value="borrowed" @selected($b->status == 'borrowed')>Serah Terima (Borrowed)</option>
+                                                            <option value="returned" @selected($b->status == 'returned')>Kembalikan (Returned)</option>
+                                                            <option value="rejected" @selected($b->status == 'rejected')>Tolak (Rejected)</option>
+                                                        </select>
+                                                    </div>
 
-                                            <button type="submit" class="bg-blue-600 text-white px-3 py-1 rounded text-xs w-full hover:bg-blue-700">Update</button>
-                                        </form>
+                                                    <div class="space-y-1">
+                                                        <label class="block text-xs font-bold text-gray-500 uppercase">Foto Bukti (Jika Ada)</label>
+                                                        <input type="file" name="photo" class="text-sm w-full border rounded-xl p-2">
+                                                    </div>
+
+                                                    <div class="space-y-1">
+                                                        <label class="block text-xs font-bold text-gray-500 uppercase">Catatan Admin</label>
+                                                        <textarea name="admin_note" class="border border-gray-200 rounded-xl p-2.5 w-full text-sm" rows="3">{{ $b->admin_note }}</textarea>
+                                                    </div>
+
+                                                    <div class="flex gap-3 pt-4">
+                                                        <button type="button" @click="openModal = false" class="flex-1 px-4 py-2 bg-gray-100 text-gray-700 rounded-xl font-bold hover:bg-gray-200 transition">Batal</button>
+                                                        <button type="submit" class="flex-1 px-4 py-2 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-700 transition">Simpan Verifikasi</button>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                        </div>
                                     @else
                                         @php
                                             $isStudent = !in_array(auth()->user()->role, ['admin', 'kajur']);
@@ -92,7 +116,7 @@
                                                         @csrf
                                                         <label class="block font-bold text-gray-600">Foto Kondisi Saat Kembali</label>
                                                         <input type="file" name="return_photo" accept="image/*" required class="text-xs w-full">
-                                                        <input type="text" name="condition_note" placeholder="Catatan kondisi akhir (opsional)" class="border rounded p-2 w-full text-xs">
+                                                        <input type="text" name="condition_note" placeholder="Catatan kondisi akhir (opsional)" class="border rounded-lg p-2 w-full text-xs">
                                                         <button type="submit" class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-xs font-bold hover:bg-indigo-700">Kirim Bukti</button>
                                                     </form>
                                                 </details>

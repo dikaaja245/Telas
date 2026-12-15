@@ -41,9 +41,12 @@
                     
                     <!-- Header -->
                     <header class="w-full flex items-center justify-between mb-16">
-                        <div class="flex items-center gap-2">
-                            <span class="bg-blue-600 text-white font-extrabold px-3 py-1 rounded-lg text-sm">TELAS</span>
-                            <span class="font-bold text-gray-800 text-sm">SARPAS SEKLAH</span>
+                        <div class="flex items-center gap-3">
+                            <img src="{{ asset('images/logo-sekolah.svg') }}" alt="Logo SMK Telekomunikasi Tunas Harapan" class="w-12 h-12 object-contain drop-shadow-md">
+                            <div>
+                                <span class="block font-extrabold text-gray-900 text-sm tracking-wide">SMK TELEKOMUNIKASI</span>
+                                <span class="block text-xs font-bold text-blue-600">TUNAS HARAPAN KAB. SEMARANG</span>
+                            </div>
                         </div>
                         <div class="flex items-center gap-4">
                             @auth
