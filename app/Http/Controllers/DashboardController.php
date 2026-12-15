@@ -43,7 +43,7 @@ class DashboardController extends Controller
             $myBorrowingsCount = Borrowing::where('user_id', $user->id)->count();
             $myActiveBorrowings = Borrowing::where('user_id', $user->id)->whereIn('status', ['approved', 'borrowed'])->count();
             $myOverdueBorrowings = Borrowing::where('user_id', $user->id)->where('status', 'overdue')->count();
-            $recentBorrowings = Borrowing::with(['asset'])->where('user_id', $user->id)->latest()->take(5)->get();
+            $recentBorrowings = Borrowing::with(['user', 'asset'])->where('user_id', $user->id)->latest()->take(5)->get();
 
             return view('dashboard', compact(
                 'myBorrowingsCount',
