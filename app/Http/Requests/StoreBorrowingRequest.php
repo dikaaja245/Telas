@@ -8,7 +8,7 @@ class StoreBorrowingRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return auth()->check();
+        return auth()->check() && ! in_array(auth()->user()->role, ['admin', 'kajur']);
     }
 
     public function rules(): array
@@ -19,6 +19,7 @@ class StoreBorrowingRequest extends FormRequest
             'borrow_date' => 'required|date|after_or_equal:today',
             'return_plan_date' => 'required|date|after_or_equal:borrow_date',
             'purpose' => 'required|string|max:500',
+            'handover_photo' => 'required|image|mimes:jpeg,jpg,png|max:2048',
         ];
     }
 }

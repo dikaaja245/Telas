@@ -16,6 +16,9 @@ Route::get('/', function () {
 
 Route::get('/dashboard', [DashboardController::class, 'index'])->middleware(['auth', 'verified'])->name('dashboard');
 
+// Katalog Aset (Public - dapat diakses tanpa login)
+Route::get('/catalog', [BorrowingController::class, 'catalog'])->name('borrowings.catalog');
+
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
@@ -25,10 +28,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile/identity', [ProfileUpdateController::class, 'edit'])->name('profile.identity.edit');
     Route::patch('/profile/identity', [ProfileUpdateController::class, 'update'])->name('profile.identity.update');
 
-    // Katalog & Peminjaman
-    Route::get('/catalog', [BorrowingController::class, 'catalog'])->name('borrowings.catalog');
+    // Peminjaman
     Route::post('/borrowings', [BorrowingController::class, 'store'])->name('borrowings.store');
     Route::get('/borrowings', [BorrowingController::class, 'index'])->name('borrowings.index');
+    Route::post('/borrowings/{borrowing}/return', [BorrowingController::class, 'submitReturn'])->name('borrowings.return');
 
     // Admin & Kajur Routes
     Route::resource('admin/assets', AssetController::class)->names('admin.assets');

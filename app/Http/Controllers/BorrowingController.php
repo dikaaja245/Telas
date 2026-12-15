@@ -39,6 +39,11 @@ class BorrowingController extends Controller
 
     public function store(StoreBorrowingRequest $request)
     {
+        $user = auth()->user();
+        if ($user && $user->role === 'admin') {
+            return back()->withErrors(['error' => 'Admin tidak dapat mengajukan peminjaman aset.']);
+        }
+
         $asset = Asset::findOrFail($request->asset_id);
 
         if ($request->quantity > $asset->available_stock) {
@@ -46,7 +51,7 @@ class BorrowingController extends Controller
         }
 
         DB::transaction(function () use ($request, $asset) {
-            Borrowing::create([
+            $borrowing = Borrowing::create([
                 'user_id' => auth()->id(),
                 'asset_id' => $asset->id,
                 'quantity' => $request->quantity,
@@ -55,9 +60,56 @@ class BorrowingController extends Controller
                 'purpose' => $request->purpose,
                 'status' => 'pending',
             ]);
+
+            if ($request->hasFile('handover_photo')) {
+                $path = $request->file('handover_photo')->store('evidences', 'public');
+                BorrowingEvidence::create([
+                    'borrowing_id' => $borrowing->id,
+                    'type' => 'handover',
+                    'photo_path' => $path,
+                    'condition_note' => 'Bukti foto kondisi awal saat pengajuan',
+                ]);
+            }
         });
 
         return redirect()->route('borrowings.index')->with('success', 'Pengajuan peminjaman berhasil dikirim. Menunggu persetujuan Admin.');
+    }
+
+    public function submitReturn(Request $request, Borrowing $borrowing)
+    {
+        $user = auth()->user();
+        if ($user->role === 'admin' || $user->role === 'kajur') {
+            return back()->withErrors(['error' => 'Anda tidak dapat melakukan pengembalian aset.']);
+        }
+        if ($user->id !== $borrowing->user_id) {
+            abort(403, 'Anda tidak berwenang untuk pengembalian aset ini.');
+        }
+        if (! in_array($borrowing->status, ['approved', 'borrowed', 'overdue'])) {
+            return back()->withErrors(['error' => 'Aset belum bisa dikembalikan saat ini.']);
+        }
+
+        $request->validate([
+            'return_photo' => 'required|image|mimes:jpeg,jpg,png|max:2048',
+            'condition_note' => 'nullable|string|max:255',
+        ]);
+
+        DB::transaction(function () use ($request, $borrowing) {
+            $path = $request->file('return_photo')->store('evidences', 'public');
+            BorrowingEvidence::create([
+                'borrowing_id' => $borrowing->id,
+                'type' => 'return',
+                'photo_path' => $path,
+                'condition_note' => $request->condition_note,
+            ]);
+
+            $borrowing->asset->increment('available_stock', $borrowing->quantity);
+            $borrowing->update([
+                'status' => 'returned',
+                'actual_return_date' => now(),
+            ]);
+        });
+
+        return back()->with('success', 'Bukti foto pengembalian berhasil dikirim. Menunggu verifikasi admin.');
     }
 
     public function updateStatus(Request $request, Borrowing $borrowing)

@@ -39,11 +39,21 @@
                                     </span>
                                 </td>
                                 <td class="p-3 border">
-                                    @foreach($b->evidences as $ev)
-                                        <a href="{{ asset('storage/' . $ev->photo_path) }}" target="_blank" class="text-blue-600 underline text-sm block">
-                                            [{{ ucfirst($ev->type) }}] Lihat Foto
-                                        </a>
-                                    @endforeach
+                                    @if($b->evidences->isEmpty())
+                                        <span class="text-xs text-gray-400 italic">Belum ada bukti</span>
+                                    @else
+                                        @foreach($b->evidences as $ev)
+                                            <div class="mb-2 p-2 bg-gray-50 rounded-lg border border-gray-100">
+                                                <div class="text-[10px] uppercase font-bold text-gray-400 mb-1">{{ $ev->type === 'handover' ? 'Foto Awal' : 'Foto Kembali' }}</div>
+                                                <a href="{{ asset('storage/' . $ev->photo_path) }}" target="_blank">
+                                                    <img src="{{ asset('storage/' . $ev->photo_path) }}" class="w-16 h-16 object-cover rounded-md border" alt="Bukti Foto">
+                                                </a>
+                                                @if($ev->condition_note)
+                                                    <p class="text-[10px] text-gray-500 mt-1">{{ $ev->condition_note }}</p>
+                                                @endif
+                                            </div>
+                                        @endforeach
+                                    @endif
                                 </td>
                                 <td class="p-3 border">
                                     @if(auth()->user()->role === 'admin')
@@ -69,7 +79,25 @@
                                             <button type="submit" class="bg-blue-600 text-white px-3 py-1 rounded text-xs w-full hover:bg-blue-700">Update</button>
                                         </form>
                                     @else
-                                        <span class="text-xs text-gray-500">{{ $b->admin_note ?? 'Menunggu proses admin' }}</span>
+                                        @php
+                                            $isStudent = !in_array(auth()->user()->role, ['admin', 'kajur']);
+                                        @endphp
+                                        <div class="space-y-2">
+                                            <span class="text-xs text-gray-500 block">{{ $b->admin_note ?? 'Menunggu proses admin' }}</span>
+                                            
+                                            @if($isStudent && in_array($b->status, ['approved', 'borrowed', 'overdue']))
+                                                <details class="text-xs">
+                                                    <summary class="text-indigo-600 font-bold cursor-pointer hover:underline">Kirim Bukti Foto Pengembalian</summary>
+                                                    <form action="{{ route('borrowings.return', $b->id) }}" method="POST" enctype="multipart/form-data" class="mt-2 space-y-2 bg-indigo-50/30 p-3 rounded-lg border border-indigo-100">
+                                                        @csrf
+                                                        <label class="block font-bold text-gray-600">Foto Kondisi Saat Kembali</label>
+                                                        <input type="file" name="return_photo" accept="image/*" required class="text-xs w-full">
+                                                        <input type="text" name="condition_note" placeholder="Catatan kondisi akhir (opsional)" class="border rounded p-2 w-full text-xs">
+                                                        <button type="submit" class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-xs font-bold hover:bg-indigo-700">Kirim Bukti</button>
+                                                    </form>
+                                                </details>
+                                            @endif
+                                        </div>
                                     @endif
                                 </td>
                             </tr>

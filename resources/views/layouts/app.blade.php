@@ -35,14 +35,31 @@
                     <!-- Right Top Actions -->
                     <div class="flex items-center gap-4">
                         <!-- Notification Bell with Red Badge -->
-                        <div class="relative">
-                            <button class="w-10 h-10 rounded-full bg-gray-50 hover:bg-gray-100 flex items-center justify-center text-gray-600 transition shadow-xs border border-gray-200/60 relative">
+                        <div class="relative" x-data="{ open: false }">
+                            <button @click="open = !open" class="w-10 h-10 rounded-full bg-gray-50 hover:bg-gray-100 flex items-center justify-center text-gray-600 transition shadow-xs border border-gray-200/60 relative">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
                                 </svg>
                                 <!-- Red Counter Badge -->
                                 <span class="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-md border-2 border-white">3</span>
                             </button>
+
+                            <!-- Dropdown -->
+                            <div x-show="open" @click.away="open = false" class="absolute right-0 mt-2 w-72 bg-white rounded-2xl shadow-xl border border-gray-100 py-2 z-50 text-sm">
+                                <div class="px-4 py-2 font-bold text-gray-800 border-b border-gray-100">Notifikasi</div>
+                                <div class="px-4 py-3 hover:bg-gray-50 cursor-pointer">
+                                    <p class="text-gray-700">Peminjaman Aset baru menunggu persetujuan.</p>
+                                    <span class="text-[10px] text-gray-400">2 menit lalu</span>
+                                </div>
+                                <div class="px-4 py-3 hover:bg-gray-50 cursor-pointer">
+                                    <p class="text-gray-700">Stok Router menipis.</p>
+                                    <span class="text-[10px] text-gray-400">1 jam lalu</span>
+                                </div>
+                                <div class="px-4 py-3 hover:bg-gray-50 cursor-pointer">
+                                    <p class="text-gray-700">Laporan perbaikan selesai.</p>
+                                    <span class="text-[10px] text-gray-400">3 jam lalu</span>
+                                </div>
+                            </div>
                         </div>
 
                         <!-- User Profile Pill -->
