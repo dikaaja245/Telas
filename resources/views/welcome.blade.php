@@ -42,7 +42,6 @@
                     <!-- Header -->
                     <header class="w-full flex items-center justify-between mb-16">
                         <div class="flex items-center gap-3">
-                            <img src="{{ asset('images/logo-sekolah.svg') }}" alt="Logo SMK Telekomunikasi Tunas Harapan" class="w-12 h-12 object-contain drop-shadow-md">
                             <div>
                                 <span class="block font-extrabold text-gray-900 text-sm tracking-wide">SMK TELEKOMUNIKASI</span>
                                 <span class="block text-xs font-bold text-blue-600">TUNAS HARAPAN KAB. SEMARANG</span>
