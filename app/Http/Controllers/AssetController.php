@@ -11,9 +11,13 @@ class AssetController extends Controller
 {
     public function index()
     {
-        $assets = Asset::with('category')->latest()->paginate(10);
+        $categories = Category::with('assets')->get();
+        $totalAssets = Asset::count();
+        $conditionBaikCount = Asset::where('condition', 'baik')->count();
+        $perluPerhatianCount = Asset::whereIn('condition', ['rusak_ringan', 'rusak_berat'])->count();
+        $totalUnitCount = Asset::sum('total_stock');
 
-        return view('admin.assets.index', compact('assets'));
+        return view('admin.assets.index', compact('categories', 'totalAssets', 'conditionBaikCount', 'perluPerhatianCount', 'totalUnitCount'));
     }
 
     public function create()

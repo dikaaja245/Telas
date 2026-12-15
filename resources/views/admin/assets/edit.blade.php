@@ -46,9 +46,9 @@
                 <div class="mb-4">
                     <label class="block text-sm font-medium text-gray-700 mb-1">Kondisi:</label>
                     <select name="condition" class="w-full border-gray-300 rounded-md shadow-sm p-2">
-                        <option value="baik" @selected($asset->condition == 'baik')>Baik</option>
-                        <option value="rusak_ringan" @selected($asset->condition == 'rusak_ringan')>Rusak Ringan</option>
-                        <option value="rusak_berat" @selected($asset->condition == 'rusak_berat')>Rusak Berat</option>
+                        <option value="baik" @selected($asset->condition == 'baik')>Berfungsi Baik</option>
+                        <option value="rusak_ringan" @selected($asset->condition == 'rusak_ringan')>Perlu Perbaikan Ringan</option>
+                        <option value="rusak_berat" @selected($asset->condition == 'rusak_berat')>Perlu Perbaikan Berat</option>
                     </select>
                 </div>
 
