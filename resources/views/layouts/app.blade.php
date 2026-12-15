@@ -17,7 +17,9 @@
     <body class="font-sans antialiased bg-[#F0F5FD]" x-data="{ sidebarOpen: true }">
         <div class="min-h-screen flex p-0 overflow-hidden">
             <!-- Sidebar -->
-            @include('layouts.sidebar')
+            <div :class="sidebarOpen ? 'w-64' : 'w-0'" class="transition-all duration-300 ease-in-out z-50 flex-shrink-0">
+                @include('layouts.sidebar')
+            </div>
 
             <!-- Main Content Area -->
             <div class="flex-1 flex flex-col min-w-0 bg-white transition-all duration-300 ease-in-out">
