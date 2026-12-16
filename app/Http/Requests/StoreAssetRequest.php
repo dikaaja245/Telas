@@ -14,12 +14,17 @@ class StoreAssetRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'category_id' => 'required|exists:categories,id',
-            'asset_code' => 'required|string|unique:assets,asset_code',
+            'category_name' => 'required|string|max:255',
             'name' => 'required|string|max:255',
-            'location' => 'required|string|max:255',
             'total_stock' => 'required|integer|min:1',
             'condition' => 'required|in:baik,rusak_ringan,rusak_berat',
         ];
+    }
+
+    protected function prepareForValidation(): void
+    {
+        $this->merge([
+            'category_name' => trim((string) $this->input('category_name')),
+        ]);
     }
 }

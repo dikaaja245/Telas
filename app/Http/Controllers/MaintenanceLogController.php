@@ -55,7 +55,7 @@ class MaintenanceLogController extends Controller
             'resolved_at' => now(),
         ]);
 
-        $log->asset->update(['condition' => 'baik']);
+        $log->asset?->update(['condition' => 'baik']);
 
         return back()->with('success', 'Pemeliharaan selesai. Kondisi aset kembali Baik.');
     }

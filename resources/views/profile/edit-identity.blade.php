@@ -37,17 +37,22 @@
         <div class="bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden p-6 sm:p-8">
             <!-- User Profile Header -->
             <div class="bg-gradient-to-r from-blue-600 to-indigo-600 -mx-6 -mt-6 sm:-mx-8 sm:-mt-8 p-6 sm:p-8 text-center text-white mb-6">
+                @php
+                    $displayName = $isComplete ? $user->name : 'Profil Anda';
+                    $words = explode(' ', $displayName);
+                    $initials = strtoupper(substr($words[0], 0, 1));
+                    if (count($words) > 1) {
+                        $initials .= strtoupper(substr($words[1], 0, 1));
+                    }
+                @endphp
                 <div class="w-20 h-20 rounded-2xl bg-white text-blue-600 font-black text-3xl flex items-center justify-center mx-auto mb-4 shadow-lg shadow-blue-900/20">
-                    @php
-                        $words = explode(' ', $user->name);
-                        $initials = strtoupper(substr($words[0], 0, 1));
-                        if (count($words) > 1) {
-                            $initials .= strtoupper(substr($words[1], 0, 1));
-                        }
-                    @endphp
-                    {{ $initials }}
+                    @if($isComplete)
+                        {{ $initials }}
+                    @else
+                        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                    @endif
                 </div>
-                <h3 class="text-xl font-extrabold">{{ $user->name }}</h3>
+                <h3 class="text-xl font-extrabold">{{ $displayName }}</h3>
                 <p class="text-xs text-blue-100 mt-1">Verifikasi & lengkapi data profil untuk administrasi peminjaman aset sekolah</p>
             </div>
 

@@ -1,0 +1,171 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Asset;
+use App\Models\Category;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class AdminAssetManagementTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_admin_can_update_asset_from_index_page(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+        $asset = $this->createAsset();
+
+        $response = $this->actingAs($admin)->put(route('admin.assets.update', $asset), [
+            'category_name' => 'Laptop',
+            'asset_code' => 'LAP-999',
+            'name' => 'Laptop Baru',
+            'location' => 'RPS2',
+            'total_stock' => 12,
+            'available_stock' => 10,
+            'condition' => 'rusak_ringan',
+        ]);
+
+        $response->assertRedirect(route('admin.assets.index'));
+
+        $this->assertDatabaseHas('assets', [
+            'id' => $asset->id,
+            'asset_code' => 'LAP-999',
+            'name' => 'Laptop Baru',
+            'total_stock' => 12,
+            'available_stock' => 10,
+            'condition' => 'rusak_ringan',
+        ]);
+    }
+
+    public function test_admin_can_add_stock_without_leaving_the_index_page(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+        $asset = $this->createAsset(total: 5, available: 4);
+
+        $response = $this->actingAs($admin)->post(route('admin.assets.add-stock', $asset), [
+            'amount' => 3,
+        ]);
+
+        $response->assertRedirect();
+        $response->assertSessionHas('success');
+
+        $this->assertSame(8, $asset->fresh()->total_stock);
+        $this->assertSame(7, $asset->fresh()->available_stock);
+    }
+
+    public function test_index_page_shows_slide_navigation_for_asset_categories(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+        $this->createAsset();
+
+        $response = $this->actingAs($admin)->get(route('admin.assets.index'));
+
+        $response->assertOk();
+        $response->assertSee('Data Aset per Kategori');
+        $response->assertSee('Kategori');
+        $response->assertSee('Laptop');
+        $response->assertSee('unit tersedia');
+    }
+
+    public function test_admin_can_create_asset_with_new_category(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+
+        $response = $this->actingAs($admin)->post(route('admin.assets.store'), [
+            'category_name' => 'Proyektor',
+            'name' => 'Proyektor Epson',
+            'total_stock' => 2,
+            'condition' => 'baik',
+        ]);
+
+        $response->assertRedirect(route('admin.assets.index'));
+
+        $category = Category::where('name', 'Proyektor')->first();
+
+        $this->assertNotNull($category);
+        $this->assertDatabaseHas('assets', [
+            'name' => 'Proyektor Epson',
+            'category_id' => $category->id,
+            'available_stock' => 2,
+            'asset_code' => 'AST-001',
+            'location' => 'RPS1',
+        ]);
+    }
+
+    public function test_location_is_automatically_set_to_rps1(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+
+        $response = $this->actingAs($admin)->post(route('admin.assets.store'), [
+            'category_name' => 'Laptop',
+            'name' => 'Laptop Baru',
+            'location' => 'Lab Lain',
+            'total_stock' => 1,
+            'condition' => 'baik',
+        ]);
+
+        $response->assertRedirect(route('admin.assets.index'));
+        $this->assertDatabaseHas('assets', [
+            'name' => 'Laptop Baru',
+            'location' => 'RPS1',
+        ]);
+    }
+
+    public function test_asset_creation_reuses_existing_category_case_insensitively(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+        Category::create(['name' => 'Laptop']);
+
+        $response = $this->actingAs($admin)->post(route('admin.assets.store'), [
+            'category_name' => 'laptop',
+            'name' => 'Laptop Cadangan',
+            'total_stock' => 1,
+            'condition' => 'baik',
+        ]);
+
+        $response->assertRedirect(route('admin.assets.index'));
+        $this->assertSame(1, Category::whereRaw('LOWER(name) = ?', ['laptop'])->count());
+        $this->assertDatabaseHas('assets', [
+            'name' => 'Laptop Cadangan',
+            'category_id' => Category::where('name', 'Laptop')->first()->id,
+        ]);
+    }
+
+    public function test_asset_code_is_generated_from_the_highest_previous_number(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+        $this->createAsset(code: 'AST-002');
+        $this->createAsset(code: 'AST-010');
+        $this->createAsset(code: 'AST-007');
+
+        $response = $this->actingAs($admin)->post(route('admin.assets.store'), [
+            'category_name' => 'Laptop',
+            'name' => 'Laptop Baru',
+            'total_stock' => 1,
+            'condition' => 'baik',
+        ]);
+
+        $response->assertRedirect(route('admin.assets.index'));
+        $this->assertDatabaseHas('assets', [
+            'name' => 'Laptop Baru',
+            'asset_code' => 'AST-011',
+        ]);
+    }
+
+    private function createAsset(int $total = 5, int $available = 5, string $code = 'LAP-001'): Asset
+    {
+        $category = Category::firstOrCreate(['name' => 'Laptop']);
+
+        return Asset::create([
+            'category_id' => $category->id,
+            'asset_code' => $code,
+            'name' => 'Laptop Siswa',
+            'location' => 'Lab Komputer',
+            'total_stock' => $total,
+            'available_stock' => $available,
+            'condition' => 'baik',
+        ]);
+    }
+}

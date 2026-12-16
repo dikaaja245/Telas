@@ -1,14 +1,11 @@
 <aside class="fixed inset-y-0 left-0 z-50 w-64 m-4 rounded-3xl bg-gradient-to-b from-[#1E88E5] to-[#1565C0] text-white shadow-2xl shadow-blue-500/30 transform transition-all duration-300 ease-in-out md:static md:inset-auto flex flex-col justify-between" :class="sidebarOpen ? 'translate-x-0 opacity-100' : '-translate-x-full opacity-0'">
     <div class="p-6">
-        <!-- 1. Logo + Nama: TELAS SEKOLAH -->
-        <div class="flex items-center gap-3 px-2 mb-8 cursor-pointer group" @click="sidebarOpen = !sidebarOpen">
-            <div class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center border border-white/40 shadow-lg group-hover:scale-105 transition-transform duration-300">
-                <img src="{{ asset('images/logo-sekolah.svg') }}" alt="Logo" class="w-8 h-8 object-contain">
-            </div>
-            <div>
-                <h1 class="text-xs font-bold opacity-80 uppercase tracking-widest">TELAS</h1>
-                <h2 class="text-xl font-black tracking-tighter text-white">SEKOLAH</h2>
-            </div>
+        <!-- 1. Nama Brand: TELAS -->
+        <div class="px-2 mb-8 cursor-pointer group" @click="sidebarOpen = !sidebarOpen">
+            <h1 class="text-xl font-black tracking-tighter text-white uppercase">TELAS</h1>
+            <p class="text-[10px] font-semibold uppercase tracking-wider text-blue-100/80 leading-tight mt-1">
+                Telkom Equipment Leading &amp; Asset System
+            </p>
         </div>
 
         <div class="space-y-2">

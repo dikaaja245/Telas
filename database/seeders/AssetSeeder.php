@@ -3,13 +3,19 @@
 namespace Database\Seeders;
 
 use App\Models\Asset;
+use App\Models\Borrowing;
+use App\Models\BorrowingEvidence;
 use App\Models\Category;
+use App\Models\MaintenanceLog;
 use Illuminate\Database\Seeder;
 
 class AssetSeeder extends Seeder
 {
     public function run(): void
     {
+        MaintenanceLog::query()->delete();
+        BorrowingEvidence::query()->delete();
+        Borrowing::query()->delete();
         Asset::query()->delete();
         Category::query()->delete();
 

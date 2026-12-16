@@ -10,11 +10,13 @@
                 
                 <div class="mb-4">
                     <label class="block text-sm font-medium text-gray-700 mb-1">Kategori:</label>
-                    <select name="category_id" class="w-full border-gray-300 rounded-md shadow-sm p-2" required>
-                        @foreach($categories as $cat) 
-                            <option value="{{ $cat->id }}" @selected($asset->category_id == $cat->id)>{{ $cat->name }}</option> 
+                    <input type="text" name="category_name" list="category-options" value="{{ $asset->category->name ?? '' }}" class="w-full border-gray-300 rounded-md shadow-sm p-2 mb-1" required>
+                    <datalist id="category-options">
+                        @foreach($categories as $cat)
+                            <option value="{{ $cat->name }}"></option>
                         @endforeach
-                    </select>
+                    </datalist>
+                    <p class="text-xs text-gray-500">Ketik nama baru bila ingin membuat kategori baru.</p>
                 </div>
 
                 <div class="mb-4">

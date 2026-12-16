@@ -28,13 +28,26 @@ class BorrowingController extends Controller
     public function index()
     {
         $user = auth()->user();
-        if ($user->role === 'admin' || $user->role === 'kajur') {
-            $borrowings = Borrowing::with(['user', 'asset', 'evidences'])->latest()->paginate(10);
-        } else {
-            $borrowings = Borrowing::with(['asset', 'evidences'])->where('user_id', $user->id)->latest()->paginate(10);
+        $isManager = in_array($user->role, ['admin', 'kajur']);
+
+        $baseQuery = Borrowing::query();
+        if (! $isManager) {
+            $baseQuery->where('user_id', $user->id);
         }
 
-        return view('borrowings.index', compact('borrowings'));
+        $stats = [
+            'total' => (clone $baseQuery)->count(),
+            'pending' => (clone $baseQuery)->where('status', 'pending')->count(),
+            'active' => (clone $baseQuery)->whereIn('status', ['approved', 'borrowed', 'overdue'])->count(),
+            'returned' => (clone $baseQuery)->where('status', 'returned')->count(),
+        ];
+
+        $borrowings = (clone $baseQuery)
+            ->with(['user', 'asset', 'evidences'])
+            ->latest()
+            ->paginate(10);
+
+        return view('borrowings.index', compact('borrowings', 'stats'));
     }
 
     public function store(StoreBorrowingRequest $request)

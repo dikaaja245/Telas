@@ -5,14 +5,37 @@
 
     <div class="py-12">
         <div class="max-w-md mx-auto bg-white p-6 rounded-lg shadow">
+            @if($errors->any())
+                <div class="mb-4 bg-rose-50 border border-rose-200 text-rose-800 px-4 py-3 rounded-xl text-sm space-y-1">
+                    @foreach($errors->all() as $error)
+                        <div>• {{ $error }}</div>
+                    @endforeach
+                </div>
+            @endif
+
             <form action="{{ route('admin.assets.store') }}" method="POST">
                 @csrf
-                <select name="category_id" class="w-full border p-2 mb-4" required>
-                    @foreach($categories as $cat) <option value="{{ $cat->id }}">{{ $cat->name }}</option> @endforeach
-                </select>
-                <input type="text" name="asset_code" placeholder="Kode Aset" class="w-full border p-2 mb-4" required>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Kategori:</label>
+                    <input type="text" name="category_name" list="category-options" value="{{ old('category_name') }}" placeholder="Pilih atau ketik kategori baru" class="w-full border-gray-300 rounded-md shadow-sm p-2 mb-1" required>
+                    <datalist id="category-options">
+                        @foreach($categories as $cat)
+                            <option value="{{ $cat->name }}"></option>
+                        @endforeach
+                    </datalist>
+                    <p class="text-xs text-gray-500">Belum ada kategorinya? Ketik nama baru, otomatis dibuat.</p>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Kode Aset (otomatis):</label>
+                    <input type="text" value="{{ $nextAssetCode }}" class="w-full border-gray-300 rounded-md shadow-sm p-2 mb-1 bg-gray-100 text-gray-600 font-mono" readonly>
+                    <p class="text-xs text-gray-500">Dibuat otomatis berurutan dari kode sebelumnya saat disimpan.</p>
+                </div>
                 <input type="text" name="name" placeholder="Nama Barang" class="w-full border p-2 mb-4" required>
-                <input type="text" name="location" placeholder="Lokasi" class="w-full border p-2 mb-4" required>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Lokasi (otomatis):</label>
+                    <input type="text" value="{{ $defaultLocation }}" class="w-full border-gray-300 rounded-md shadow-sm p-2 mb-1 bg-gray-100 text-gray-600" readonly>
+                    <p class="text-xs text-gray-500">Lokasi otomatis diisi {{ $defaultLocation }}.</p>
+                </div>
                 <input type="number" name="total_stock" placeholder="Total Stok" class="w-full border p-2 mb-4" required>
                 <select name="condition" class="w-full border p-2 mb-4">
                     <option value="baik">Baik</option>

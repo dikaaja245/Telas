@@ -25,7 +25,10 @@
                     <tbody>
                         @forelse($logs as $log)
                             <tr>
-                                <td class="p-3 border">{{ $log->asset->name }} ({{ $log->asset->asset_code }})</td>
+                                <td class="p-3 border">
+                                    {{ $log->asset->name ?? 'Aset tidak ditemukan' }}
+                                    ({{ $log->asset->asset_code ?? '#'.$log->asset_id }})
+                                </td>
                                 <td class="p-3 border">{{ $log->issue_description }}</td>
                                 <td class="p-3 border">{{ $log->repair_action ?? 'Belum diperbaiki' }}</td>
                                 <td class="p-3 border">

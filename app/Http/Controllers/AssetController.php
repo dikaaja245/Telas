@@ -9,6 +9,8 @@ use Illuminate\Http\Request;
 
 class AssetController extends Controller
 {
+    private const DEFAULT_LOCATION = 'RPS1';
+
     public function index()
     {
         $categories = Category::with('assets')->get();
@@ -23,18 +25,24 @@ class AssetController extends Controller
     public function create()
     {
         $categories = Category::all();
+        $nextAssetCode = $this->generateAssetCode();
+        $defaultLocation = self::DEFAULT_LOCATION;
 
-        return view('admin.assets.create', compact('categories'));
+        return view('admin.assets.create', compact('categories', 'nextAssetCode', 'defaultLocation'));
     }
 
     public function store(StoreAssetRequest $request)
     {
         $data = $request->validated();
+        $data['asset_code'] = $this->generateAssetCode();
+        $data['location'] = self::DEFAULT_LOCATION;
+        $data['category_id'] = $this->resolveCategoryId($data['category_name']);
         $data['available_stock'] = $data['total_stock'];
+        unset($data['category_name']);
 
         Asset::create($data);
 
-        return redirect()->route('admin.assets.index')->with('success', 'Aset berhasil ditambahkan.');
+        return redirect()->route('admin.assets.index')->with('success', 'Aset berhasil ditambahkan dengan kode '.$data['asset_code'].'.');
     }
 
     public function edit(Asset $asset)
@@ -46,8 +54,12 @@ class AssetController extends Controller
 
     public function update(Request $request, Asset $asset)
     {
-        $request->validate([
-            'category_id' => 'required|exists:categories,id',
+        $request->merge([
+            'category_name' => trim((string) $request->input('category_name')),
+        ]);
+
+        $validated = $request->validate([
+            'category_name' => 'required|string|max:255',
             'asset_code' => 'required|string|unique:assets,asset_code,'.$asset->id,
             'name' => 'required|string|max:255',
             'location' => 'required|string|max:255',
@@ -56,9 +68,50 @@ class AssetController extends Controller
             'condition' => 'required|in:baik,rusak_ringan,rusak_berat',
         ]);
 
-        $asset->update($request->all());
+        $validated['category_id'] = $this->resolveCategoryId($validated['category_name']);
+        unset($validated['category_name']);
+
+        $asset->update($validated);
 
         return redirect()->route('admin.assets.index')->with('success', 'Data aset & stok berhasil diperbarui.');
+    }
+
+    /**
+     * Buat kode aset berikutnya berdasarkan nomor terbesar yang sudah ada,
+     * misalnya AST-016 menjadi AST-017.
+     */
+    private function generateAssetCode(): string
+    {
+        $highestNumber = 0;
+        $prefix = 'AST-';
+        $width = 3;
+
+        foreach (Asset::query()->pluck('asset_code') as $code) {
+            if (preg_match('/^(.*?)(\d+)$/', $code, $matches)) {
+                $number = (int) $matches[2];
+
+                if ($number >= $highestNumber) {
+                    $highestNumber = $number;
+                    $prefix = $matches[1];
+                    $width = max(3, strlen($matches[2]));
+                }
+            }
+        }
+
+        return $prefix.str_pad((string) ($highestNumber + 1), $width, '0', STR_PAD_LEFT);
+    }
+
+    /**
+     * Cari kategori berdasarkan nama (tanpa membedakan huruf besar/kecil),
+     * atau buat kategori baru jika belum ada.
+     */
+    private function resolveCategoryId(string $name): int
+    {
+        $name = trim($name);
+
+        $category = Category::whereRaw('LOWER(name) = ?', [mb_strtolower($name)])->first();
+
+        return ($category ?? Category::create(['name' => $name]))->id;
     }
 
     public function addStock(Request $request, Asset $asset)

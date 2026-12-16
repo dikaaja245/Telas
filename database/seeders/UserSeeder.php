@@ -31,7 +31,7 @@ class UserSeeder extends Seeder
         ]);
 
         User::create([
-            'name' => 'Siswa Telkom',
+            'name' => 'Raka Pratama',
             'identifier_number' => 'SIS001',
             'email' => 'siswa@telas.com',
             'kelas' => 'XII TKJ 1',
