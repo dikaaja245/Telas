@@ -251,7 +251,7 @@
                                     <td class="p-5 font-semibold text-slate-800">{{ $b->user->name ?? auth()->user()->name }}</td>
                                     <td class="flex items-center gap-2 p-5 font-medium text-slate-600">
                                         <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-50 text-xs font-bold text-blue-600 transition-transform duration-300 group-hover:scale-110">💻</span>
-                                        {{ $b->asset->name ?? 'Peralatan Lab' }}
+                                        {{ $b->asset?->display_name ?? 'Peralatan Lab' }}
                                     </td>
                                     <td class="p-5 font-mono text-xs text-slate-500">{{ $b->borrow_date ?? $b->created_at->format('Y-m-d') }}</td>
                                     <td class="p-5">

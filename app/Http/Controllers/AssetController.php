@@ -4,16 +4,28 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreAssetRequest;
 use App\Models\Asset;
+use App\Models\Borrowing;
+use App\Models\BorrowingEvidence;
 use App\Models\Category;
+use App\Models\MaintenanceLog;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class AssetController extends Controller
 {
     private const DEFAULT_LOCATION = 'RPS1';
 
+    private const ACTIVE_BORROWING_STATUSES = ['pending', 'approved', 'borrowed', 'overdue'];
+
     public function index()
     {
-        $categories = Category::with('assets')->get();
+        $categories = Category::with(['assets' => function ($query) {
+            $query->withCount([
+                'borrowings',
+                'maintenanceLogs',
+                'borrowings as active_borrowings_count' => fn ($query) => $query->whereIn('status', self::ACTIVE_BORROWING_STATUSES),
+            ]);
+        }])->get();
         $totalAssets = Asset::count();
         $conditionBaikCount = Asset::where('condition', 'baik')->count();
         $perluPerhatianCount = Asset::whereIn('condition', ['rusak_ringan', 'rusak_berat'])->count();
@@ -60,10 +72,12 @@ class AssetController extends Controller
     {
         $request->merge([
             'category_name' => trim((string) $request->input('category_name')),
+            'brand' => trim((string) $request->input('brand')) ?: null,
         ]);
 
         $validated = $request->validate([
             'category_name' => 'required|string|max:255',
+            'brand' => 'nullable|string|max:255',
             'asset_code' => 'required|string|unique:assets,asset_code,'.$asset->id,
             'name' => 'required|string|max:255',
             'location' => 'required|string|max:255',
@@ -134,8 +148,32 @@ class AssetController extends Controller
 
     public function destroy(Asset $asset)
     {
-        $asset->delete();
+        $activeBorrowings = $asset->borrowings()
+            ->whereIn('status', self::ACTIVE_BORROWING_STATUSES)
+            ->count();
 
-        return redirect()->route('admin.assets.index')->with('success', 'Aset berhasil dihapus.');
+        if ($activeBorrowings > 0) {
+            return redirect()->route('admin.assets.index')
+                ->with('error', 'Aset '.$asset->name.' tidak bisa dihapus karena masih memiliki '.$activeBorrowings.' peminjaman aktif. Selesaikan atau tolak peminjaman tersebut terlebih dahulu.');
+        }
+
+        $assetName = $asset->name;
+        $assetCode = $asset->asset_code;
+
+        DB::transaction(function () use ($asset) {
+            $borrowingIds = $asset->borrowings()->pluck('id');
+
+            MaintenanceLog::where('asset_id', $asset->id)
+                ->orWhereIn('borrowing_id', $borrowingIds)
+                ->delete();
+
+            BorrowingEvidence::whereIn('borrowing_id', $borrowingIds)->delete();
+            Borrowing::whereIn('id', $borrowingIds)->delete();
+
+            $asset->delete();
+        });
+
+        return redirect()->route('admin.assets.index')
+            ->with('success', 'Aset '.$assetName.' ('.$assetCode.') berhasil dihapus.');
     }
 }

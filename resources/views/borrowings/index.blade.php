@@ -100,7 +100,7 @@
 
                                 <div class="min-w-0 flex-1">
                                     <div class="flex flex-wrap items-center gap-2">
-                                        <h3 class="text-base font-black text-gray-900 truncate">{{ $b->asset->name ?? 'Aset tidak ditemukan' }}</h3>
+                                        <h3 class="text-base font-black text-gray-900 truncate">{{ $b->asset?->display_name ?? 'Aset tidak ditemukan' }}</h3>
                                         <span class="font-mono text-[10px] font-bold bg-gray-100 text-gray-600 px-2 py-0.5 rounded-md border border-gray-200">{{ $b->asset->asset_code ?? '#'.$b->asset_id }}</span>
                                         <span class="inline-flex items-center gap-1.5 border text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg {{ $status['badge'] }}">
                                             <span class="w-1.5 h-1.5 rounded-full {{ $status['dot'] }}"></span>
@@ -175,7 +175,7 @@
                                         <div @click.away="openModal = false" class="bg-white rounded-3xl w-full max-w-lg shadow-2xl overflow-hidden my-8">
                                             <div class="bg-gradient-to-r from-indigo-600 to-blue-600 px-6 py-5 text-white">
                                                 <h3 class="text-base font-black">Verifikasi Peminjaman</h3>
-                                                <p class="text-xs text-indigo-100 mt-1">{{ $b->asset->name ?? 'Aset tidak ditemukan' }} — {{ $b->user->name ?? '-' }}</p>
+                                                <p class="text-xs text-indigo-100 mt-1">{{ $b->asset?->display_name ?? 'Aset tidak ditemukan' }} — {{ $b->user->name ?? '-' }}</p>
                                             </div>
 
                                             <form action="{{ route('borrowings.update-status', $b->id) }}" method="POST" enctype="multipart/form-data" class="p-6 space-y-4">

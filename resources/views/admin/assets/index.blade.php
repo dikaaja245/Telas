@@ -26,6 +26,13 @@
                 </div>
             @endif
 
+            @if(session('error'))
+                <div class="bg-rose-50 border border-rose-200 text-rose-800 px-5 py-4 rounded-2xl shadow-sm font-semibold flex items-start space-x-3">
+                    <svg class="w-5 h-5 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M5.07 19h13.86c1.54 0 2.5-1.67 1.73-3L13.73 4c-.77-1.33-2.69-1.33-3.46 0L3.34 16c-.77 1.33.19 3 1.73 3z"/></svg>
+                    <span>{{ session('error') }}</span>
+                </div>
+            @endif
+
             <datalist id="category-options">
                 @foreach($categories as $category)
                     <option value="{{ $category->name }}"></option>
@@ -178,7 +185,8 @@
                             <thead>
                                 <tr class="bg-slate-100/70 text-xs text-slate-500 uppercase tracking-widest">
                                     <th class="p-5 font-bold">Kode Aset</th>
-                                    <th class="p-5 font-bold">Nama Barang</th>
+                                    <th class="p-5 font-bold">Merk</th>
+                                    <th class="p-5 font-bold">Seri / Model</th>
                                     <th class="p-5 font-bold">Lokasi</th>
                                     <th class="p-5 font-bold text-center">Stok Tersedia / Total</th>
                                     <th class="p-5 font-bold">Kondisi</th>
@@ -199,7 +207,14 @@
                                                 <span class="ml-2 inline-block align-middle bg-emerald-600 text-white text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full">Baru</span>
                                             @endif
                                         </td>
-                                        <td class="p-5 font-bold text-slate-800">{{ $asset->name }}</td>
+                                        <td class="p-5 font-black text-slate-900">
+                                            @if($asset->brand)
+                                                <span class="inline-block rounded-lg bg-indigo-50 px-2.5 py-1 text-[11px] font-black uppercase tracking-wider text-indigo-700 ring-1 ring-indigo-100">{{ $asset->brand }}</span>
+                                            @else
+                                                <span class="text-slate-300">—</span>
+                                            @endif
+                                        </td>
+                                        <td class="p-5 font-medium text-slate-400 text-xs leading-snug">{{ $asset->name }}</td>
                                         <td class="p-5 text-slate-600 text-xs">{{ $asset->location }}</td>
                                         <td class="p-5 text-center">
                                             <span class="bg-blue-50 text-blue-700 font-black px-3 py-1.5 rounded-xl border border-blue-100 text-xs">
@@ -216,7 +231,7 @@
                                                 @else Perlu Perbaikan Berat @endif
                                             </span>
                                         </td>
-                                        <td class="p-5 text-center align-top" x-data="{ editOpen: false }">
+                                        <td class="p-5 text-center align-top" x-data="{ editOpen: false, deleteOpen: false }">
                                             <div class="flex justify-center items-center space-x-2">
                                                 <form action="{{ route('admin.assets.add-stock', $asset->id) }}" method="POST">
                                                     @csrf
@@ -224,6 +239,8 @@
                                                 </form>
 
                                                 <button type="button" @click="editOpen = true" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3.5 py-1.5 rounded-xl text-xs font-bold shadow-sm transition">Edit</button>
+
+                                                <button type="button" @click="deleteOpen = true" class="bg-white border border-rose-200 text-rose-600 hover:bg-rose-600 hover:border-rose-600 hover:text-white px-3.5 py-1.5 rounded-xl text-xs font-bold shadow-sm transition">Hapus</button>
                                             </div>
 
                                             <!-- Modal Edit Aset -->
@@ -232,7 +249,7 @@
                                                     <div class="bg-gradient-to-r from-indigo-600 to-blue-600 px-6 py-5 text-white flex items-start justify-between gap-4">
                                                         <div>
                                                             <h3 class="text-base font-black">Edit Data Aset</h3>
-                                                            <p class="text-xs text-indigo-100 mt-1">{{ $asset->name }} — {{ $asset->asset_code }}</p>
+                                                            <p class="text-xs text-indigo-100 mt-1">{{ $asset->display_name }} — {{ $asset->asset_code }}</p>
                                                         </div>
                                                         <button type="button" @click="editOpen = false" class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center transition" title="Tutup">
                                                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -255,7 +272,12 @@
                                                             </div>
 
                                                             <div class="space-y-1.5">
-                                                                <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">Nama Barang</label>
+                                                                <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">Merk</label>
+                                                                <input type="text" name="brand" value="{{ $asset->brand }}" placeholder="Contoh: Lenovo" class="w-full border border-slate-200 bg-slate-50/50 rounded-xl p-2.5 text-sm font-semibold text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100">
+                                                            </div>
+
+                                                            <div class="space-y-1.5">
+                                                                <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">Seri / Model</label>
                                                                 <input type="text" name="name" value="{{ $asset->name }}" class="w-full border border-slate-200 bg-slate-50/50 rounded-xl p-2.5 text-sm font-semibold text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100" required>
                                                             </div>
 
@@ -292,10 +314,49 @@
                                                     </form>
                                                 </div>
                                             </div>
+
+                                            <!-- Modal Hapus Aset -->
+                                            <div x-show="deleteOpen" x-cloak x-transition.opacity.duration.200ms class="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm overflow-y-auto text-left">
+                                                <div @click.away="deleteOpen = false" class="bg-white rounded-3xl w-full max-w-md shadow-2xl overflow-hidden my-8">
+                                                    <div class="bg-gradient-to-r from-rose-600 to-red-600 px-6 py-5 text-white flex items-start justify-between gap-4">
+                                                        <div>
+                                                            <h3 class="text-base font-black">Hapus Aset</h3>
+                                                            <p class="text-xs text-rose-100 mt-1">{{ $asset->display_name }} — {{ $asset->asset_code }}</p>
+                                                        </div>
+                                                        <button type="button" @click="deleteOpen = false" class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center transition" title="Tutup">
+                                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                                                        </button>
+                                                    </div>
+
+                                                    <div class="p-6 space-y-4">
+                                                        @if($asset->active_borrowings_count > 0)
+                                                            <div class="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-xs text-rose-800 space-y-1">
+                                                                <p class="font-black">Aset ini belum bisa dihapus.</p>
+                                                                <p>Masih ada <strong>{{ $asset->active_borrowings_count }} peminjaman aktif</strong> (menunggu disetujui, sedang dipinjam, atau terlambat). Selesaikan atau tolak peminjaman tersebut terlebih dahulu.</p>
+                                                            </div>
+                                                            <button type="button" @click="deleteOpen = false" class="w-full px-4 py-2.5 bg-slate-100 text-slate-700 rounded-xl text-xs font-bold hover:bg-slate-200 transition">Tutup</button>
+                                                        @else
+                                                            <div class="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-xs text-rose-800 space-y-1">
+                                                                <p class="font-black">Hapus permanen aset ini?</p>
+                                                                <p>Tindakan ini tidak bisa dibatalkan. Aset akan hilang dari daftar inventaris dan katalog peminjaman.</p>
+                                                                @if($asset->borrowings_count > 0 || $asset->maintenance_logs_count > 0)
+                                                                    <p class="pt-1">Riwayat terkait juga akan dihapus: <strong>{{ $asset->borrowings_count }} peminjaman</strong> dan <strong>{{ $asset->maintenance_logs_count }} perawatan</strong>.</p>
+                                                                @endif
+                                                            </div>
+
+                                                            <form action="{{ route('admin.assets.destroy', $asset->id) }}" method="POST" class="flex gap-3">
+                                                                @csrf @method('DELETE')
+                                                                <button type="button" @click="deleteOpen = false" class="flex-1 px-4 py-2.5 bg-slate-100 text-slate-700 rounded-xl text-xs font-bold hover:bg-slate-200 transition">Batal</button>
+                                                                <button type="submit" class="flex-1 px-4 py-2.5 bg-gradient-to-r from-rose-600 to-red-600 text-white rounded-xl text-xs font-bold shadow-md shadow-rose-100 hover:from-rose-700 hover:to-red-700 transition">Hapus Permanen</button>
+                                                            </form>
+                                                        @endif
+                                                    </div>
+                                                </div>
+                                            </div>
                                         </td>
                                     </tr>
                                 @empty
-                                    <tr><td colspan="6" class="p-10 text-center text-slate-400 font-medium italic">Belum ada aset dalam kategori ini.</td></tr>
+                                    <tr><td colspan="7" class="p-10 text-center text-slate-400 font-medium italic">Belum ada aset dalam kategori ini.</td></tr>
                                 @endforelse
                             </tbody>
                         </table>
@@ -350,8 +411,13 @@
                         </div>
 
                         <div class="space-y-1">
-                            <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">Nama Barang</label>
-                            <input type="text" name="name" value="{{ old('name') }}" placeholder="Contoh: Laptop Lenovo" class="w-full border border-slate-200 bg-slate-50/50 rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100" required>
+                            <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">Merk</label>
+                            <input type="text" name="brand" value="{{ old('brand') }}" placeholder="Contoh: Lenovo" class="w-full border border-slate-200 bg-slate-50/50 rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100">
+                        </div>
+
+                        <div class="space-y-1">
+                            <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">Seri / Model</label>
+                            <input type="text" name="name" value="{{ old('name') }}" placeholder="Contoh: Idea Slim 3" class="w-full border border-slate-200 bg-slate-50/50 rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100" required>
                         </div>
 
                         <div class="grid grid-cols-2 gap-2.5">

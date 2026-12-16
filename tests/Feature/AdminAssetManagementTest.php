@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Asset;
+use App\Models\Borrowing;
 use App\Models\Category;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -19,8 +20,9 @@ class AdminAssetManagementTest extends TestCase
 
         $response = $this->actingAs($admin)->put(route('admin.assets.update', $asset), [
             'category_name' => 'Laptop',
+            'brand' => 'Lenovo',
             'asset_code' => 'LAP-999',
-            'name' => 'Laptop Baru',
+            'name' => 'Idea Slim 3',
             'location' => 'RPS2',
             'total_stock' => 12,
             'available_stock' => 10,
@@ -31,12 +33,47 @@ class AdminAssetManagementTest extends TestCase
 
         $this->assertDatabaseHas('assets', [
             'id' => $asset->id,
+            'brand' => 'Lenovo',
             'asset_code' => 'LAP-999',
-            'name' => 'Laptop Baru',
+            'name' => 'Idea Slim 3',
             'total_stock' => 12,
             'available_stock' => 10,
             'condition' => 'rusak_ringan',
         ]);
+    }
+
+    public function test_asset_creation_stores_brand_and_series_separately(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+
+        $response = $this->actingAs($admin)->post(route('admin.assets.store'), [
+            'category_name' => 'Laptop',
+            'brand' => 'Lenovo',
+            'name' => 'Idea Slim 3',
+            'total_stock' => 1,
+            'condition' => 'baik',
+        ]);
+
+        $response->assertRedirect(route('admin.assets.index'));
+        $this->assertDatabaseHas('assets', [
+            'brand' => 'Lenovo',
+            'name' => 'Idea Slim 3',
+        ]);
+    }
+
+    public function test_index_page_shows_brand_and_series_columns(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+        $asset = $this->createAsset();
+        $asset->update(['brand' => 'Lenovo', 'name' => 'Idea Slim 3']);
+
+        $response = $this->actingAs($admin)->get(route('admin.assets.index'));
+
+        $response->assertOk();
+        $response->assertSee('Merk');
+        $response->assertSee('Seri / Model');
+        $response->assertSee('Lenovo');
+        $response->assertSee('Idea Slim 3');
     }
 
     public function test_admin_can_add_stock_without_leaving_the_index_page(): void
@@ -233,6 +270,70 @@ class AdminAssetManagementTest extends TestCase
 
         $response->assertRedirect(route('admin.assets.index'));
         $response->assertSessionHas('new_asset_id', $created->id);
+    }
+
+    public function test_index_page_shows_delete_button_for_each_asset(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+        $this->createAsset();
+
+        $response = $this->actingAs($admin)->get(route('admin.assets.index'));
+
+        $response->assertOk();
+        $response->assertSee('Hapus');
+        $response->assertSee('Hapus Permanen');
+    }
+
+    public function test_admin_can_delete_an_asset(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+        $asset = $this->createAsset();
+
+        $response = $this->actingAs($admin)->delete(route('admin.assets.destroy', $asset));
+
+        $response->assertRedirect(route('admin.assets.index'));
+        $response->assertSessionHas('success');
+        $this->assertDatabaseMissing('assets', ['id' => $asset->id]);
+    }
+
+    public function test_deleting_an_asset_removes_its_inactive_borrowing_history(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+        $asset = $this->createAsset();
+        $borrowing = $this->createBorrowing($admin, $asset, 'returned');
+
+        $response = $this->actingAs($admin)->delete(route('admin.assets.destroy', $asset));
+
+        $response->assertRedirect(route('admin.assets.index'));
+        $this->assertDatabaseMissing('assets', ['id' => $asset->id]);
+        $this->assertDatabaseMissing('borrowings', ['id' => $borrowing->id]);
+    }
+
+    public function test_asset_with_active_borrowing_cannot_be_deleted(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+        $asset = $this->createAsset();
+        $borrowing = $this->createBorrowing($admin, $asset, 'borrowed');
+
+        $response = $this->actingAs($admin)->delete(route('admin.assets.destroy', $asset));
+
+        $response->assertRedirect(route('admin.assets.index'));
+        $response->assertSessionHas('error');
+        $this->assertDatabaseHas('assets', ['id' => $asset->id]);
+        $this->assertDatabaseHas('borrowings', ['id' => $borrowing->id]);
+    }
+
+    private function createBorrowing(User $user, Asset $asset, string $status): Borrowing
+    {
+        return Borrowing::create([
+            'user_id' => $user->id,
+            'asset_id' => $asset->id,
+            'quantity' => 1,
+            'borrow_date' => now()->toDateString(),
+            'return_plan_date' => now()->addDays(3)->toDateString(),
+            'purpose' => 'Praktikum',
+            'status' => $status,
+        ]);
     }
 
     private function createAsset(int $total = 5, int $available = 5, string $code = 'LAP-001'): Asset

@@ -30,7 +30,15 @@
                     <input type="text" value="{{ $nextAssetCode }}" class="w-full border-gray-300 rounded-md shadow-sm p-2 mb-1 bg-gray-100 text-gray-600 font-mono" readonly>
                     <p class="text-xs text-gray-500">Dibuat otomatis berurutan dari kode sebelumnya saat disimpan.</p>
                 </div>
-                <input type="text" name="name" placeholder="Nama Barang" class="w-full border p-2 mb-4" required>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Merk:</label>
+                    <input type="text" name="brand" value="{{ old('brand') }}" placeholder="Contoh: Lenovo" class="w-full border-gray-300 rounded-md shadow-sm p-2">
+                    <p class="text-xs text-gray-500">Boleh dikosongkan untuk barang tanpa merk (mis. kabel).</p>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Seri / Model:</label>
+                    <input type="text" name="name" value="{{ old('name') }}" placeholder="Contoh: Idea Slim 3" class="w-full border-gray-300 rounded-md shadow-sm p-2" required>
+                </div>
                 <div class="mb-4">
                     <label class="block text-sm font-medium text-gray-700 mb-1">Lokasi (otomatis):</label>
                     <input type="text" value="{{ $defaultLocation }}" class="w-full border-gray-300 rounded-md shadow-sm p-2 mb-1 bg-gray-100 text-gray-600" readonly>

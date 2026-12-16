@@ -99,7 +99,7 @@
                                     <td class="p-5 font-mono text-xs text-slate-500">{{ $index + 1 }}</td>
                                     <td class="p-5 font-bold text-slate-800">{{ $b->user->name ?? '-' }}</td>
                                     <td class="p-5 font-mono text-xs text-slate-600">{{ $b->user->identifier_number ?? '-' }}</td>
-                                    <td class="p-5 font-semibold text-indigo-600">{{ $b->asset->name ?? '-' }}</td>
+                                    <td class="p-5 font-semibold text-indigo-600">{{ $b->asset?->display_name ?? '-' }}</td>
                                     <td class="p-5 text-center font-bold text-slate-700">
                                         <span class="bg-slate-100 px-3 py-1 rounded-xl text-xs">{{ $b->quantity }} unit</span>
                                     </td>

@@ -15,10 +15,13 @@ class BorrowingController extends Controller
     public function catalog(Request $request)
     {
         $categories = Category::with(['assets' => function ($q) use ($request) {
-            $q->where('available_stock', '>', 0);
-            if ($request->has('search')) {
-                $q->where('name', 'like', '%'.$request->search.'%')
-                    ->orWhere('asset_code', 'like', '%'.$request->search.'%');
+            $q->orderByDesc('available_stock')->orderBy('name');
+
+            if ($request->filled('search')) {
+                $q->where(function ($query) use ($request) {
+                    $query->where('name', 'like', '%'.$request->search.'%')
+                        ->orWhere('asset_code', 'like', '%'.$request->search.'%');
+                });
             }
         }])->get();
 

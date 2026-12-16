@@ -11,7 +11,7 @@
                     <label class="block text-sm font-medium text-gray-700 mb-1">Pilih Aset:</label>
                     <select name="asset_id" class="w-full border-gray-300 rounded-md shadow-sm p-2" required>
                         @foreach($assets as $asset)
-                            <option value="{{ $asset->id }}">{{ $asset->name }} ({{ $asset->asset_code }})</option>
+                            <option value="{{ $asset->id }}">{{ $asset->display_name }} ({{ $asset->asset_code }})</option>
                         @endforeach
                     </select>
                 </div>

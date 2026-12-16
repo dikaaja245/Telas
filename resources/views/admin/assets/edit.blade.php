@@ -25,7 +25,12 @@
                 </div>
 
                 <div class="mb-4">
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Nama Barang:</label>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Merk:</label>
+                    <input type="text" name="brand" value="{{ $asset->brand }}" placeholder="Contoh: Lenovo" class="w-full border-gray-300 rounded-md shadow-sm p-2">
+                </div>
+
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Seri / Model:</label>
                     <input type="text" name="name" value="{{ $asset->name }}" class="w-full border-gray-300 rounded-md shadow-sm p-2" required>
                 </div>
 
