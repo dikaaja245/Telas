@@ -1,6 +1,6 @@
 <x-guest-layout>
     <div class="flex flex-col items-center">
-        <!-- Main Login Card -->
+        <!-- Main Login Card with Catalog Link inside/beside -->
         <div class="relative w-full max-w-[440px] bg-white rounded-[32px] sm:rounded-[36px] shadow-2xl shadow-blue-950/20 p-7 sm:p-9 border border-blue-100/80">
             
             <!-- Top Line Accent behind Badge -->
@@ -119,7 +119,7 @@
                 </div>
 
                 <!-- MASUK Submit Button -->
-                <div class="pt-2">
+                <div class="pt-2 space-y-3">
                     <button type="submit" 
                             class="w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-[#0052CC] via-[#0047BA] to-[#0A3B7D] hover:from-[#0047BA] hover:to-[#052759] text-white font-bold text-sm tracking-wider shadow-lg shadow-blue-600/30 hover:shadow-blue-600/40 active:scale-[0.99] transition duration-200 flex items-center justify-center gap-2.5 uppercase">
                         <!-- Login Arrow Icon -->
@@ -128,10 +128,19 @@
                         </svg>
                         <span>MASUK</span>
                     </button>
+
+                    <!-- Catalog Button right beside/below login button for students -->
+                    <a href="{{ route('borrowings.catalog') }}" 
+                       class="w-full py-3.5 px-6 rounded-full bg-white hover:bg-blue-50 text-[#0052CC] border-2 border-[#0052CC] font-bold text-sm tracking-wider shadow-md hover:shadow-lg active:scale-[0.99] transition duration-200 flex items-center justify-center gap-2.5">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                        </svg>
+                        <span>CEK KATALOG ASET PUBLIK</span>
+                    </a>
                 </div>
 
                 <!-- Register Link -->
-                <div class="text-center pt-3">
+                <div class="text-center pt-2">
                     <p class="text-xs sm:text-sm font-semibold text-gray-600">
                         Belum punya akun? 
                         <a href="{{ route('register') }}" class="text-[#0052CC] font-bold hover:underline">
