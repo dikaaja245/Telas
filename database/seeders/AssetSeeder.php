@@ -5,13 +5,19 @@ namespace Database\Seeders;
 use App\Models\Asset;
 use App\Models\Category;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Schema;
 
 class AssetSeeder extends Seeder
 {
     public function run(): void
     {
+        // Disable foreign key checks to allow cleaning categories and assets
+        Schema::disableForeignKeyConstraints();
+
         Asset::query()->delete();
         Category::query()->delete();
+
+        Schema::enableForeignKeyConstraints();
 
         // --- Kategori ---
         $laptop = Category::create(['name' => 'Laptop', 'description' => 'Komputer Laptop']);
