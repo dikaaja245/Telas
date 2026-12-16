@@ -14,10 +14,25 @@
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans antialiased bg-[#F0F5FD]" x-data="{ sidebarOpen: true }">
+    <body class="font-sans antialiased bg-[#F0F5FD]"
+        x-data="{
+            sidebarOpen: true,
+            init() {
+                const saved = localStorage.getItem('telasSidebarOpen');
+
+                if (saved === null) {
+                    this.sidebarOpen = window.innerWidth >= 768;
+                } else {
+                    this.sidebarOpen = saved === '1';
+                }
+
+                this.$watch('sidebarOpen', (value) => localStorage.setItem('telasSidebarOpen', value ? '1' : '0'));
+            }
+        }">
         <div class="min-h-screen flex p-0 overflow-hidden">
-            <!-- Sidebar -->
-            <div :class="sidebarOpen ? 'w-64' : 'w-0'" class="transition-all duration-300 ease-in-out z-50 flex-shrink-0">
+            <!-- Sidebar (lebar dianimasikan, tertutup penuh saat sidebarOpen = false) -->
+            <div :class="sidebarOpen ? 'md:w-72' : 'md:w-0'"
+                class="w-0 flex-shrink-0 overflow-hidden transition-all duration-300 ease-in-out z-50">
                 @include('layouts.sidebar')
             </div>
 
@@ -26,11 +41,19 @@
                 <!-- Top Navigation Bar -->
                 <header class="bg-white px-4 py-3 flex items-center justify-between border-b border-gray-100 flex-shrink-0">
                     <div class="flex items-center gap-4">
-                        <button @click="sidebarOpen = !sidebarOpen" class="text-gray-500 hover:text-gray-700 hover:bg-gray-100 p-2 rounded-lg focus:outline-none transition" title="Menu">
-                            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <button @click="sidebarOpen = !sidebarOpen"
+                            class="text-gray-500 hover:text-indigo-600 hover:bg-indigo-50 p-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-200 transition"
+                            :aria-expanded="sidebarOpen ? 'true' : 'false'" aria-controls="app-sidebar"
+                            :title="sidebarOpen ? 'Tutup menu' : 'Buka menu'">
+                            <svg x-show="!sidebarOpen" x-cloak class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
                             </svg>
+                            <svg x-show="sidebarOpen" x-cloak class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                            </svg>
                         </button>
+
+                        <span class="text-sm font-black text-slate-700 tracking-tight">TELAS</span>
                     </div>
 
                     <!-- Right Top Actions -->
@@ -78,7 +101,7 @@
             </div>
             
             <!-- Mobile Overlay -->
-            <div x-show="sidebarOpen" class="fixed inset-0 z-40 bg-gray-600 bg-opacity-75 md:hidden" @click="sidebarOpen = false"></div>
+            <div x-show="sidebarOpen" x-transition.opacity.duration.300ms x-cloak class="fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-sm md:hidden" @click="sidebarOpen = false"></div>
         </div>
     </body>
 </html>

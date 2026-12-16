@@ -44,15 +44,25 @@ class AdminAssetManagementTest extends TestCase
         $admin = User::factory()->create(['role' => 'admin']);
         $asset = $this->createAsset(total: 5, available: 4);
 
-        $response = $this->actingAs($admin)->post(route('admin.assets.add-stock', $asset), [
-            'amount' => 3,
-        ]);
+        $response = $this->actingAs($admin)->post(route('admin.assets.add-stock', $asset));
 
         $response->assertRedirect();
         $response->assertSessionHas('success');
 
-        $this->assertSame(8, $asset->fresh()->total_stock);
-        $this->assertSame(7, $asset->fresh()->available_stock);
+        $this->assertSame(6, $asset->fresh()->total_stock);
+        $this->assertSame(5, $asset->fresh()->available_stock);
+    }
+
+    public function test_add_stock_button_has_no_amount_input(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+        $this->createAsset();
+
+        $response = $this->actingAs($admin)->get(route('admin.assets.index'));
+
+        $response->assertOk();
+        $response->assertDontSee('name="amount"', false);
+        $response->assertSee('+ Stok');
     }
 
     public function test_index_page_shows_slide_navigation_for_asset_categories(): void
@@ -152,6 +162,77 @@ class AdminAssetManagementTest extends TestCase
             'name' => 'Laptop Baru',
             'asset_code' => 'AST-011',
         ]);
+    }
+
+    public function test_add_asset_form_is_available_as_modal_on_index_page(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+        $this->createAsset();
+
+        $response = $this->actingAs($admin)->get(route('admin.assets.index'));
+
+        $response->assertOk();
+        $response->assertSee('Tambah Aset Baru');
+        $response->assertSee('Simpan Aset');
+        $response->assertSee(route('admin.assets.store'), false);
+    }
+
+    public function test_newly_created_asset_is_highlighted_on_index_page(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+        $asset = $this->createAsset();
+
+        $response = $this->actingAs($admin)
+            ->withSession(['new_asset_id' => $asset->id])
+            ->get(route('admin.assets.index'));
+
+        $response->assertOk();
+        $response->assertSee('Baru');
+        $response->assertSee($asset->asset_code);
+    }
+
+    public function test_index_page_shows_summary_panel_of_the_just_added_asset(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+        $asset = $this->createAsset();
+
+        $response = $this->actingAs($admin)
+            ->withSession(['new_asset_id' => $asset->id])
+            ->get(route('admin.assets.index'));
+
+        $response->assertOk();
+        $response->assertSee('Barang baru berhasil ditambahkan');
+        $response->assertSee($asset->name);
+        $response->assertSee($asset->asset_code);
+        $response->assertSee($asset->location);
+    }
+
+    public function test_summary_panel_is_hidden_without_a_new_asset_flash(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+        $this->createAsset();
+
+        $response = $this->actingAs($admin)->get(route('admin.assets.index'));
+
+        $response->assertOk();
+        $response->assertDontSee('Barang baru berhasil ditambahkan');
+    }
+
+    public function test_store_flashes_new_asset_id_for_highlighting(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+
+        $response = $this->actingAs($admin)->post(route('admin.assets.store'), [
+            'category_name' => 'Laptop',
+            'name' => 'Laptop Baru',
+            'total_stock' => 1,
+            'condition' => 'baik',
+        ]);
+
+        $created = Asset::where('name', 'Laptop Baru')->firstOrFail();
+
+        $response->assertRedirect(route('admin.assets.index'));
+        $response->assertSessionHas('new_asset_id', $created->id);
     }
 
     private function createAsset(int $total = 5, int $available = 5, string $code = 'LAP-001'): Asset

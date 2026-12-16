@@ -5,3 +5,218 @@
 [x-cloak] {
     display: none !important;
 }
+
+/* ============================================================
+   Animasi Dashboard (TELAS)
+   ============================================================ */
+@keyframes telas-fade-up {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 20px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes telas-fade-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes telas-float {
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+        transform: translate3d(0, -14px, 0) scale(1.04);
+    }
+}
+
+@keyframes telas-gradient {
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+@keyframes telas-shimmer {
+    0% {
+        transform: translateX(-160%) skewX(-12deg);
+    }
+    100% {
+        transform: translateX(260%) skewX(-12deg);
+    }
+}
+
+@keyframes telas-pulse-ring {
+    0% {
+        box-shadow: 0 0 0 0 rgba(96, 165, 250, 0.55);
+    }
+    70% {
+        box-shadow: 0 0 0 14px rgba(96, 165, 250, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(96, 165, 250, 0);
+    }
+}
+
+@keyframes telas-spin-slow {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes telas-blob {
+    0%,
+    100% {
+        border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
+    }
+    50% {
+        border-radius: 61% 39% 41% 59% / 58% 36% 64% 42%;
+    }
+}
+
+@keyframes telas-rise-bar {
+    from {
+        width: 0;
+    }
+}
+
+@keyframes telas-aurora {
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0) scale(1);
+        opacity: 0.5;
+    }
+    33% {
+        transform: translate3d(46px, -34px, 0) scale(1.18);
+        opacity: 0.85;
+    }
+    66% {
+        transform: translate3d(-34px, 26px, 0) scale(0.94);
+        opacity: 0.45;
+    }
+}
+
+@keyframes telas-bob {
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-6px) rotate(-4deg);
+    }
+}
+
+@keyframes telas-sheen {
+    0%,
+    62% {
+        transform: translateX(-170%) skewX(-12deg);
+        opacity: 0;
+    }
+    68% {
+        opacity: 0.85;
+    }
+    85% {
+        opacity: 0.85;
+    }
+    100% {
+        transform: translateX(270%) skewX(-12deg);
+        opacity: 0;
+    }
+}
+
+.animate-fade-up {
+    animation: telas-fade-up 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-in {
+    animation: telas-fade-in 0.9s ease both;
+}
+
+.animate-float {
+    animation: telas-float 7s ease-in-out infinite;
+}
+
+.animate-float-slow {
+    animation: telas-float 12s ease-in-out infinite;
+}
+
+.animate-gradient {
+    background-size: 220% 220%;
+    animation: telas-gradient 14s ease infinite;
+}
+
+.animate-shimmer {
+    animation: none;
+}
+
+.group:hover .animate-shimmer {
+    animation: telas-shimmer 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-pulse-ring {
+    animation: telas-pulse-ring 2.6s ease-out infinite;
+}
+
+.animate-spin-slow {
+    animation: telas-spin-slow 20s linear infinite;
+}
+
+.animate-blob {
+    animation: telas-blob 16s ease-in-out infinite;
+}
+
+.animate-bar {
+    animation: telas-rise-bar 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-aurora {
+    animation-name: telas-aurora;
+    animation-duration: 18s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+}
+
+.animate-bob {
+    animation-name: telas-bob;
+    animation-duration: 3.6s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+}
+
+.animate-sheen {
+    animation-name: telas-sheen;
+    animation-duration: 7s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-fade-up,
+    .animate-fade-in,
+    .animate-float,
+    .animate-float-slow,
+    .animate-gradient,
+    .animate-shimmer,
+    .group:hover .animate-shimmer,
+    .animate-pulse-ring,
+    .animate-spin-slow,
+    .animate-blob,
+    .animate-bar,
+    .animate-aurora,
+    .animate-bob,
+    .animate-sheen {
+        animation: none !important;
+    }
+}

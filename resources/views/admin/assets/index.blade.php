@@ -7,15 +7,17 @@
                 <p class="text-xs text-slate-500 mt-1">Pusat kontrol data inventaris peralatan dan perangkat sekolah.</p>
             </div>
             <div class="flex items-center space-x-3">
-                <a href="{{ route('admin.assets.create') }}" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-5 py-2.5 rounded-xl shadow-md shadow-indigo-200 transition duration-150 text-sm flex items-center space-x-2">
+                <button type="button" onclick="window.dispatchEvent(new CustomEvent('open-create-asset'))" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-5 py-2.5 rounded-xl shadow-md shadow-indigo-200 transition duration-150 text-sm flex items-center space-x-2">
                     <span>+</span>
                     <span>Tambah Aset Baru</span>
-                </a>
+                </button>
             </div>
         </div>
     </x-slot>
 
-    <div class="py-10 bg-slate-50 min-h-screen">
+    <div class="py-10 bg-slate-50 min-h-screen"
+        x-data="{ createOpen: {{ old('form_source') === 'create' ? 'true' : 'false' }}, newAssetOpen: true }"
+        @open-create-asset.window="createOpen = true">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-8">
 
             @if(session('success'))
@@ -67,7 +69,49 @@
             <!-- SLIDE DATA ASET PER KATEGORI -->
             @php
                 $assetCategories = $categories->filter(fn ($category) => $category->assets->isNotEmpty())->values();
+                $newAssetId = session('new_asset_id');
+                $newAsset = $newAssetId
+                    ? $categories->flatMap(fn ($category) => $category->assets)->firstWhere('id', $newAssetId)
+                    : null;
+                $newAssetCategoryIndex = $newAsset
+                    ? $assetCategories->search(fn ($category) => $category->assets->contains('id', $newAssetId))
+                    : null;
             @endphp
+
+            <!-- HASIL TAMBAH BARANG -->
+            @if($newAsset)
+                <div x-show="newAssetOpen" x-cloak class="bg-white rounded-3xl border-2 border-emerald-200 shadow-sm overflow-hidden">
+                    <div class="flex items-center gap-2 px-5 py-3 bg-emerald-50 border-b border-emerald-100">
+                        <span class="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs font-black">✓</span>
+                        <p class="text-xs font-black text-emerald-800 uppercase tracking-wider">Barang baru berhasil ditambahkan</p>
+                        <button type="button" @click="newAssetOpen = false" class="ml-auto w-7 h-7 rounded-lg bg-white/70 hover:bg-white text-emerald-700 flex items-center justify-center transition" title="Sembunyikan">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                        </button>
+                    </div>
+                    <div class="p-5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+                        <div>
+                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Kode Aset</p>
+                            <p class="mt-1 font-mono font-black text-sm text-indigo-600">{{ $newAsset->asset_code }}</p>
+                        </div>
+                        <div class="col-span-2">
+                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Nama Barang</p>
+                            <p class="mt-1 font-black text-sm text-slate-800">{{ $newAsset->name }}</p>
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Kategori</p>
+                            <p class="mt-1 font-semibold text-sm text-slate-700">{{ $newAsset->category->name ?? '-' }}</p>
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Stok</p>
+                            <p class="mt-1 font-black text-sm text-slate-800">{{ $newAsset->available_stock }} <span class="text-slate-400 font-normal">/ {{ $newAsset->total_stock }}</span></p>
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Lokasi</p>
+                            <p class="mt-1 font-semibold text-sm text-slate-700">{{ $newAsset->location }}</p>
+                        </div>
+                    </div>
+                </div>
+            @endif
 
             @if($assetCategories->isEmpty())
                 <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 p-12 text-center">
@@ -76,39 +120,32 @@
                     </div>
                     <h3 class="mt-4 text-lg font-black text-slate-800">Belum ada aset</h3>
                     <p class="text-sm text-slate-500 mt-1">Tambahkan aset baru untuk mulai mengelola inventaris.</p>
-                    <a href="{{ route('admin.assets.create') }}" class="mt-5 inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-xl text-xs font-bold shadow-md shadow-indigo-200 transition">+ Tambah Aset Baru</a>
+                    <button type="button" @click="createOpen = true" class="mt-5 inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-xl text-xs font-bold shadow-md shadow-indigo-200 transition">+ Tambah Aset Baru</button>
                 </div>
             @else
                 <div x-data="{
                         active: 0,
                         total: {{ $assetCategories->count() }},
                         init() {
+                            const target = {{ $newAssetCategoryIndex === false || $newAssetCategoryIndex === null ? 'null' : $newAssetCategoryIndex }};
                             const saved = parseInt(sessionStorage.getItem('assetsSlide') ?? '0', 10);
-                            this.active = (saved >= 0 && saved < this.total) ? saved : 0;
+                            let index = (saved >= 0 && saved < this.total) ? saved : 0;
+
+                            if (target !== null && target >= 0 && target < this.total) {
+                                index = target;
+                                sessionStorage.setItem('assetsSlide', index);
+                            }
+
+                            this.active = index;
                         },
                         setSlide(index) {
                             this.active = index;
                             sessionStorage.setItem('assetsSlide', index);
                         }
                     }" class="space-y-4">
-                    <!-- Navigasi slide -->
+                    <!-- Filter kategori -->
                     <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                            <div>
-                                <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400">
-                                    Kategori <span x-text="active + 1"></span> dari {{ $assetCategories->count() }}
-                                </p>
-                                <h3 class="text-lg font-black text-slate-800 mt-1">Data Aset per Kategori</h3>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <button type="button" @click="setSlide((active - 1 + total) % total)" class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-600 flex items-center justify-center transition" title="Kategori sebelumnya">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
-                                </button>
-                                <button type="button" @click="setSlide((active + 1) % total)" class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-600 flex items-center justify-center transition" title="Kategori berikutnya">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                                </button>
-                            </div>
-                        </div>
+                        <h3 class="text-lg font-black text-slate-800">Data Aset per Kategori</h3>
 
                         <!-- Tab kategori -->
                         <div class="mt-4 flex flex-wrap gap-2">
@@ -149,9 +186,19 @@
                                 </tr>
                             </thead>
                             <tbody class="text-sm divide-y divide-slate-100">
-                                @forelse($category->assets as $asset)
-                                    <tr class="hover:bg-indigo-50/25 transition">
-                                        <td class="p-5 font-mono font-bold text-xs text-indigo-600">{{ $asset->asset_code }}</td>
+                                @php
+                                    $slideAssets = $newAssetId
+                                        ? $category->assets->sortBy(fn ($asset) => $newAssetId === $asset->id ? 0 : 1)->values()
+                                        : $category->assets;
+                                @endphp
+                                @forelse($slideAssets as $asset)
+                                    <tr class="transition {{ $newAssetId === $asset->id ? 'bg-emerald-50/70 ring-1 ring-inset ring-emerald-200' : 'hover:bg-indigo-50/25' }}">
+                                        <td class="p-5 font-mono font-bold text-xs text-indigo-600">
+                                            {{ $asset->asset_code }}
+                                            @if($newAssetId === $asset->id)
+                                                <span class="ml-2 inline-block align-middle bg-emerald-600 text-white text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full">Baru</span>
+                                            @endif
+                                        </td>
                                         <td class="p-5 font-bold text-slate-800">{{ $asset->name }}</td>
                                         <td class="p-5 text-slate-600 text-xs">{{ $asset->location }}</td>
                                         <td class="p-5 text-center">
@@ -171,10 +218,9 @@
                                         </td>
                                         <td class="p-5 text-center align-top" x-data="{ editOpen: false }">
                                             <div class="flex justify-center items-center space-x-2">
-                                                <form action="{{ route('admin.assets.add-stock', $asset->id) }}" method="POST" class="flex items-center space-x-1">
+                                                <form action="{{ route('admin.assets.add-stock', $asset->id) }}" method="POST">
                                                     @csrf
-                                                    <input type="number" name="amount" value="1" min="1" class="border border-slate-200 rounded-xl p-1.5 w-14 text-xs text-center focus:ring-indigo-500 focus:border-indigo-500" required>
-                                                    <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-xl text-xs font-bold shadow-sm transition whitespace-nowrap">+ Stok</button>
+                                                    <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-1.5 rounded-xl text-xs font-bold shadow-sm transition whitespace-nowrap">+ Stok</button>
                                                 </form>
 
                                                 <button type="button" @click="editOpen = true" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3.5 py-1.5 rounded-xl text-xs font-bold shadow-sm transition">Edit</button>
@@ -256,8 +302,93 @@
                     </div>
                         </div>
                     @endforeach
+
+                    <!-- Navigasi bawah -->
+                    <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+                        <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                            Kategori <span x-text="active + 1"></span> dari {{ $assetCategories->count() }}
+                        </p>
+                        <div class="flex items-center gap-2">
+                            <button type="button" @click="setSlide((active - 1 + total) % total)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-600 text-xs font-bold transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                                Sebelumnya
+                            </button>
+                            <button type="button" @click="setSlide((active + 1) % total)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-md shadow-indigo-100 transition">
+                                Berikutnya
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                            </button>
+                        </div>
+                    </div>
                 </div>
             @endif
+
+            <!-- MODAL TAMBAH ASET -->
+            <div x-show="createOpen" x-cloak x-transition.opacity.duration.200ms class="fixed inset-0 z-[60] flex items-start sm:items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm overflow-y-auto">
+                <div @click.away="createOpen = false" class="bg-white rounded-2xl w-full max-w-sm shadow-2xl overflow-hidden my-6">
+                    <div class="bg-gradient-to-r from-indigo-600 to-blue-600 px-4 py-3 text-white flex items-center justify-between gap-3">
+                        <h3 class="text-sm font-black">Tambah Aset Baru</h3>
+                        <button type="button" @click="createOpen = false" class="w-7 h-7 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center transition" title="Tutup">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                        </button>
+                    </div>
+
+                    <form action="{{ route('admin.assets.store') }}" method="POST" class="p-4 space-y-2.5">
+                        @csrf
+                        <input type="hidden" name="form_source" value="create">
+
+                        @if($errors->any() && old('form_source') === 'create')
+                            <div class="bg-rose-50 border border-rose-200 text-rose-800 px-3 py-2 rounded-lg text-[11px] space-y-0.5">
+                                @foreach($errors->all() as $error)
+                                    <div>• {{ $error }}</div>
+                                @endforeach
+                            </div>
+                        @endif
+
+                        <div class="space-y-1">
+                            <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">Kategori</label>
+                            <input type="text" name="category_name" list="category-options" value="{{ old('category_name') }}" placeholder="Pilih / ketik kategori baru" class="w-full border border-slate-200 bg-slate-50/50 rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100" required>
+                        </div>
+
+                        <div class="space-y-1">
+                            <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">Nama Barang</label>
+                            <input type="text" name="name" value="{{ old('name') }}" placeholder="Contoh: Laptop Lenovo" class="w-full border border-slate-200 bg-slate-50/50 rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100" required>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <div class="space-y-1">
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">Total Stok</label>
+                                <input type="number" name="total_stock" value="{{ old('total_stock', 1) }}" min="1" class="w-full border border-slate-200 bg-slate-50/50 rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100" required>
+                            </div>
+
+                            <div class="space-y-1">
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">Kondisi</label>
+                                <select name="condition" class="w-full border border-slate-200 bg-slate-50/50 rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100" required>
+                                    <option value="baik" @selected(old('condition', 'baik') === 'baik')>Berfungsi Baik</option>
+                                    <option value="rusak_ringan" @selected(old('condition') === 'rusak_ringan')>Perlu Perbaikan Ringan</option>
+                                    <option value="rusak_berat" @selected(old('condition') === 'rusak_berat')>Perlu Perbaikan Berat</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <div class="space-y-1">
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">Kode Aset</label>
+                                <input type="text" value="{{ $nextAssetCode }}" class="w-full border border-slate-200 bg-slate-100 rounded-lg px-2.5 py-2 text-xs font-mono font-bold text-slate-500" readonly tabindex="-1">
+                            </div>
+
+                            <div class="space-y-1">
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">Lokasi</label>
+                                <input type="text" value="{{ $defaultLocation }}" class="w-full border border-slate-200 bg-slate-100 rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-500" readonly tabindex="-1">
+                            </div>
+                        </div>
+
+                        <div class="flex gap-2.5 pt-1">
+                            <button type="button" @click="createOpen = false" class="flex-1 px-3 py-2 bg-slate-100 text-slate-700 rounded-lg text-xs font-bold hover:bg-slate-200 transition">Batal</button>
+                            <button type="submit" class="flex-1 px-3 py-2 bg-gradient-to-r from-indigo-600 to-blue-600 text-white rounded-lg text-xs font-bold shadow-md shadow-indigo-100 hover:from-indigo-700 hover:to-blue-700 transition">Simpan Aset</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
 
         </div>
     </div>

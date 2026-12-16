@@ -1,4 +1,4 @@
-<aside class="fixed inset-y-0 left-0 z-50 w-64 m-4 rounded-3xl bg-gradient-to-b from-[#1E88E5] to-[#1565C0] text-white shadow-2xl shadow-blue-500/30 transform transition-all duration-300 ease-in-out md:static md:inset-auto flex flex-col justify-between" :class="sidebarOpen ? 'translate-x-0 opacity-100' : '-translate-x-full opacity-0'">
+<aside id="app-sidebar" class="fixed inset-y-0 left-0 z-50 w-64 m-4 rounded-3xl bg-gradient-to-b from-[#1E88E5] to-[#1565C0] text-white shadow-2xl shadow-blue-500/30 transform transition-all duration-300 ease-in-out md:static md:inset-auto md:h-[calc(100vh-2rem)] md:overflow-y-auto md:translate-x-0 md:opacity-100 flex flex-col justify-between" :class="sidebarOpen ? 'translate-x-0 opacity-100' : '-translate-x-full opacity-0'">
     <div class="p-6">
         <!-- 1. Nama Brand: TELAS -->
         <div class="px-2 mb-8 cursor-pointer group" @click="sidebarOpen = !sidebarOpen">
@@ -8,7 +8,7 @@
             </p>
         </div>
 
-        <div class="space-y-2">
+        <div class="space-y-2" @click="if ($event.target.closest('a')) sidebarOpen = false">
             @php
                 $user = auth()->user();
                 $hasCompletedProfile = $user ? (!empty($user->identifier_number) && !empty($user->kelas) && !empty($user->jurusan)) : false;

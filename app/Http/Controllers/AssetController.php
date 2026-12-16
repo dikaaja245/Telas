@@ -18,8 +18,10 @@ class AssetController extends Controller
         $conditionBaikCount = Asset::where('condition', 'baik')->count();
         $perluPerhatianCount = Asset::whereIn('condition', ['rusak_ringan', 'rusak_berat'])->count();
         $totalUnitCount = Asset::sum('total_stock');
+        $nextAssetCode = $this->generateAssetCode();
+        $defaultLocation = self::DEFAULT_LOCATION;
 
-        return view('admin.assets.index', compact('categories', 'totalAssets', 'conditionBaikCount', 'perluPerhatianCount', 'totalUnitCount'));
+        return view('admin.assets.index', compact('categories', 'totalAssets', 'conditionBaikCount', 'perluPerhatianCount', 'totalUnitCount', 'nextAssetCode', 'defaultLocation'));
     }
 
     public function create()
@@ -40,9 +42,11 @@ class AssetController extends Controller
         $data['available_stock'] = $data['total_stock'];
         unset($data['category_name']);
 
-        Asset::create($data);
+        $asset = Asset::create($data);
 
-        return redirect()->route('admin.assets.index')->with('success', 'Aset berhasil ditambahkan dengan kode '.$data['asset_code'].'.');
+        return redirect()->route('admin.assets.index')
+            ->with('success', 'Aset berhasil ditambahkan dengan kode '.$data['asset_code'].'.')
+            ->with('new_asset_id', $asset->id);
     }
 
     public function edit(Asset $asset)
@@ -116,14 +120,16 @@ class AssetController extends Controller
 
     public function addStock(Request $request, Asset $asset)
     {
-        $request->validate([
-            'amount' => 'required|integer|min:1',
+        $validated = $request->validate([
+            'amount' => 'sometimes|integer|min:1',
         ]);
 
-        $asset->increment('total_stock', $request->amount);
-        $asset->increment('available_stock', $request->amount);
+        $amount = $validated['amount'] ?? 1;
 
-        return back()->with('success', 'Berhasil menambahkan '.$request->amount.' unit stok untuk '.$asset->name.'.');
+        $asset->increment('total_stock', $amount);
+        $asset->increment('available_stock', $amount);
+
+        return back()->with('success', 'Berhasil menambahkan '.$amount.' unit stok untuk '.$asset->name.'.');
     }
 
     public function destroy(Asset $asset)
