@@ -9,7 +9,6 @@
         <!-- Illustrasi Laptop -->
         <div class="hidden md:block w-48 h-auto opacity-90">
             <svg viewBox="0 0 200 150" class="w-full h-full fill-white">
-                <!-- Laptop illustration simplified -->
                 <rect x="20" y="20" width="160" height="100" rx="6" fill="white" fill-opacity="0.2"/>
                 <rect x="30" y="30" width="140" height="80" rx="2" fill="white"/>
                 <path d="M70 50 L130 70 L70 90 Z" fill="#0066FF"/>
@@ -51,10 +50,6 @@
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 19a2 2 0 01-2-2V7a2 2 0 012-2h4l2 2h4a2 2 0 012 2v1M5 19h14a2 2 0 002-2v-5a2 2 0 00-2-2H9l-2-2H5a2 2 0 00-2 2v5a2 2 0 002 2z"/></svg>
                 </div>
                 <h3 class="text-xl font-extrabold text-gray-800">Daftar Kategori</h3>
-            </div>
-            <div class="relative w-64">
-                <span class="absolute left-3 top-3 text-gray-400">🔍</span>
-                <input type="text" placeholder="Cari kategori..." class="w-full pl-9 pr-4 py-2 bg-gray-50 rounded-full border border-gray-200 focus:bg-white transition">
             </div>
         </div>
 
