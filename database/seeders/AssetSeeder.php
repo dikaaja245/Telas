@@ -8,16 +8,22 @@ use App\Models\BorrowingEvidence;
 use App\Models\Category;
 use App\Models\MaintenanceLog;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Schema;
 
 class AssetSeeder extends Seeder
 {
     public function run(): void
     {
+        // Disable foreign key checks to allow cleaning categories and assets
+        Schema::disableForeignKeyConstraints();
+
         MaintenanceLog::query()->delete();
         BorrowingEvidence::query()->delete();
         Borrowing::query()->delete();
         Asset::query()->delete();
         Category::query()->delete();
+
+        Schema::enableForeignKeyConstraints();
 
         // --- Kategori ---
         $laptop = Category::create(['name' => 'Laptop', 'description' => 'Komputer Laptop']);
