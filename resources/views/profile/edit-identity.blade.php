@@ -35,15 +35,15 @@
         <!-- Compact Card Container -->
         <div class="bg-slate-900 rounded-3xl shadow-xl border border-slate-800 overflow-hidden p-6 sm:p-8">
             <!-- User Profile Header -->
-            <div class="bg-gradient-to-r from-slate-100 to-slate-200 dark:from-slate-800 dark:to-slate-950 -mx-6 -mt-6 sm:-mx-8 sm:-mt-8 p-6 sm:p-8 text-center text-slate-900 dark:text-white mb-8 border-b border-slate-300 dark:border-slate-700">
+            <div class="bg-slate-800/40 dark:bg-slate-800/60 -mx-6 -mt-6 sm:-mx-8 sm:-mt-8 p-6 sm:p-8 text-center mb-8 border-b border-slate-700/60">
                 @php
                     $displayName = $isComplete ? $user->name : 'Profil Anda';
                 @endphp
-                <div class="w-20 h-20 rounded-2xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-amber-600 dark:text-amber-400 font-black text-3xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+                <div class="w-20 h-20 rounded-2xl bg-slate-800 border border-slate-700 text-amber-500 dark:text-amber-400 font-black text-3xl flex items-center justify-center mx-auto mb-4 shadow-lg">
                     {{ substr($user->name, 0, 1) }}
                 </div>
                 <h3 class="text-xl font-extrabold text-slate-900 dark:text-white">{{ $displayName }}</h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Sistem Administrasi Inventaris Sekolah</p>
+                <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Sistem Administrasi Inventaris Sekolah</p>
             </div>
 
             <!-- Stacked Compact Form -->
