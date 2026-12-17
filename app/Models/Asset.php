@@ -13,6 +13,7 @@ class Asset extends Model
         'asset_code',
         'brand',
         'name',
+        'specification',
         'location',
         'total_stock',
         'available_stock',
