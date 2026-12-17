@@ -217,7 +217,9 @@ html.light .bg-slate-950\/80 { background-color: rgba(203, 213, 225, 0.9) !impor
 html.light .bg-slate-950\/60 { background-color: rgba(203, 213, 225, 0.7) !important; }
 html.light .bg-slate-950\/40 { background-color: rgba(203, 213, 225, 0.5) !important; }
 html.light .bg-slate-800 { background-color: #94a3b8 !important; }
-html.light .bg-slate-800\/40 { background-color: rgba(148, 163, 184, 0.6) !important; }
+html.light .bg-slate-800\/40 { background-color: rgba(148, 163, 184, 0.45) !important; }
+html.light .bg-slate-800\/60 { background-color: rgba(148, 163, 184, 0.55) !important; }
+html.light .bg-slate-800\/80 { background-color: rgba(148, 163, 184, 0.65) !important; }
 
 /* Improved readability for light mode text */
 html.light .text-white { color: #0f172a !important; }
@@ -232,6 +234,16 @@ html.light .text-gray-500 { color: #475569 !important; }
 html.light .text-gray-600 { color: #334155 !important; }
 html.light .text-gray-700 { color: #1e293b !important; }
 html.light .text-gray-800 { color: #0f172a !important; }
+
+/* Vibrant yet readable accent colors in light mode */
+html.light .text-amber-300 { color: #b45309 !important; }
+html.light .text-amber-400 { color: #d97706 !important; }
+html.light .text-amber-500 { color: #b45309 !important; }
+html.light .text-emerald-300 { color: #047857 !important; }
+html.light .text-emerald-400 { color: #059669 !important; }
+html.light .text-blue-300 { color: #1d4ed8 !important; }
+html.light .text-blue-400 { color: #2563eb !important; }
+html.light .text-rose-400 { color: #e11d48 !important; }
 
 html.light input, html.light select, html.light textarea { background-color: #ffffff !important; color: #0f172a !important; border-color: #94a3b8 !important; }
 html.light input::placeholder, html.light textarea::placeholder { color: #64748b !important; }
