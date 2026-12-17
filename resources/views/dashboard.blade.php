@@ -1,53 +1,43 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-700 via-indigo-700 to-slate-900 animate-gradient text-white shadow-xl shadow-indigo-900/20">
-            <!-- Dekorasi latar -->
+        <div class="relative overflow-hidden rounded-xl bg-white border border-[#E2E8F0] shadow-sm">
+            <!-- Aksen dekoratif halus -->
             <div class="pointer-events-none absolute inset-0">
-                <div class="absolute -top-20 -right-10 h-64 w-64 rounded-full bg-blue-400/30 blur-3xl animate-float"></div>
-                <div class="absolute -bottom-24 left-1/4 h-72 w-72 rounded-full bg-indigo-400/25 blur-3xl animate-float-slow"></div>
-                <div class="absolute -top-16 left-2/3 h-40 w-40 rounded-full bg-cyan-300/20 blur-2xl animate-blob"></div>
-                <div class="absolute inset-0 opacity-[0.07]"
-                    style="background-image: radial-gradient(circle at 1px 1px, #ffffff 1px, transparent 0); background-size: 26px 26px;"></div>
+                <div class="absolute -top-24 -right-16 h-56 w-56 rounded-full bg-[#F8FAFC] blur-3xl"></div>
+                <div class="absolute -bottom-20 left-1/3 h-48 w-48 rounded-full bg-[#F8FAFC] blur-3xl"></div>
             </div>
 
-            <div class="relative flex flex-col md:flex-row md:items-center justify-between gap-6 p-6 md:p-8">
-                <div class="animate-fade-up">
-                    <span class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-[11px] font-bold uppercase tracking-widest text-blue-100 ring-1 ring-inset ring-white/25 backdrop-blur">
-                        <span class="relative flex h-2 w-2">
-                            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
-                            <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span>
+            <div class="relative flex flex-col md:flex-row md:items-center justify-between gap-5 p-6 sm:p-7">
+                <div>
+                    <div class="flex items-center gap-2.5">
+                        <span class="inline-flex items-center gap-1.5 rounded-full bg-[#F8FAFC] border border-[#E2E8F0] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#1E40AF]">
+                            <span class="relative flex h-1.5 w-1.5">
+                                <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                            </span>
+                            Sistem Aktif
                         </span>
-                        TELAS Enterprise System
-                    </span>
-                    <h1 class="mt-3 animate-gradient bg-gradient-to-r from-white via-sky-200 to-white bg-clip-text text-3xl font-black tracking-tight text-transparent md:text-4xl">Dashboard Utama</h1>
-                    <p class="mt-2 max-w-xl text-sm text-blue-100/80">
-                        Sistem Pengelolaan &amp; Peminjaman Inventaris Peralatan (Laptop, Kabel, Router, dll)
+                        <span class="hidden sm:inline text-[11px] font-semibold text-[#0F172A]/60">{{ now()->format('d F Y') }}</span>
+                    </div>
+                    <h1 class="mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-[#0F172A]">Dashboard Utama</h1>
+                    <p class="mt-1.5 max-w-xl text-sm text-[#0F172A]/70">
+                        Sistem pengelolaan &amp; peminjaman inventaris peralatan (laptop, kabel, router, dan lainnya).
                     </p>
                 </div>
 
-                <div class="animate-fade-up flex items-center gap-3 rounded-2xl border border-white/20 bg-white/10 px-4 py-3 backdrop-blur-md transition-transform duration-300 hover:scale-[1.03]"
-                    style="animation-delay: 140ms">
-                    <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-white text-lg font-black text-blue-700 shadow-lg animate-pulse-ring">
+                <div class="flex items-center gap-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2.5">
+                    <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-[#1E40AF] text-base font-bold text-white">
                         {{ substr(auth()->user()->name, 0, 1) }}
                     </div>
                     <div>
-                        <div class="text-xs text-blue-200">Login sebagai:</div>
-                        <div class="text-sm font-bold text-white">{{ auth()->user()->name }}</div>
+                        <div class="text-[11px] text-[#0F172A]/60">Login sebagai</div>
+                        <div class="text-sm font-semibold text-[#0F172A]">{{ auth()->user()->name }}</div>
                     </div>
                 </div>
             </div>
         </div>
     </x-slot>
 
-    <div class="relative min-h-screen overflow-hidden bg-gradient-to-b from-slate-100 via-slate-50 to-slate-100 py-12">
-        <!-- Aurora latar bergerak -->
-        <div class="pointer-events-none absolute inset-0 overflow-hidden">
-            <div class="absolute -left-24 top-24 h-72 w-72 rounded-full bg-blue-300/30 blur-3xl animate-aurora"></div>
-            <div class="absolute right-0 top-1/3 h-80 w-80 rounded-full bg-indigo-300/25 blur-3xl animate-aurora [animation-delay:-6s]"></div>
-            <div class="absolute bottom-16 left-1/3 h-72 w-72 rounded-full bg-emerald-200/25 blur-3xl animate-aurora [animation-delay:-12s]"></div>
-        </div>
-
-        <div class="relative mx-auto max-w-7xl space-y-8 sm:px-6 lg:px-8">
+            <div class="relative mx-auto max-w-7xl space-y-8 sm:px-6 lg:px-8">
 
             @if(auth()->user()->role === 'admin' || auth()->user()->role === 'kajur')
                 @php
@@ -56,129 +46,97 @@
                 @endphp
 
                 <!-- Statistik Utama Admin -->
-                <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
                     <!-- Total Jenis Aset -->
-                    <div class="animate-fade-up group relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 p-6 text-white shadow-lg shadow-blue-900/20 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl"
-                        style="animation-delay: 60ms">
-                        <div class="pointer-events-none absolute -right-8 -top-10 h-32 w-32 rounded-full bg-white/15 blur-2xl transition-transform duration-500 group-hover:scale-125"></div>
-                        <div class="pointer-events-none absolute -bottom-5 -right-2 select-none text-8xl opacity-10 transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110">💻</div>
-                        <div class="pointer-events-none absolute inset-0 overflow-hidden">
-                            <div class="absolute inset-y-0 left-0 w-1/2 animate-sheen bg-gradient-to-r from-transparent via-white/25 to-transparent"></div>
-                        </div>
-                        <div class="relative">
-                            <div class="flex items-start justify-between">
-                                <p class="text-[10px] font-bold uppercase tracking-widest text-blue-100/90">Total Jenis Aset</p>
-                                <span class="relative flex h-2.5 w-2.5">
-                                    <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-300 opacity-75"></span>
-                                    <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-300"></span>
-                                </span>
+                    <div class="group relative overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-5 shadow-sm transition-all duration-200 hover:border-[#1E40AF]/40 hover:shadow-md">
+                        <div class="relative flex items-start justify-between">
+                            <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-[#1E40AF]">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
                             </div>
-                            <h3 class="mt-2 text-4xl font-black leading-none" x-data="countUp({{ $totalAssets ?? 0 }})" x-text="value">{{ $totalAssets ?? 0 }}</h3>
-                            <p class="mt-3 inline-block rounded-lg bg-blue-700/60 px-3 py-1.5 text-[11px] font-medium text-white/90">Laptop, Kabel, &amp; Alat Lain</p>
+                            <p class="text-[10px] font-bold uppercase tracking-widest text-[#0F172A]/60">Total Jenis Aset</p>
                         </div>
+                        <h3 class="relative mt-4 text-3xl font-bold leading-none text-[#0F172A]">{{ $totalAssets ?? 0 }}</h3>
+                        <p class="relative mt-2.5 text-[11px] font-medium text-[#0F172A]/60">Laptop, kabel, &amp; alat lainnya</p>
                     </div>
 
                     <!-- Stok Unit Tersedia -->
-                    <div class="animate-fade-up group relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 p-6 text-white shadow-lg shadow-emerald-900/20 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl"
-                        style="animation-delay: 140ms">
-                        <div class="pointer-events-none absolute -right-8 -top-10 h-32 w-32 rounded-full bg-white/15 blur-2xl transition-transform duration-500 group-hover:scale-125"></div>
-                        <div class="pointer-events-none absolute -bottom-5 -right-2 select-none text-8xl opacity-10 transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110">📦</div>
-                        <div class="pointer-events-none absolute inset-0 overflow-hidden">
-                            <div class="absolute inset-y-0 left-0 w-1/2 animate-sheen bg-gradient-to-r from-transparent via-white/25 to-transparent [animation-delay:-1.75s]"></div>
-                        </div>
-                        <div class="relative">
-                            <p class="text-[10px] font-bold uppercase tracking-widest text-emerald-100/90">Stok Unit Tersedia</p>
-                            <h3 class="mt-2 text-4xl font-black leading-none">
-                                <span x-data="countUp({{ $availableStock ?? 0 }})" x-text="value">{{ $availableStock ?? 0 }}</span>
-                                <span class="text-base font-bold text-emerald-100/70">/ {{ $totalStock ?? 0 }}</span>
-                            </h3>
-                            <div class="mt-3 h-1.5 overflow-hidden rounded-full bg-white/25">
-                                <div class="h-full rounded-full bg-white/90 animate-bar" style="width: {{ $stockPercent }}%"></div>
+                    <div class="group relative overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-5 shadow-sm transition-all duration-200 hover:border-[#1E40AF]/40 hover:shadow-md">
+                        <div class="relative flex items-start justify-between">
+                            <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-emerald-600">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
                             </div>
-                            <p class="mt-2 text-[11px] font-medium text-emerald-50/90">{{ $stockPercent }}% unit siap dipinjam</p>
+                            <p class="text-[10px] font-bold uppercase tracking-widest text-[#0F172A]/60">Stok Unit Tersedia</p>
                         </div>
+                        <h3 class="relative mt-4 text-3xl font-bold leading-none text-[#0F172A]">
+                            <span>{{ $availableStock ?? 0 }}</span>
+                            <span class="text-base font-semibold text-[#0F172A]/60">/ {{ $totalStock ?? 0 }}</span>
+                        </h3>
+                        <div class="relative mt-3.5 h-1.5 overflow-hidden rounded-full bg-[#F8FAFC] border border-[#E2E8F0]">
+                            <div class="h-full rounded-full bg-emerald-500" style="width: {{ $stockPercent }}%"></div>
+                        </div>
+                        <p class="relative mt-2 text-[11px] font-medium text-[#0F172A]/60">{{ $stockPercent }}% unit siap dipinjam</p>
                     </div>
 
                     <!-- Pinjaman Aktif -->
-                    <div class="animate-fade-up group relative overflow-hidden rounded-3xl bg-gradient-to-br from-amber-500 via-amber-600 to-orange-700 p-6 text-white shadow-lg shadow-amber-900/20 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl"
-                        style="animation-delay: 220ms">
-                        <div class="pointer-events-none absolute -right-8 -top-10 h-32 w-32 rounded-full bg-white/15 blur-2xl transition-transform duration-500 group-hover:scale-125"></div>
-                        <div class="pointer-events-none absolute -bottom-5 -right-2 select-none text-8xl opacity-10 transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110">⚡</div>
-                        <div class="pointer-events-none absolute inset-0 overflow-hidden">
-                            <div class="absolute inset-y-0 left-0 w-1/2 animate-sheen bg-gradient-to-r from-transparent via-white/25 to-transparent [animation-delay:-3.5s]"></div>
-                        </div>
-                        <div class="relative">
-                            <div class="flex items-start justify-between">
-                                <p class="text-[10px] font-bold uppercase tracking-widest text-amber-100/90">Pinjaman Aktif</p>
-                                <span class="relative flex h-2.5 w-2.5">
-                                    <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-75"></span>
-                                    <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-white"></span>
-                                </span>
+                    <div class="group relative overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-5 shadow-sm transition-all duration-200 hover:border-[#1E40AF]/40 hover:shadow-md">
+                        <div class="relative flex items-start justify-between">
+                            <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-amber-600">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                             </div>
-                            <h3 class="mt-2 text-4xl font-black leading-none" x-data="countUp({{ $activeBorrowings ?? 0 }})" x-text="value">{{ $activeBorrowings ?? 0 }}</h3>
-                            <p class="mt-3 inline-block rounded-lg bg-amber-700/60 px-3 py-1.5 text-[11px] font-medium text-white/90">Sedang Dipinjam</p>
+                            <p class="text-[10px] font-bold uppercase tracking-widest text-[#0F172A]/60">Pinjaman Aktif</p>
                         </div>
+                        <h3 class="relative mt-4 text-3xl font-bold leading-none text-[#0F172A]">{{ $activeBorrowings ?? 0 }}</h3>
+                        <p class="relative mt-2.5 text-[11px] font-medium text-[#0F172A]/60">Sedang dipinjam saat ini</p>
                     </div>
 
                     <!-- Terlambat & Perbaikan -->
-                    <div class="animate-fade-up group relative overflow-hidden rounded-3xl bg-gradient-to-br from-rose-500 via-rose-600 to-red-700 p-6 text-white shadow-lg shadow-rose-900/20 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl"
-                        style="animation-delay: 300ms">
-                        <div class="pointer-events-none absolute -right-8 -top-10 h-32 w-32 rounded-full bg-white/15 blur-2xl transition-transform duration-500 group-hover:scale-125"></div>
-                        <div class="pointer-events-none absolute -bottom-5 -right-2 select-none text-8xl opacity-10 transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110">⚠️</div>
-                        <div class="pointer-events-none absolute inset-0 overflow-hidden">
-                            <div class="absolute inset-y-0 left-0 w-1/2 animate-sheen bg-gradient-to-r from-transparent via-white/25 to-transparent [animation-delay:-5.25s]"></div>
-                        </div>
-                        <div class="relative">
-                            <div class="flex items-start justify-between">
-                                <p class="text-[10px] font-bold uppercase tracking-widest text-rose-100/90">Terlambat &amp; Perbaikan</p>
-                                @if($attentionCount > 0)
-                                    <span class="relative flex h-2.5 w-2.5">
-                                        <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-75"></span>
-                                        <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-white"></span>
-                                    </span>
-                                @endif
+                    <div class="group relative overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-5 shadow-sm transition-all duration-200 hover:border-[#1E40AF]/40 hover:shadow-md">
+                        <div class="relative flex items-start justify-between">
+                            <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-rose-600">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 9v2m0 4h.01M5.07 19h13.86c1.54 0 2.5-1.67 1.73-3L13.73 4c-.77-1.33-2.69-1.33-3.46 0L3.34 16c-.77 1.33.19 3 1.73 3z"/></svg>
                             </div>
-                            <h3 class="mt-2 text-4xl font-black leading-none">
-                                <span x-data="countUp({{ $overdueBorrowings ?? 0 }})" x-text="value">{{ $overdueBorrowings ?? 0 }}</span>
-                                <span class="text-base font-bold text-rose-100/70">/ {{ $inMaintenance ?? 0 }}</span>
-                            </h3>
-                            <p class="mt-3 inline-block rounded-lg bg-rose-700/60 px-3 py-1.5 text-[11px] font-medium text-white/90">Overdue / Maintenance</p>
+                            <p class="text-[10px] font-bold uppercase tracking-widest text-[#0F172A]/60">Terlambat &amp; Perbaikan</p>
                         </div>
+                        <h3 class="relative mt-4 text-3xl font-bold leading-none text-[#0F172A]">
+                            <span>{{ $overdueBorrowings ?? 0 }}</span>
+                            <span class="text-base font-semibold text-[#0F172A]/60">/ {{ $inMaintenance ?? 0 }}</span>
+                        </h3>
+                        <p class="relative mt-2.5 text-[11px] font-medium text-[#0F172A]/60">Overdue / maintenance log</p>
                     </div>
                 </div>
 
                 <!-- Rekap Kategori -->
                 @if(isset($categoryStats) && $categoryStats->count() > 0)
-                    <div class="animate-fade-up rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8" style="animation-delay: 360ms">
-                        <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
-                            <h3 class="flex items-center gap-2 text-xl font-black text-slate-800">
-                                <span class="flex h-9 w-9 animate-bob items-center justify-center rounded-xl bg-blue-50 text-base">🏷️</span>
-                                <span>Statistik Kategori Peralatan (Laptop, Kabel, dll)</span>
+                    <div class="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-6 shadow-sm sm:p-7">
+                        <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+                            <h3 class="flex items-center gap-2.5 text-base font-bold text-[#0F172A]">
+                                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-[#1E40AF]">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M7 7h.01M7 3h5l.5.5a1 1 0 01.71.3L18 8V8m0 8a2 2 0 01-2 2H6a4 4 0 010-8h2m4 10h2"/></svg>
+                                </span>
+                                <span>Statistik Kategori Peralatan</span>
                             </h3>
-                            <span class="rounded-full bg-slate-100 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-500">{{ $categoryStats->count() }} kategori</span>
+                            <span class="rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] px-2.5 py-1 text-[11px] font-semibold text-[#0F172A]/70">{{ $categoryStats->count() }} kategori</span>
                         </div>
 
-                        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                             @foreach($categoryStats as $cat)
                                 @php
                                     $share = ($totalAssets ?? 0) > 0 ? round(($cat->assets_count / max($totalAssets, 1)) * 100) : 0;
                                 @endphp
-                                <div class="group animate-fade-up relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:bg-white hover:shadow-lg"
-                                    style="animation-delay: {{ 420 + $loop->index * 80 }}ms">
-                                    <div class="pointer-events-none absolute -right-6 -top-8 h-20 w-20 rounded-full bg-blue-100/60 blur-xl transition-transform duration-500 group-hover:scale-150"></div>
+                                <div class="group relative overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 transition-all duration-200 hover:border-[#1E40AF] hover:bg-[#FFFFFF] hover:shadow-sm">
                                     <div class="relative flex items-start justify-between gap-3">
-                                        <div>
-                                            <h4 class="text-base font-bold text-slate-800">{{ $cat->name }}</h4>
-                                            <p class="mt-1 text-xs text-slate-500">{{ $cat->description ?? 'Kategori peralatan prakttek & lab' }}</p>
+                                        <div class="min-w-0">
+                                            <h4 class="text-sm font-semibold text-[#0F172A] truncate">{{ $cat->name }}</h4>
+                                            <p class="mt-0.5 text-[11px] text-[#0F172A]/60 truncate">{{ $cat->description ?? 'Kategori peralatan praktik &amp; lab' }}</p>
                                         </div>
-                                        <span class="shrink-0 rounded-xl bg-blue-600 px-3 py-1.5 text-xs font-black text-white shadow-sm transition-transform duration-300 group-hover:scale-110">
-                                            <span x-data="countUp({{ $cat->assets_count }})" x-text="value">{{ $cat->assets_count }}</span> Item
+                                        <span class="shrink-0 rounded-lg bg-[#1E40AF] px-2.5 py-1 text-[11px] font-bold text-white">
+                                            <span>{{ $cat->assets_count }}</span>
                                         </span>
                                     </div>
-                                    <div class="relative mt-4 h-1.5 overflow-hidden rounded-full bg-slate-200/80">
-                                        <div class="h-full rounded-full bg-gradient-to-r from-blue-500 to-indigo-500 animate-bar" style="width: {{ $share }}%"></div>
+                                    <div class="relative mt-3.5 h-1 overflow-hidden rounded-full bg-[#E2E8F0]">
+                                        <div class="h-full rounded-full bg-[#2563EB]" style="width: {{ $share }}%"></div>
                                     </div>
-                                    <p class="relative mt-2 text-[10px] font-bold uppercase tracking-wider text-slate-400">{{ $share }}% dari total aset</p>
+                                    <p class="relative mt-1.5 text-[10px] font-semibold text-[#0F172A]/60">{{ $share }}% dari total aset</p>
                                 </div>
                             @endforeach
                         </div>
@@ -186,95 +144,98 @@
                 @endif
             @else
                 <!-- Statistik Siswa / Guru -->
-                <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
-                    <div class="animate-fade-up group relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-blue-200 hover:shadow-xl"
-                        style="animation-delay: 60ms">
-                        <div class="pointer-events-none absolute -right-6 -top-8 h-24 w-24 rounded-full bg-blue-100/70 blur-2xl animate-float"></div>
-                        <div class="relative flex items-center justify-between">
-                            <p class="text-xs font-bold uppercase tracking-widest text-slate-400">Total Peminjaman Saya</p>
-                            <span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-blue-50 text-lg transition-transform duration-300 group-hover:rotate-6 group-hover:scale-110">📋</span>
+                <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
+                    <div class="relative overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-6 shadow-sm transition-all duration-200 hover:shadow-md">
+                        <div class="flex items-center justify-between">
+                            <p class="text-[10px] font-bold uppercase tracking-widest text-[#0F172A]/60">Total Peminjaman Saya</p>
+                            <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-[#2563EB]">
+                                <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+                            </span>
                         </div>
-                        <h3 class="relative mt-3 text-4xl font-black text-slate-800" x-data="countUp({{ $myBorrowingsCount ?? 0 }})" x-text="value">{{ $myBorrowingsCount ?? 0 }}</h3>
+                        <h3 class="relative mt-4 text-3xl font-bold text-[#0F172A]">{{ $myBorrowingsCount ?? 0 }}</h3>
+                        <p class="mt-1 text-[11px] font-medium text-[#0F172A]/60">Seluruh riwayat peminjaman</p>
                     </div>
 
-                    <div class="animate-fade-up group relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-blue-200 hover:shadow-xl"
-                        style="animation-delay: 140ms">
-                        <div class="pointer-events-none absolute -right-6 -top-8 h-24 w-24 rounded-full bg-amber-100/70 blur-2xl animate-float-slow"></div>
-                        <div class="relative flex items-center justify-between">
-                            <p class="text-xs font-bold uppercase tracking-widest text-slate-400">Sedang Dipinjam / Pending</p>
-                            <span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-amber-50 text-lg transition-transform duration-300 group-hover:rotate-6 group-hover:scale-110">⏳</span>
+                    <div class="relative overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-6 shadow-sm transition-all duration-200 hover:shadow-md">
+                        <div class="flex items-center justify-between">
+                            <p class="text-[10px] font-bold uppercase tracking-widest text-[#0F172A]/60">Sedang Dipinjam / Pending</p>
+                            <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-amber-600">
+                                <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </span>
                         </div>
-                        <h3 class="relative mt-3 text-4xl font-black text-blue-600" x-data="countUp({{ $myActiveBorrowings ?? 0 }})" x-text="value">{{ $myActiveBorrowings ?? 0 }}</h3>
+                        <h3 class="relative mt-4 text-3xl font-bold text-[#0F172A]">{{ $myActiveBorrowings ?? 0 }}</h3>
+                        <p class="mt-1 text-[11px] font-medium text-[#0F172A]/60">Transaksi berjalan saat ini</p>
                     </div>
 
-                    <div class="animate-fade-up group relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-rose-200 hover:shadow-xl"
-                        style="animation-delay: 220ms">
-                        <div class="pointer-events-none absolute -right-6 -top-8 h-24 w-24 rounded-full bg-rose-100/70 blur-2xl animate-float"></div>
-                        <div class="relative flex items-center justify-between">
-                            <p class="text-xs font-bold uppercase tracking-widest text-slate-400">Peminjaman Terlambat</p>
-                            <span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-rose-50 text-lg transition-transform duration-300 group-hover:rotate-6 group-hover:scale-110">⏰</span>
+                    <div class="relative overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-6 shadow-sm transition-all duration-200 hover:shadow-md">
+                        <div class="flex items-center justify-between">
+                            <p class="text-[10px] font-bold uppercase tracking-widest text-[#0F172A]/60">Peminjaman Terlambat</p>
+                            <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-rose-600">
+                                <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 9v2m0 4h.01M5.07 19h13.86c1.54 0 2.5-1.67 1.73-3L13.73 4c-.77-1.33-2.69-1.33-3.46 0L3.34 16c-.77 1.33.19 3 1.73 3z"/></svg>
+                            </span>
                         </div>
-                        <h3 class="relative mt-3 text-4xl font-black text-rose-600" x-data="countUp({{ $myOverdueBorrowings ?? 0 }})" x-text="value">{{ $myOverdueBorrowings ?? 0 }}</h3>
+                        <h3 class="relative mt-4 text-3xl font-bold text-[#0F172A]">{{ $myOverdueBorrowings ?? 0 }}</h3>
+                        <p class="mt-1 text-[11px] font-medium text-[#0F172A]/60">Menunggu proses pengembalian</p>
                     </div>
                 </div>
             @endif
 
             <!-- Aktivitas Terbaru -->
-            <div class="animate-fade-up overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm" style="animation-delay: 460ms">
-                <div class="relative flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 bg-slate-50/60 p-6 sm:p-8">
-                    <div class="pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-blue-500 via-indigo-500 to-transparent animate-gradient"></div>
-                    <h3 class="flex items-center gap-2 text-xl font-black text-slate-800">
-                        <span class="flex h-9 w-9 animate-bob items-center justify-center rounded-xl bg-indigo-50 text-base [animation-delay:-1.2s]">🕒</span>
-                        <span>Aktivitas Peminjaman Peralatan Terbaru</span>
+            <div class="overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] p-5 sm:p-6">
+                    <h3 class="flex items-center gap-2.5 text-base font-bold text-[#0F172A]">
+                        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-[#1E40AF]">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </span>
+                        <span>Aktivitas Peminjaman Terbaru</span>
                     </h3>
                     <a href="{{ route('borrowings.index') }}"
-                        class="group inline-flex items-center gap-1.5 rounded-xl border border-blue-100 bg-blue-50 px-4 py-2 text-xs font-bold text-blue-600 transition hover:bg-blue-600 hover:text-white">
+                        class="group inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] px-3.5 py-2 text-xs font-semibold text-[#0F172A] transition hover:border-[#1E40AF] hover:bg-[#F8FAFC]">
                         Lihat Semua
-                        <span class="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
+                        <span class="transition-transform duration-200 group-hover:translate-x-0.5">&rarr;</span>
                     </a>
                 </div>
 
                 <div class="overflow-x-auto">
                     <table class="w-full border-collapse text-left">
                         <thead>
-                            <tr class="bg-slate-100/70 text-xs uppercase tracking-widest text-slate-500">
-                                <th class="p-5 font-bold">Peminjam</th>
-                                <th class="p-5 font-bold">Perangkat / Aset (Laptop, Kabel, dll)</th>
-                                <th class="p-5 font-bold">Tanggal Pinjam</th>
-                                <th class="p-5 font-bold">Status</th>
+                            <tr class="border-b border-[#E2E8F0] bg-[#F8FAFC] text-[11px] uppercase tracking-wider text-[#0F172A]/60">
+                                <th class="p-4 font-bold">Peminjam</th>
+                                <th class="p-4 font-bold">Aset</th>
+                                <th class="p-4 font-bold">Tanggal Pinjam</th>
+                                <th class="p-4 font-bold">Status</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-slate-100 text-sm">
+                        <tbody class="divide-y divide-[#E2E8F0] text-sm">
                             @forelse($recentBorrowings ?? [] as $b)
-                                <tr class="group animate-fade-up transition-colors duration-200 hover:bg-blue-50/40"
-                                    style="animation-delay: {{ 520 + $loop->index * 70 }}ms">
-                                    <td class="p-5 font-semibold text-slate-800">{{ $b->user->name ?? auth()->user()->name }}</td>
-                                    <td class="flex items-center gap-2 p-5 font-medium text-slate-600">
-                                        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-50 text-xs font-bold text-blue-600 transition-transform duration-300 group-hover:scale-110">💻</span>
-                                        {{ $b->asset?->display_name ?? 'Peralatan Lab' }}
+                                <tr class="transition-colors duration-150 hover:bg-[#F8FAFC]">
+                                    <td class="p-4 font-medium text-[#0F172A]">{{ $b->user->name ?? auth()->user()->name }}</td>
+                                    <td class="p-4 text-[#0F172A]/70">
+                                        <span class="font-medium text-[#0F172A]">{{ $b->asset?->display_name ?? 'Peralatan Lab' }}</span>
+                                        <span class="ml-2 font-mono text-[10px] text-[#0F172A]/60">{{ $b->asset?->asset_code }}</span>
                                     </td>
-                                    <td class="p-5 font-mono text-xs text-slate-500">{{ $b->borrow_date ?? $b->created_at->format('Y-m-d') }}</td>
-                                    <td class="p-5">
-                                        <span class="inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-extrabold uppercase tracking-wider
-                                            @if($b->status == 'pending') border border-amber-200 bg-amber-100 text-amber-800
-                                            @elseif($b->status == 'approved' || $b->status == 'borrowed') border border-blue-200 bg-blue-100 text-blue-800
-                                            @elseif($b->status == 'returned') border border-emerald-200 bg-emerald-100 text-emerald-800
-                                            @else border border-rose-200 bg-rose-100 text-rose-800 @endif">
+                                    <td class="p-4 font-mono text-xs text-[#0F172A]/70">{{ \Carbon\Carbon::parse($b->borrow_date ?? $b->created_at)->format('d M Y') }}</td>
+                                    <td class="p-4">
+                                        <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold
+                                            @if($b->status == 'pending') bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-200/70
+                                            @elseif($b->status == 'approved' || $b->status == 'borrowed') bg-blue-50 text-[#2563EB] ring-1 ring-inset ring-blue-200/70
+                                            @elseif($b->status == 'returned') bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-200/70
+                                            @else bg-rose-50 text-rose-700 ring-1 ring-inset ring-rose-200/70 @endif">
                                             <span class="h-1.5 w-1.5 rounded-full
-                                                @if($b->status == 'pending') bg-amber-500 animate-pulse
-                                                @elseif($b->status == 'approved' || $b->status == 'borrowed') bg-blue-500 animate-pulse
+                                                @if($b->status == 'pending') bg-amber-500
+                                                @elseif($b->status == 'approved' || $b->status == 'borrowed') bg-[#2563EB]
                                                 @elseif($b->status == 'returned') bg-emerald-500
-                                                @else bg-rose-500 animate-pulse @endif"></span>
-                                            {{ $b->status }}
+                                                @else bg-rose-500 @endif"></span>
+                                            {{ ucfirst(str_replace('_', ' ', $b->status)) }}
                                         </span>
                                     </td>
                                 </tr>
                             @empty
                                 <tr>
                                     <td colspan="4" class="p-12 text-center">
-                                        <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-100 text-2xl animate-float">🗂️</div>
-                                        <p class="mt-3 font-semibold text-slate-500">Belum ada aktivitas peminjaman peralatan.</p>
-                                        <p class="text-xs text-slate-400">Data akan muncul di sini setelah ada peminjaman.</p>
+                                        <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-2xl">🗂️</div>
+                                        <p class="mt-3 font-semibold text-[#0F172A]/70">Belum ada aktivitas peminjaman peralatan.</p>
+                                        <p class="text-xs text-[#0F172A]/60">Data akan muncul di sini setelah ada peminjaman.</p>
                                     </td>
                                 </tr>
                             @endforelse
@@ -285,4 +246,9 @@
 
         </div>
     </div>
+
+    @php
+        $statusCounts = $statusCounts ?? collect();
+        $topAssets = $topAssets ?? collect();
+    @endphp
 </x-app-layout>

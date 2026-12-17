@@ -55,7 +55,7 @@ class AssetSeeder extends Seeder
         Asset::create(['category_id' => $switch->id, 'asset_code' => 'SW-010', 'brand' => 'D-link', 'name' => 'DGS-1100-05V2', 'location' => 'RPS1', 'total_stock' => 22, 'available_stock' => 22, 'condition' => 'baik']);
 
         // --- Kabel & Tester ---
-        Asset::create(['category_id' => $kabelTester->id, 'asset_code' => 'CBL-011', 'brand' => null, 'name' => 'Kabel LAN', 'location' => 'RPS1', 'total_stock' => 98, 'available_stock' => 98, 'condition' => 'baik']);
+        Asset::create(['category_id' => $kabelTester->id, 'asset_code' => 'CBL-011', 'brand' => 'UTP Cat6', 'name' => 'Kabel LAN', 'location' => 'RPS1', 'total_stock' => 98, 'available_stock' => 98, 'condition' => 'baik']);
         Asset::create(['category_id' => $kabelTester->id, 'asset_code' => 'TST-015', 'brand' => 'UGreen', 'name' => 'Network Cable Tester NW167', 'location' => 'RPS1', 'total_stock' => 2, 'available_stock' => 2, 'condition' => 'baik']);
 
         // --- Keyboard ---

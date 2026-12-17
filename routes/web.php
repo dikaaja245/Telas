@@ -36,6 +36,9 @@ Route::middleware('auth')->group(function () {
     // Admin & Kajur Routes
     Route::resource('admin/assets', AssetController::class)->names('admin.assets');
     Route::post('admin/assets/{asset}/add-stock', [AssetController::class, 'addStock'])->name('admin.assets.add-stock');
+    Route::get('admin/assets/export', [AssetController::class, 'export'])->name('admin.assets.export');
+    Route::get('admin/assets/template', [AssetController::class, 'template'])->name('admin.assets.template');
+    Route::post('admin/assets/import', [AssetController::class, 'import'])->name('admin.assets.import');
     Route::patch('/borrowings/{borrowing}/status', [BorrowingController::class, 'updateStatus'])->name('borrowings.update-status');
 
     // Pemeliharaan Aset (Maintenance Logs)

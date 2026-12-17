@@ -1,60 +1,55 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-bold text-2xl text-gray-800 leading-tight">
+        <h2 class="font-bold text-2xl text-[#0F172A] leading-tight">
             {{ __('Katalog Aset & Peralatan') }}
         </h2>
     </x-slot>
 
-    <!-- Wallpaper / Modern Bright Background -->
-    <div class="py-12 min-h-screen bg-gradient-to-br from-slate-50 via-indigo-50/40 to-blue-50/60 relative overflow-hidden">
-        <!-- Abstract Tech Glow Wallpaper Elements (Light Mode) -->
-        <div class="absolute top-0 left-1/4 w-96 h-96 bg-indigo-200/50 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-200/50 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute inset-0 bg-[linear-gradient(to_right,#00000008_1px,transparent_1px),linear-gradient(to_bottom,#00000008_1px,transparent_1px)] bg-[size:3rem_3rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none"></div>
-
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-8 relative z-10">
+    <!-- Main Container with #FFFFFF background and #F8FAFC card areas -->
+    <div class="py-8 min-h-screen bg-[#FFFFFF] relative overflow-hidden">
+        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6 relative z-10">
             
             @if(session('success'))
-                <div class="bg-emerald-50 border border-emerald-200 text-emerald-800 px-6 py-4 rounded-2xl shadow-sm font-medium flex items-center space-x-3">
+                <div class="bg-emerald-50 border border-emerald-200 text-emerald-800 px-6 py-4 rounded-xl shadow-sm font-medium flex items-center space-x-3">
                     <span>✨</span><span>{{ session('success') }}</span>
                 </div>
             @endif
 
-            <!-- Modern Glassmorphism Banner (Light) -->
-            <div class="bg-white/80 backdrop-blur-xl rounded-3xl p-8 border border-white/80 shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+            <!-- Banner Card -->
+            <div class="bg-[#F8FAFC] rounded-2xl p-6 sm:p-8 border border-[#E2E8F0] shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
                 <div>
-                    <span class="bg-indigo-50 text-indigo-600 border border-indigo-100 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">TELAS Smart Inventory</span>
-                    <h3 class="text-3xl font-black text-gray-900 mt-2">Daftar Inventaris</h3>
-                    <p class="text-gray-500 text-sm mt-1">Pilih kategori untuk melihat peralatan, kondisi, dan stok tersedia.</p>
+                    <span class="bg-blue-50 text-[#1E40AF] border border-blue-200 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">TELAS Smart Inventory</span>
+                    <h3 class="text-3xl font-black text-[#0F172A] mt-2">Daftar Inventaris</h3>
+                    <p class="text-[#0F172A]/70 text-sm mt-1">Pilih kategori untuk melihat peralatan, kondisi, dan stok tersedia.</p>
                 </div>
-                <div class="bg-white backdrop-blur-md px-5 py-3 rounded-2xl border border-gray-200/80 shadow-sm flex items-center space-x-4">
+                <div class="bg-white px-5 py-3 rounded-xl border border-[#E2E8F0] shadow-sm flex items-center space-x-4">
                     @if(auth()->check())
-                        <div class="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center font-bold text-white shadow-md">
+                        <div class="w-10 h-10 bg-[#1E40AF] rounded-lg flex items-center justify-center font-bold text-white shadow-sm">
                             {{ substr(auth()->user()->name, 0, 1) }}
                         </div>
                         <div>
-                            <div class="text-[10px] uppercase tracking-wider text-gray-400 font-bold">User</div>
-                            <div class="text-sm font-black text-gray-900">{{ auth()->user()->name }}</div>
+                            <div class="text-[10px] uppercase tracking-wider text-[#0F172A]/60 font-bold">User</div>
+                            <div class="text-sm font-black text-[#0F172A]">{{ auth()->user()->name }}</div>
                         </div>
                     @else
                         <div>
-                            <div class="text-[10px] uppercase tracking-wider text-gray-400 font-bold">Tamu</div>
-                            <a href="{{ route('login') }}" class="text-sm font-black text-indigo-600 hover:underline">Masuk untuk Pinjam</a>
+                            <div class="text-[10px] uppercase tracking-wider text-[#0F172A]/60 font-bold">Tamu</div>
+                            <a href="{{ route('login') }}" class="text-sm font-black text-[#2563EB] hover:underline">Masuk untuk Pinjam</a>
                         </div>
                     @endif
                 </div>
             </div>
 
-            <!-- KATEGORI & PILIHAN SERI (AKORDION INTERAKTIF) -->
-            <div class="space-y-6">
+            <!-- KATEGORI & PILIHAN SERI -->
+            <div class="space-y-4">
                 @foreach($categories as $category)
                     @if($category->assets->isNotEmpty())
-                        <div class="bg-white/80 backdrop-blur-md rounded-3xl border border-gray-200/80 shadow-xl overflow-hidden transition-all duration-300" x-data="{ open: false }">
+                        <div class="bg-[#F8FAFC] rounded-2xl border border-[#E2E8F0] shadow-sm overflow-hidden transition-all duration-200" x-data="{ open: false }">
                             
                             <!-- Tombol Kategori -->
-                            <button @click="open = !open" class="w-full p-6 text-left flex justify-between items-center hover:bg-indigo-50/30 transition cursor-pointer">
+                            <button @click="open = !open" class="w-full p-6 text-left flex justify-between items-center hover:bg-[#FFFFFF] transition cursor-pointer">
                                 <div class="flex items-center space-x-4">
-                                    <div class="w-14 h-14 rounded-2xl bg-indigo-50 border border-indigo-100 text-indigo-600 flex items-center justify-center text-2xl shadow-inner">
+                                    <div class="w-14 h-14 rounded-xl bg-white border border-[#E2E8F0] text-[#1E40AF] flex items-center justify-center text-2xl shadow-xs">
                                         @if(str_contains(strtolower($category->name), 'laptop')) 💻
                                         @elseif(str_contains(strtolower($category->name), 'router') || str_contains(strtolower($category->name), 'wireless')) 🛜
                                         @elseif(str_contains(strtolower($category->name), 'switch')) 🔀
@@ -62,8 +57,8 @@
                                         @else ⌨️ @endif
                                     </div>
                                     <div>
-                                        <h4 class="text-xl font-black text-gray-900 tracking-wide">{{ $category->name }}</h4>
-                                        <p class="text-xs text-gray-500 mt-0.5">Tersedia: <span class="text-indigo-600 font-bold">{{ $category->assets->sum('available_stock') }} Unit</span></p>
+                                        <h4 class="text-xl font-bold text-[#0F172A] tracking-wide">{{ $category->name }}</h4>
+                                        <p class="text-xs text-[#0F172A]/70 mt-0.5">Tersedia: <span class="text-[#2563EB] font-bold">{{ $category->assets->sum('available_stock') }} Unit</span></p>
                                         @php $outOfStockCount = $category->assets->where('available_stock', '<=', 0)->count(); @endphp
                                         @if($outOfStockCount > 0)
                                             <p class="text-[10px] font-bold text-amber-600 mt-0.5">{{ $outOfStockCount }} item stok habis</p>
@@ -71,28 +66,28 @@
                                     </div>
                                 </div>
                                 <div class="flex items-center space-x-3">
-                                    <span class="bg-indigo-50 text-indigo-700 border border-indigo-100 text-xs font-bold px-3 py-1.5 rounded-xl">
+                                    <span class="bg-blue-50 text-[#1E40AF] border border-blue-200 text-xs font-bold px-3 py-1.5 rounded-lg">
                                         {{ $category->assets->count() }} Pilihan
                                     </span>
-                                    <div class="w-10 h-10 rounded-xl bg-gray-50 border border-gray-200 flex items-center justify-center text-gray-600 transition-transform duration-300" :class="{ 'rotate-180': open }">
+                                    <div class="w-9 h-9 rounded-lg bg-white border border-[#E2E8F0] flex items-center justify-center text-[#0F172A] transition-transform duration-200" :class="{ 'rotate-180': open }">
                                         ↓
                                     </div>
                                 </div>
                             </button>
 
                             <!-- Daftar Aset -->
-                            <div x-show="open" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 -translate-y-2" x-transition:enter-end="opacity-100 translate-y-0" class="p-6 pt-0 border-t border-gray-100 bg-gray-50/50 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                            <div x-show="open" x-transition class="p-6 pt-0 border-t border-[#E2E8F0] bg-[#FFFFFF] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                                 @foreach($category->assets as $asset)
                                     @php $outOfStock = $asset->available_stock <= 0; @endphp
-                                    <div class="bg-white border rounded-2xl p-5 flex flex-col justify-between transition group {{ $outOfStock ? 'border-gray-200/60 bg-gray-50/70' : 'border-gray-200/80 hover:border-indigo-300 hover:shadow-md' }}">
+                                    <div class="bg-[#F8FAFC] border rounded-xl p-5 flex flex-col justify-between transition group {{ $outOfStock ? 'border-[#E2E8F0]/60 opacity-75' : 'border-[#E2E8F0] hover:border-[#2563EB] hover:shadow-sm' }}">
                                         <div>
-                                            <div class="flex justify-between items-start mb-2">
-                                                <span class="text-[10px] font-mono font-bold bg-gray-100 text-gray-700 px-2.5 py-1 rounded-lg border border-gray-200">{{ $asset->asset_code }}</span>
+                                            <div class="flex justify-between items-start mb-3">
+                                                <span class="text-[10px] font-mono font-bold bg-white text-[#0F172A] px-2.5 py-1 rounded-md border border-[#E2E8F0]">{{ $asset->asset_code }}</span>
                                                 <div class="flex items-center gap-1.5">
                                                     @if($outOfStock)
-                                                        <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg border bg-slate-200 text-slate-600 border-slate-300">Stok Habis</span>
+                                                        <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md border bg-slate-100 text-slate-600 border-slate-300">Stok Habis</span>
                                                     @endif
-                                                    <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg border
+                                                    <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md border
                                                         @if($asset->condition == 'baik') bg-emerald-50 text-emerald-700 border-emerald-200
                                                         @elseif($asset->condition == 'rusak_ringan') bg-amber-50 text-amber-700 border-amber-200
                                                         @else bg-rose-50 text-rose-700 border-rose-200 @endif">
@@ -102,44 +97,56 @@
                                                     </span>
                                                 </div>
                                             </div>
-                                            @if($asset->brand)
-                                                <p class="text-sm font-black uppercase tracking-wider text-indigo-700">{{ $asset->brand }}</p>
+                                            @php
+                                                $asset_brand = $asset->brand;
+                                                $asset_seri = $asset->name;
+                                                if (empty($asset_brand) && !empty($asset_seri)) {
+                                                    $asset_parts = preg_split('/\s+/', $asset_seri, 2, PREG_SPLIT_NO_EMPTY);
+                                                    if (count($asset_parts) >= 2) {
+                                                        $asset_brand = $asset_parts[0];
+                                                        $asset_seri = $asset_parts[1];
+                                                    }
+                                                }
+                                            @endphp
+                                            @if($asset_brand)
+                                                <p class="text-sm font-bold uppercase tracking-wide text-[#1E40AF]">{{ $asset_brand }}{{ $asset_seri && $asset_seri !== $asset_brand ? ' '.e($asset_seri) : '' }}</p>
+                                            @elseif($asset_seri)
+                                                <p class="text-sm font-bold uppercase tracking-wide text-[#1E40AF]">{{ $asset_seri }}</p>
                                             @endif
-                                            <h5 class="text-sm font-medium text-gray-400 transition mt-0.5 {{ $outOfStock ? 'text-gray-500' : 'group-hover:text-gray-500' }}">{{ $asset->name }}</h5>
-                                            <p class="text-xs text-gray-500 mt-1">Lokasi: <span class="text-gray-700 font-medium font-bold">{{ $asset->location }}</span></p>
+                                            <p class="text-xs text-[#0F172A]/70 mt-1">Lokasi: <span class="text-[#0F172A] font-semibold">{{ $asset->location }}</span></p>
 
-                                            <div class="mt-4 border rounded-xl p-3 flex justify-between items-center text-xs {{ $outOfStock ? 'bg-gray-100/80 border-gray-200' : 'bg-indigo-50/50 border-indigo-100/60' }}">
-                                                <span class="text-gray-600">Stok:</span>
-                                                <span class="font-black text-sm {{ $outOfStock ? 'text-gray-500' : 'text-indigo-600' }}">{{ $asset->available_stock }} <span class="text-gray-400 font-normal">/ {{ $asset->total_stock }}</span></span>
+                                            <div class="mt-4 border rounded-lg p-3 flex justify-between items-center text-xs {{ $outOfStock ? 'bg-slate-100 border-[#E2E8F0]' : 'bg-white border-[#E2E8F0]' }}">
+                                                <span class="text-[#0F172A]/70">Stok:</span>
+                                                <span class="font-bold text-sm {{ $outOfStock ? 'text-slate-500' : 'text-[#2563EB]' }}">{{ $asset->available_stock }} <span class="text-[#0F172A]/40 font-normal">/ {{ $asset->total_stock }}</span></span>
                                             </div>
                                         </div>
 
-                                        <div class="mt-5 pt-3 border-t border-gray-100">
+                                        <div class="mt-5 pt-3 border-t border-[#E2E8F0]">
                                             @if(auth()->check())
                                                 @if(auth()->user()->role === 'admin' || auth()->user()->role === 'kajur')
-                                                    <div class="w-full font-bold py-2.5 px-4 rounded-xl text-center text-xs flex items-center justify-center space-x-2 border {{ $outOfStock ? 'bg-gray-100 text-gray-500 border-gray-200' : 'bg-blue-50 text-blue-700 border-blue-100' }}">
+                                                    <div class="w-full font-bold py-2.5 px-4 rounded-lg text-center text-xs flex items-center justify-center space-x-2 border bg-white text-[#1E40AF] border-[#E2E8F0]">
                                                         <span>📦</span>
                                                         <span>Stok: {{ $asset->available_stock }}</span>
                                                     </div>
                                                 @elseif($outOfStock)
-                                                    <button type="button" disabled class="w-full bg-gray-100 text-gray-400 font-bold py-2.5 px-4 rounded-xl text-xs flex items-center justify-center space-x-2 border border-gray-200 cursor-not-allowed">
+                                                    <button type="button" disabled class="w-full bg-slate-100 text-slate-400 font-bold py-2.5 px-4 rounded-lg text-xs flex items-center justify-center space-x-2 border border-slate-200 cursor-not-allowed">
                                                         <span>🚫</span>
                                                         <span>Stok Habis</span>
                                                     </button>
                                                 @else
-                                                    <button x-data @click="$dispatch('open-modal', 'borrow-{{ $asset->id }}')" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 px-4 rounded-xl shadow-md shadow-indigo-100 transition text-xs flex items-center justify-center space-x-2">
+                                                    <button x-data @click="$dispatch('open-modal', 'borrow-{{ $asset->id }}')" class="w-full bg-[#2563EB] hover:bg-[#1E40AF] text-white font-bold py-2.5 px-4 rounded-lg shadow-sm transition text-xs flex items-center justify-center space-x-2">
                                                         <span>🚀</span>
                                                         <span>Pinjam</span>
                                                     </button>
                                                 @endif
                                             @else
                                                 @if($outOfStock)
-                                                    <button type="button" disabled class="w-full bg-gray-100 text-gray-400 font-bold py-2.5 px-4 rounded-xl text-xs flex items-center justify-center space-x-2 border border-gray-200 cursor-not-allowed">
+                                                    <button type="button" disabled class="w-full bg-slate-100 text-slate-400 font-bold py-2.5 px-4 rounded-lg text-xs flex items-center justify-center space-x-2 border border-slate-200 cursor-not-allowed">
                                                         <span>🚫</span>
                                                         <span>Stok Habis</span>
                                                     </button>
                                                 @else
-                                                    <a href="{{ route('login') }}" class="w-full bg-gray-100 hover:bg-gray-200 text-gray-600 font-bold py-2.5 px-4 rounded-xl transition text-xs flex items-center justify-center space-x-2">
+                                                    <a href="{{ route('login') }}" class="w-full bg-white hover:bg-slate-50 text-[#0F172A] font-bold py-2.5 px-4 rounded-lg border border-[#E2E8F0] transition text-xs flex items-center justify-center space-x-2">
                                                         <span>🔒</span>
                                                         <span>Masuk untuk Pinjam</span>
                                                     </a>
@@ -148,77 +155,64 @@
                                         </div>
                                     </div>
 
-
                                     @if(! $outOfStock)
                                     <!-- Modal Form Peminjaman -->
                                     <x-modal name="borrow-{{ $asset->id }}" focusable>
-                                        <div class="bg-gradient-to-br from-blue-700 via-blue-800 to-indigo-900 p-8 rounded-[36px] shadow-2xl text-white relative overflow-hidden border border-blue-400/35">
-                                            <!-- Glow effects -->
-                                            <div class="absolute -top-16 -right-16 w-48 h-48 bg-blue-400/20 rounded-full blur-2xl pointer-events-none"></div>
-                                            <div class="absolute -bottom-16 -left-16 w-48 h-48 bg-indigo-400/20 rounded-full blur-2xl pointer-events-none"></div>
-
+                                        <div class="bg-[#FFFFFF] p-8 rounded-2xl shadow-xl text-[#0F172A] relative overflow-hidden border border-[#E2E8F0]">
                                             <form action="{{ route('borrowings.store') }}" method="POST" enctype="multipart/form-data" class="relative z-10 space-y-5">
                                                 @csrf
                                                 <input type="hidden" name="asset_id" value="{{ $asset->id }}">
                                                 
-                                                <div class="flex items-center justify-between">
-                                                    <h2 class="text-2xl font-black tracking-tight text-white">Form Peminjaman Aset</h2>
-                                                    <div class="bg-white/10 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/20 text-[11px] font-mono font-bold text-blue-200">
+                                                <div class="flex items-center justify-between pb-3 border-b border-[#E2E8F0]">
+                                                    <h2 class="text-xl font-bold tracking-tight text-[#0F172A]">Form Peminjaman Aset</h2>
+                                                    <div class="bg-[#F8FAFC] px-3 py-1.5 rounded-lg border border-[#E2E8F0] text-xs font-mono font-bold text-[#1E40AF]">
                                                         {{ auth()->user()->name ?? 'Siswa' }}
                                                     </div>
                                                 </div>
 
                                                 <div class="space-y-4 text-left">
-                                                    <!-- KODE ASET -->
                                                     <div>
-                                                        <label class="block text-[11px] font-black uppercase tracking-wider text-blue-200 mb-1.5">KODE ASET</label>
-                                                        <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl px-4 py-3 text-sm text-white font-mono flex items-center justify-between">
+                                                        <label class="block text-xs font-bold uppercase tracking-wider text-[#0F172A]/70 mb-1.5">KODE ASET</label>
+                                                        <div class="bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg px-4 py-3 text-sm text-[#0F172A] font-mono flex items-center justify-between">
                                                             <span>{{ $asset->asset_code }} — {{ $asset->display_name }}</span>
-                                                            <span class="text-xs bg-white/20 px-2 py-0.5 rounded-lg text-blue-100">Ready: {{ $asset->available_stock }}</span>
+                                                            <span class="text-xs bg-white px-2 py-0.5 rounded border border-[#E2E8F0] text-[#1E40AF]">Ready: {{ $asset->available_stock }}</span>
                                                         </div>
                                                     </div>
 
-                                                    <!-- JUMLAH PINJAM & TANGGAL -->
                                                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                                         <div>
-                                                            <label class="block text-[11px] font-black uppercase tracking-wider text-blue-200 mb-1.5">JUMLAH PINJAM</label>
-                                                            <div class="relative">
-                                                                <input type="number" name="quantity" class="w-full bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl text-sm text-white placeholder-blue-300/60 p-3.5 focus:border-white focus:ring-2 focus:ring-white/50" placeholder="1" min="1" max="{{ $asset->available_stock }}" required>
-                                                            </div>
+                                                            <label class="block text-xs font-bold uppercase tracking-wider text-[#0F172A]/70 mb-1.5">JUMLAH PINJAM</label>
+                                                            <input type="number" name="quantity" class="w-full h-[44px] bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg text-sm text-[#0F172A] p-3 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20" placeholder="1" min="1" max="{{ $asset->available_stock }}" required>
                                                         </div>
                                                         <div>
-                                                            <label class="block text-[11px] font-black uppercase tracking-wider text-blue-200 mb-1.5">TANGGAL KEMBALI</label>
-                                                            <div class="relative">
-                                                                <input type="date" name="return_plan_date" class="w-full bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl text-xs text-white p-3.5 focus:border-white focus:ring-2 focus:ring-white/50" required>
-                                                            </div>
+                                                            <label class="block text-xs font-bold uppercase tracking-wider text-[#0F172A]/70 mb-1.5">TANGGAL KEMBALI</label>
+                                                            <input type="date" name="return_plan_date" class="w-full h-[44px] bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg text-xs text-[#0F172A] p-3 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20" required>
                                                         </div>
                                                     </div>
 
                                                     <input type="hidden" name="borrow_date" value="{{ date('Y-m-d') }}">
 
-                                                    <!-- TUJUAN PEMINJAMAN -->
                                                     <div>
-                                                        <label class="block text-[11px] font-black uppercase tracking-wider text-blue-200 mb-1.5">TUJUAN PEMINJAMAN</label>
-                                                        <textarea name="purpose" rows="2" class="w-full bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl text-sm text-white placeholder-blue-300/60 p-3.5 focus:border-white focus:ring-2 focus:ring-white/50" placeholder="Contoh: Praktikum Jaringan Komputer" required></textarea>
+                                                        <label class="block text-xs font-bold uppercase tracking-wider text-[#0F172A]/70 mb-1.5">TUJUAN PEMINJAMAN</label>
+                                                        <textarea name="purpose" rows="2" class="w-full bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg text-sm text-[#0F172A] p-3 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20" placeholder="Contoh: Praktikum Jaringan Komputer" required></textarea>
                                                     </div>
 
-                                                    <!-- UPLOAD BUKTI FOTO -->
                                                     <div>
-                                                        <label class="block text-[11px] font-black uppercase tracking-wider text-blue-200 mb-1.5">UPLOAD BUKTI FOTO KONDISI AWAL PINJAM</label>
-                                                        <label class="flex flex-col items-center justify-center w-full h-24 border-2 border-white/20 border-dashed rounded-2xl cursor-pointer bg-white/5 hover:bg-white/10 transition group">
+                                                        <label class="block text-xs font-bold uppercase tracking-wider text-[#0F172A]/70 mb-1.5">UPLOAD BUKTI FOTO KONDISI AWAL PINJAM</label>
+                                                        <label class="flex flex-col items-center justify-center w-full h-24 border-2 border-[#E2E8F0] border-dashed rounded-lg cursor-pointer bg-[#F8FAFC] hover:bg-slate-100 transition">
                                                             <div class="flex flex-col items-center justify-center pt-2 pb-3">
-                                                                <svg class="w-6 h-6 mb-1 text-blue-200 group-hover:scale-110 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
-                                                                <p class="text-xs text-blue-100 font-medium"><span class="font-bold text-white">Klik untuk upload</span> atau seret file foto</p>
-                                                                <p class="text-[10px] text-blue-300">PNG, JPG atau JPEG (Maks. 2MB)</p>
+                                                                <svg class="w-6 h-6 mb-1 text-[#1E40AF]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+                                                                <p class="text-xs text-[#0F172A]/70 font-medium"><span class="font-bold text-[#1E40AF]">Klik untuk upload</span> atau seret file foto</p>
+                                                                <p class="text-[10px] text-[#0F172A]/50">PNG, JPG atau JPEG (Maks. 2MB)</p>
                                                             </div>
                                                             <input type="file" name="handover_photo" accept="image/*" class="hidden" required>
                                                         </label>
                                                     </div>
                                                 </div>
 
-                                                <div class="mt-6 flex items-center justify-end space-x-3 pt-2 border-t border-white/10">
-                                                    <button type="button" x-on:click="$dispatch('close')" class="text-blue-200 font-bold text-xs hover:text-white px-4 py-2.5 transition">Batal</button>
-                                                    <button type="submit" class="bg-gradient-to-r from-blue-500 to-indigo-500 hover:from-blue-600 hover:to-indigo-600 text-white font-extrabold text-xs px-8 py-3 rounded-2xl shadow-xl shadow-blue-900/50 border border-blue-400/40 transition flex items-center space-x-2">
+                                                <div class="mt-6 flex items-center justify-end space-x-3 pt-4 border-t border-[#E2E8F0]">
+                                                    <button type="button" x-on:click="$dispatch('close')" class="text-[#0F172A]/70 font-bold text-xs hover:text-[#0F172A] px-4 py-2.5 transition">Batal</button>
+                                                    <button type="submit" class="bg-[#2563EB] hover:bg-[#1E40AF] text-white font-bold text-xs px-8 py-3 rounded-lg shadow-sm transition flex items-center space-x-2">
                                                         <span>Submit</span>
                                                         <span>🚀</span>
                                                     </button>

@@ -29,6 +29,26 @@ class DashboardController extends Controller
             $recentBorrowings = Borrowing::with(['user', 'asset'])->latest()->take(5)->get();
             $categoryStats = Category::withCount('assets')->get();
 
+            // Data untuk grafik analisis
+            $statusCounts = Borrowing::selectRaw('status, count(*) as total')
+                ->groupBy('status')
+                ->pluck('total', 'status');
+
+            $topAssets = Borrowing::selectRaw('asset_id, count(*) as total')
+                ->whereNotNull('asset_id')
+                ->groupBy('asset_id')
+                ->orderByDesc('total')
+                ->get()
+                ->map(function ($row) {
+                    $asset = Asset::find($row->asset_id);
+
+                    return [
+                        'label' => $asset?->display_name ?? 'Aset Terhapus',
+                        'count' => $row->total,
+                    ];
+                })
+                ->take(5);
+
             return view('dashboard', compact(
                 'totalAssets',
                 'totalStock',
@@ -37,7 +57,9 @@ class DashboardController extends Controller
                 'overdueBorrowings',
                 'inMaintenance',
                 'recentBorrowings',
-                'categoryStats'
+                'categoryStats',
+                'statusCounts',
+                'topAssets'
             ));
         } else {
             $myBorrowingsCount = Borrowing::where('user_id', $user->id)->count();
@@ -45,11 +67,34 @@ class DashboardController extends Controller
             $myOverdueBorrowings = Borrowing::where('user_id', $user->id)->where('status', 'overdue')->count();
             $recentBorrowings = Borrowing::with(['user', 'asset'])->where('user_id', $user->id)->latest()->take(5)->get();
 
+            $statusCounts = Borrowing::where('user_id', $user->id)
+                ->selectRaw('status, count(*) as total')
+                ->groupBy('status')
+                ->pluck('total', 'status');
+
+            $topAssets = Borrowing::where('user_id', $user->id)
+                ->selectRaw('asset_id, count(*) as total')
+                ->whereNotNull('asset_id')
+                ->groupBy('asset_id')
+                ->orderByDesc('total')
+                ->get()
+                ->map(function ($row) {
+                    $asset = Asset::find($row->asset_id);
+
+                    return [
+                        'label' => $asset?->display_name ?? 'Aset Terhapus',
+                        'count' => $row->total,
+                    ];
+                })
+                ->take(5);
+
             return view('dashboard', compact(
                 'myBorrowingsCount',
                 'myActiveBorrowings',
                 'myOverdueBorrowings',
-                'recentBorrowings'
+                'recentBorrowings',
+                'statusCounts',
+                'topAssets'
             ));
         }
     }

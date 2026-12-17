@@ -7,6 +7,10 @@
                 <p class="text-xs text-slate-500 mt-1">Pusat kontrol data inventaris peralatan dan perangkat sekolah.</p>
             </div>
             <div class="flex items-center space-x-3">
+                <a href="{{ route('admin.assets.export') }}" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-5 py-2.5 rounded-xl shadow-md shadow-emerald-200 transition duration-150 text-sm flex items-center space-x-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                    <span>Export Excel</span>
+                </a>
                 <button type="button" onclick="window.dispatchEvent(new CustomEvent('open-create-asset'))" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-5 py-2.5 rounded-xl shadow-md shadow-indigo-200 transition duration-150 text-sm flex items-center space-x-2">
                     <span>+</span>
                     <span>Tambah Aset Baru</span>
@@ -73,7 +77,27 @@
                 </div>
             </div>
 
-            <!-- SLIDE DATA ASET PER KATEGORI -->
+            <!-- IMPOR DATA DARI EXCEL -->
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m4-4V4m-4 4l-4-4m4 4h4m-4 0L8 8m4 4l4-4m-4 4L8 12"></path></svg>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-black text-slate-800">Import dari File Excel</h3>
+                            <p class="text-xs text-slate-500 mt-1">Upload file .xlsx, .xls, atau .csv untuk menambahkan atau memperbarui data aset secara massal. Kolom: Kode Aset, Kategori, Merek, Nama / Seri, Lokasi, Total Stok, Stok Tersedia, Kondisi.</p>
+                            <a href="{{ route('admin.assets.template') }}" class="inline-block mt-2 text-[11px] font-bold text-emerald-600 hover:text-emerald-700 hover:underline">Unduh Template Excel &rarr;</a>
+                        </div>
+                    </div>
+                    <form action="{{ route('admin.assets.import') }}" method="POST" enctype="multipart/form-data" class="flex items-center gap-3 shrink-0">
+                        @csrf
+                        <input type="file" name="file" accept=".xlsx,.xls,.csv" required
+                            class="block text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-indigo-600 file:text-white hover:file:bg-indigo-700 file:cursor-pointer cursor-pointer">
+                        <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 rounded-xl text-xs font-black shadow-md shadow-emerald-200 transition whitespace-nowrap">Import</button>
+                    </form>
+                </div>
+            </div>
             @php
                 $assetCategories = $categories->filter(fn ($category) => $category->assets->isNotEmpty())->values();
                 $newAssetId = session('new_asset_id');

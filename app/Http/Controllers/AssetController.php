@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Excel\AssetsExport;
+use App\Excel\AssetsImport;
 use App\Http\Requests\StoreAssetRequest;
 use App\Models\Asset;
 use App\Models\Borrowing;
@@ -10,6 +12,7 @@ use App\Models\Category;
 use App\Models\MaintenanceLog;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Maatwebsite\Excel\Facades\Excel;
 
 class AssetController extends Controller
 {
@@ -175,5 +178,47 @@ class AssetController extends Controller
 
         return redirect()->route('admin.assets.index')
             ->with('success', 'Aset '.$assetName.' ('.$assetCode.') berhasil dihapus.');
+    }
+
+    /**
+     * Unduh template Excel untuk import aset massal.
+     */
+    public function template()
+    {
+        $rows = [
+            ['Kode Aset', 'Kategori', 'Merek', 'Nama / Seri', 'Lokasi', 'Total Stok', 'Stok Tersedia', 'Kondisi'],
+            ['AST-017', 'Laptop', 'Lenovo', 'Idea Slim 3', 'RPS1', 10, 10, 'baik'],
+        ];
+
+        return Excel::raw(
+            collect($rows),
+            'template-import-aset.xlsx'
+        );
+    }
+
+    /**
+     * Ekspor seluruh data aset ke file Excel.
+     */
+    public function export()
+    {
+        return (new AssetsExport)->download('inventaris-aset.xlsx');
+    }
+
+    /**
+     * Impor data aset dari file Excel.
+     */
+    public function import(Request $request)
+    {
+        $request->validate([
+            'file' => 'required|file|mimes:xlsx,xls,csv|max:5120',
+        ]);
+
+        Excel::import(
+            new AssetsImport,
+            $request->file('file')
+        );
+
+        return redirect()->route('admin.assets.index')
+            ->with('success', 'Data aset berhasil diimpor dari file Excel.');
     }
 }
