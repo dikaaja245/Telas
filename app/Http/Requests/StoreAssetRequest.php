@@ -17,6 +17,7 @@ class StoreAssetRequest extends FormRequest
             'category_name' => 'required|string|max:255',
             'brand' => 'nullable|string|max:255',
             'name' => 'required|string|max:255',
+            'specification' => 'nullable|string|max:255',
             'total_stock' => 'required|integer|min:1',
             'condition' => 'required|in:baik,rusak_ringan,rusak_berat',
         ];
@@ -27,6 +28,7 @@ class StoreAssetRequest extends FormRequest
         $this->merge([
             'category_name' => trim((string) $this->input('category_name')),
             'brand' => trim((string) $this->input('brand')) ?: null,
+            'specification' => trim((string) $this->input('specification')) ?: null,
         ]);
     }
 }

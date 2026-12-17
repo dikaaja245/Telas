@@ -426,6 +426,11 @@
                         <input type="text" name="name" value="{{ old('name') }}" placeholder="Contoh: Idea Slim 3" class="w-full border border-slate-700 bg-slate-950 rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-200 focus:outline-none focus:border-amber-500" required>
                     </div>
 
+                    <div class="space-y-1">
+                        <label class="block text-[10px] font-black text-slate-400 uppercase tracking-wider">Spesifikasi</label>
+                        <input type="text" name="specification" value="{{ old('specification') }}" placeholder="Contoh: RAM 8GB / SSD 512GB" class="w-full border border-slate-700 bg-slate-950 rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-200 focus:outline-none focus:border-amber-500">
+                    </div>
+
                     <div class="grid grid-cols-2 gap-2.5">
                         <div class="space-y-1">
                             <label class="block text-[10px] font-black text-slate-400 uppercase tracking-wider">Total Stok</label>

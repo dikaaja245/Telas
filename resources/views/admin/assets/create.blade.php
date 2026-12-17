@@ -40,6 +40,10 @@
                     <input type="text" name="name" value="{{ old('name') }}" placeholder="Contoh: Idea Slim 3" class="w-full border-gray-300 rounded-md shadow-sm p-2" required>
                 </div>
                 <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Spesifikasi:</label>
+                    <input type="text" name="specification" value="{{ old('specification') }}" placeholder="Contoh: RAM 8GB / SSD 512GB" class="w-full border-gray-300 rounded-md shadow-sm p-2">
+                </div>
+                <div class="mb-4">
                     <label class="block text-sm font-medium text-gray-700 mb-1">Lokasi (otomatis):</label>
                     <input type="text" value="{{ $defaultLocation }}" class="w-full border-gray-300 rounded-md shadow-sm p-2 mb-1 bg-gray-100 text-gray-600" readonly>
                     <p class="text-xs text-gray-500">Lokasi otomatis diisi {{ $defaultLocation }}.</p>

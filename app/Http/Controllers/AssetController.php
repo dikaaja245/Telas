@@ -78,9 +78,14 @@ class AssetController extends Controller
             'brand' => trim((string) $request->input('brand')) ?: null,
         ]);
 
+        $request->merge([
+            'specification' => trim((string) $request->input('specification')) ?: null,
+        ]);
+
         $validated = $request->validate([
             'category_name' => 'required|string|max:255',
             'brand' => 'nullable|string|max:255',
+            'specification' => 'nullable|string|max:255',
             'asset_code' => 'required|string|unique:assets,asset_code,'.$asset->id,
             'name' => 'required|string|max:255',
             'location' => 'required|string|max:255',

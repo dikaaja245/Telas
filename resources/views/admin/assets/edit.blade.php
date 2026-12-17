@@ -35,6 +35,11 @@
                 </div>
 
                 <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Spesifikasi:</label>
+                    <input type="text" name="specification" value="{{ $asset->specification }}" class="w-full border-gray-300 rounded-md shadow-sm p-2">
+                </div>
+
+                <div class="mb-4">
                     <label class="block text-sm font-medium text-gray-700 mb-1">Lokasi:</label>
                     <input type="text" name="location" value="{{ $asset->location }}" class="w-full border-gray-300 rounded-md shadow-sm p-2" required>
                 </div>
