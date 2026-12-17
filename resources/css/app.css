@@ -6,6 +6,12 @@
     display: none !important;
 }
 
+/* Typography balance: keep tiny labels legible without inflating layout */
+.text-\[10px\] {
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+}
+
 /* ============================================================
    Animasi Dashboard (TELAS)
    ============================================================ */

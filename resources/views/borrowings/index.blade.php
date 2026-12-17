@@ -2,7 +2,7 @@
     <x-slot name="header">
         <div class="flex flex-col gap-1">
             <span class="text-[10px] font-black text-amber-400 bg-amber-500/10 border border-amber-500/20 px-3 py-1 rounded-full uppercase tracking-widest w-fit">Transaction History</span>
-            <h1 class="text-3xl font-black text-white tracking-tight">Riwayat Peminjaman</h1>
+            <h1 class="text-2xl font-black text-white tracking-tight">Riwayat Peminjaman</h1>
             <p class="text-sm text-slate-400">Pantau pengajuan, bukti foto, dan status pengembalian aset sekolah.</p>
         </div>
     </x-slot>

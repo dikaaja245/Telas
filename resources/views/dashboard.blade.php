@@ -2,7 +2,7 @@
     <x-slot name="header">
         <div class="flex flex-col gap-1">
             <span class="text-[10px] font-black text-amber-400 bg-amber-500/10 border border-amber-500/20 px-3 py-1 rounded-full uppercase tracking-widest w-fit">Overview Operasional</span>
-            <h1 class="text-3xl font-black text-white tracking-tight">Dashboard Utama</h1>
+            <h1 class="text-2xl font-black text-white tracking-tight">Dashboard Utama</h1>
             <p class="text-sm text-slate-400">Selamat datang kembali, {{ auth()->user()->name }}. Berikut adalah ringkasan operasional saat ini.</p>
         </div>
     </x-slot>
@@ -22,8 +22,8 @@
                         <div class="w-10 h-10 rounded-2xl bg-slate-800 border border-slate-700 flex items-center justify-center text-xl shadow-inner">📦</div>
                     </div>
                     <div class="relative flex items-end gap-2">
-                        <span class="text-4xl font-black text-amber-400">{{ $totalAssets ?? 0 }}</span>
-                        <span class="text-sm font-semibold text-slate-500 mb-1.5">item</span>
+                        <span class="text-3xl font-black text-amber-400">{{ $totalAssets ?? 0 }}</span>
+                        <span class="text-xs font-semibold text-slate-500 mb-1">item</span>
                     </div>
                 </div>
                 <div class="relative overflow-hidden rounded-3xl bg-slate-900 p-6 text-white shadow-xl border border-slate-800 hover:border-amber-500/30 transition-all duration-300 group">
@@ -33,8 +33,8 @@
                         <div class="w-10 h-10 rounded-2xl bg-slate-800 border border-slate-700 flex items-center justify-center text-xl shadow-inner">✅</div>
                     </div>
                     <div class="relative flex items-end gap-2">
-                        <span class="text-4xl font-black text-emerald-400">{{ $availableStock ?? 0 }}</span>
-                        <span class="text-sm font-semibold text-slate-500 mb-1.5">unit</span>
+                        <span class="text-3xl font-black text-emerald-400">{{ $availableStock ?? 0 }}</span>
+                        <span class="text-xs font-semibold text-slate-500 mb-1">unit</span>
                     </div>
                 </div>
             @else
@@ -45,8 +45,8 @@
                         <div class="w-10 h-10 rounded-2xl bg-slate-800 border border-slate-700 flex items-center justify-center text-xl shadow-inner">📋</div>
                     </div>
                     <div class="relative flex items-end gap-2">
-                        <span class="text-4xl font-black text-amber-400">{{ $myBorrowingsCount ?? 0 }}</span>
-                        <span class="text-sm font-semibold text-slate-500 mb-1.5">kali</span>
+                        <span class="text-3xl font-black text-amber-400">{{ $myBorrowingsCount ?? 0 }}</span>
+                        <span class="text-xs font-semibold text-slate-500 mb-1">kali</span>
                     </div>
                 </div>
             @endif
@@ -58,8 +58,8 @@
                     <div class="w-10 h-10 rounded-2xl bg-slate-800 border border-slate-700 flex items-center justify-center text-xl shadow-inner">⏳</div>
                 </div>
                 <div class="relative flex items-end gap-2">
-                    <span class="text-4xl font-black text-blue-400">{{ $activeBorrowings ?? $myActiveBorrowings ?? 0 }}</span>
-                    <span class="text-sm font-semibold text-slate-500 mb-1.5">kali</span>
+                    <span class="text-3xl font-black text-blue-400">{{ $activeBorrowings ?? $myActiveBorrowings ?? 0 }}</span>
+                    <span class="text-xs font-semibold text-slate-500 mb-1">kali</span>
                 </div>
             </div>
 
@@ -70,8 +70,8 @@
                     <div class="w-10 h-10 rounded-2xl bg-slate-800 border border-slate-700 flex items-center justify-center text-xl shadow-inner">⚠️</div>
                 </div>
                 <div class="relative flex items-end gap-2">
-                    <span class="text-4xl font-black text-rose-400">{{ $overdueBorrowings ?? $myOverdueBorrowings ?? 0 }}</span>
-                    <span class="text-sm font-semibold text-slate-500 mb-1.5">kali</span>
+                    <span class="text-3xl font-black text-rose-400">{{ $overdueBorrowings ?? $myOverdueBorrowings ?? 0 }}</span>
+                    <span class="text-xs font-semibold text-slate-500 mb-1">kali</span>
                 </div>
             </div>
         </div>

@@ -2,7 +2,7 @@
     <x-slot name="header">
         <div class="flex flex-col gap-1">
             <span class="text-[10px] font-black text-amber-400 bg-amber-500/10 border border-amber-500/20 px-3 py-1 rounded-full uppercase tracking-widest w-fit">Smart Inventory Access</span>
-            <h1 class="text-3xl font-black text-white tracking-tight">Katalog Aset & Peralatan</h1>
+            <h1 class="text-2xl font-black text-white tracking-tight">Katalog Aset & Peralatan</h1>
             <p class="text-sm text-slate-400">Pilih kategori untuk melihat peralatan, kondisi, dan stok tersedia.</p>
         </div>
     </x-slot>
@@ -19,7 +19,7 @@
             <div class="pointer-events-none absolute -top-24 -right-16 w-72 h-72 bg-amber-400/10 rounded-full blur-3xl"></div>
             <div class="relative">
                 <span class="bg-slate-800 text-amber-400 border border-slate-700 text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest">TELAS Smart Inventory</span>
-                <h3 class="text-3xl font-black text-white mt-3">Daftar Inventaris</h3>
+                <h3 class="text-2xl font-black text-white mt-3">Daftar Inventaris</h3>
                 <p class="text-slate-400 text-sm mt-1">Peralatan praktik, jaringan, dan perangkat pendukung sekolah.</p>
             </div>
             <div class="relative bg-slate-950/60 px-5 py-3 rounded-2xl border border-slate-800 flex items-center space-x-4">
