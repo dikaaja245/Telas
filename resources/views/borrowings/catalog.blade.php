@@ -44,7 +44,7 @@
         <div class="space-y-6">
             @foreach($categories as $category)
                 @if($category->assets->isNotEmpty())
-                    <div class="bg-slate-900 rounded-3xl border border-slate-800 overflow-hidden shadow-xl" x-data="{ open: true }">
+                    <div class="bg-slate-900 rounded-3xl border border-slate-800 overflow-hidden shadow-xl" x-data="{ open: false }">
                         <!-- Tombol Kategori -->
                         <button @click="open = !open" class="w-full p-6 text-left flex justify-between items-center hover:bg-slate-800/40 transition cursor-pointer">
                             <div class="flex items-center space-x-4">
