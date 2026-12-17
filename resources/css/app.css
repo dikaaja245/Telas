@@ -205,14 +205,19 @@
 /* ============================================================
    Theme Mode Switcher (Light Mode Overrides)
    ============================================================ */
-html.light .bg-slate-950 { background-color: #e2e8f0 !important; }
-html.light .bg-slate-900 { background-color: #f8fafc !important; }
-html.light .bg-slate-900\/90 { background-color: rgba(248, 250, 252, 0.95) !important; }
-html.light .bg-slate-950\/80 { background-color: rgba(226, 232, 240, 0.9) !important; }
-html.light .bg-slate-950\/60 { background-color: rgba(226, 232, 240, 0.7) !important; }
-html.light .bg-slate-950\/40 { background-color: rgba(226, 232, 240, 0.5) !important; }
-html.light .bg-slate-800 { background-color: #cbd5e1 !important; }
-html.light .bg-slate-800\/40 { background-color: rgba(203, 213, 225, 0.6) !important; }
+html.light .bg-white { background-color: #f1f5f9 !important; }
+html.light .bg-gray-50 { background-color: #e2e8f0 !important; }
+html.light .bg-gray-100 { background-color: #cbd5e1 !important; }
+html.light .bg-slate-50 { background-color: #f1f5f9 !important; }
+html.light .bg-slate-100 { background-color: #e2e8f0 !important; }
+html.light .bg-slate-950 { background-color: #cbd5e1 !important; }
+html.light .bg-slate-900 { background-color: #e2e8f0 !important; }
+html.light .bg-slate-900\/90 { background-color: rgba(226, 232, 240, 0.95) !important; }
+html.light .bg-slate-950\/80 { background-color: rgba(203, 213, 225, 0.9) !important; }
+html.light .bg-slate-950\/60 { background-color: rgba(203, 213, 225, 0.7) !important; }
+html.light .bg-slate-950\/40 { background-color: rgba(203, 213, 225, 0.5) !important; }
+html.light .bg-slate-800 { background-color: #94a3b8 !important; }
+html.light .bg-slate-800\/40 { background-color: rgba(148, 163, 184, 0.6) !important; }
 html.light .border-slate-800 { border-color: #94a3b8 !important; }
 html.light .border-slate-800\/60 { border-color: rgba(148, 163, 184, 0.8) !important; }
 html.light .border-slate-700 { border-color: #94a3b8 !important; }
