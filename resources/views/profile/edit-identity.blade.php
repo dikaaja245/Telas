@@ -53,7 +53,7 @@
 
                 <!-- Nama Lengkap -->
                 <div class="space-y-1.5">
-                    <label class="text-[10px] font-black text-slate-500 uppercase tracking-widest">Nama Lengkap</label>
+                    <label class="text-[10px] font-black text-slate-700 dark:text-slate-400 uppercase tracking-widest">Nama Lengkap</label>
                     <div class="relative">
                         <input type="text" name="name" value="{{ old('name', $user->name) }}" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-xs font-semibold text-white focus:outline-none focus:border-amber-500 transition shadow-inner" required />
                     </div>
@@ -61,7 +61,7 @@
 
                 <!-- NISN / NIP -->
                 <div class="space-y-1.5">
-                    <label class="text-[10px] font-black text-slate-500 uppercase tracking-widest">NISN / NIP</label>
+                    <label class="text-[10px] font-black text-slate-700 dark:text-slate-400 uppercase tracking-widest">NISN / NIP</label>
                     <div class="relative">
                         <input type="text" name="identifier_number" value="{{ old('identifier_number', $user->identifier_number) }}" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-xs font-semibold text-white focus:outline-none focus:border-amber-500 transition shadow-inner" placeholder="Contoh: 0058291823" required />
                     </div>
@@ -69,7 +69,7 @@
 
                 <!-- Kelas -->
                 <div class="space-y-1.5">
-                    <label class="text-[10px] font-black text-slate-500 uppercase tracking-widest">Kelas</label>
+                    <label class="text-[10px] font-black text-slate-700 dark:text-slate-400 uppercase tracking-widest">Kelas</label>
                     <div class="relative">
                         <input type="text" name="kelas" value="{{ old('kelas', $user->kelas) }}" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-xs font-semibold text-white focus:outline-none focus:border-amber-500 transition shadow-inner" placeholder="Contoh: XII TKJ 1" required />
                     </div>
@@ -77,7 +77,7 @@
 
                 <!-- Jurusan -->
                 <div class="space-y-1.5">
-                    <label class="text-[10px] font-black text-slate-500 uppercase tracking-widest">Jurusan</label>
+                    <label class="text-[10px] font-black text-slate-700 dark:text-slate-400 uppercase tracking-widest">Jurusan</label>
                     <div class="relative">
                         <input type="text" name="jurusan" value="{{ old('jurusan', $user->jurusan) }}" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-xs font-semibold text-white focus:outline-none focus:border-amber-500 transition shadow-inner" placeholder="Contoh: Teknik Komputer & Jaringan" required />
                     </div>
