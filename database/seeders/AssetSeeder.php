@@ -14,7 +14,6 @@ class AssetSeeder extends Seeder
 {
     public function run(): void
     {
-        // Disable foreign key checks to allow cleaning categories and assets
         Schema::disableForeignKeyConstraints();
 
         MaintenanceLog::query()->delete();
@@ -33,12 +32,38 @@ class AssetSeeder extends Seeder
         $kabelTester = Category::create(['name' => 'Kabel & Tester', 'description' => 'Kabel LAN dan Alat Uji']);
         $keyboard = Category::create(['name' => 'Keyboard', 'description' => 'Keyboard Komputer']);
 
-        // --- Laptop ---
-        Asset::create(['category_id' => $laptop->id, 'asset_code' => 'LAP-001', 'brand' => 'Lenovo', 'name' => 'Idea Slim 3', 'location' => 'RPS1', 'total_stock' => 21, 'available_stock' => 21, 'condition' => 'baik']);
-        Asset::create(['category_id' => $laptop->id, 'asset_code' => 'LAP-002', 'brand' => 'ZYREX', 'name' => 'SKY232 mini', 'location' => 'RPS1', 'total_stock' => 4, 'available_stock' => 4, 'condition' => 'rusak_ringan']);
-        Asset::create(['category_id' => $laptop->id, 'asset_code' => 'LAP-003', 'brand' => 'ACER', 'name' => 'Z1402-3563', 'location' => 'RPS1', 'total_stock' => 2, 'available_stock' => 2, 'condition' => 'rusak_berat']);
-        Asset::create(['category_id' => $laptop->id, 'asset_code' => 'LAP-004', 'brand' => 'HP', 'name' => '14-b009AU', 'location' => 'RPS1', 'total_stock' => 2, 'available_stock' => 2, 'condition' => 'rusak_berat']);
-        Asset::create(['category_id' => $laptop->id, 'asset_code' => 'LAP-005', 'brand' => 'TELSA', 'name' => 'Laptop', 'location' => 'RPS1', 'total_stock' => 1, 'available_stock' => 1, 'condition' => 'rusak_ringan']);
+        // --- Laptop (15 item sesuai permintaan) ---
+        $laptops = [
+            ['code' => 'LAP-001', 'brand' => 'HP', 'name' => 'Laptop HP', 'spec' => null, 'stock' => 2, 'cond' => 'rusak_berat'],
+            ['code' => 'LAP-002', 'brand' => 'Lenovo', 'name' => 'Lenovo G475', 'spec' => 'RAM 2 GB', 'stock' => 1, 'cond' => 'rusak_ringan'],
+            ['code' => 'LAP-003', 'brand' => 'Lenovo', 'name' => 'Lenovo B40-80', 'spec' => 'RAM 4 GB', 'stock' => 2, 'cond' => 'rusak_berat'],
+            ['code' => 'LAP-004', 'brand' => 'Lenovo', 'name' => 'Lenovo 81D0', 'spec' => 'RAM 4 GB', 'stock' => 2, 'cond' => 'rusak_ringan'],
+            ['code' => 'LAP-005', 'brand' => 'ACER', 'name' => 'ACER ONE 14', 'spec' => 'RAM 2 GB', 'stock' => 2, 'cond' => 'rusak_ringan'],
+            ['code' => 'LAP-006', 'brand' => 'TELSA', 'name' => 'TELSA N1996', 'spec' => null, 'stock' => 1, 'cond' => 'rusak_ringan'],
+            ['code' => 'LAP-007', 'brand' => 'Lenovo', 'name' => 'Lenovo S215', 'spec' => 'RAM 2 GB', 'stock' => 1, 'cond' => 'rusak_berat'],
+            ['code' => 'LAP-008', 'brand' => 'Lenovo', 'name' => 'Lenovo China', 'spec' => 'RAM 2 GB', 'stock' => 7, 'cond' => 'baik'],
+            ['code' => 'LAP-009', 'brand' => 'Lenovo', 'name' => 'Lenovo China', 'spec' => 'RAM 2 GB', 'stock' => 2, 'cond' => 'rusak_ringan'],
+            ['code' => 'LAP-010', 'brand' => 'Lenovo', 'name' => 'Lenovo 14IGL7', 'spec' => 'RAM 4 GB', 'stock' => 1, 'cond' => 'baik'],
+            ['code' => 'LAP-011', 'brand' => 'Lenovo', 'name' => 'Lenovo GISA1EN', 'spec' => 'RAM 8 GB', 'stock' => 2, 'cond' => 'baik'],
+            ['code' => 'LAP-012', 'brand' => 'Lenovo', 'name' => 'Lenovo 81WH', 'spec' => 'RAM 4 GB', 'stock' => 1, 'cond' => 'baik'],
+            ['code' => 'LAP-013', 'brand' => 'Lenovo', 'name' => 'Lenovo B40-80', 'spec' => 'RAM 4 GB', 'stock' => 1, 'cond' => 'baik'],
+            ['code' => 'LAP-014', 'brand' => 'Zyrex', 'name' => 'Zyrex Notebook', 'spec' => 'RAM 4 GB', 'stock' => 2, 'cond' => 'rusak_ringan'],
+            ['code' => 'LAP-015', 'brand' => 'Zyrex', 'name' => 'Zyrex Notebook', 'spec' => 'RAM 4 GB', 'stock' => 2, 'cond' => 'rusak_ringan'],
+        ];
+
+        foreach ($laptops as $l) {
+            Asset::create([
+                'category_id' => $laptop->id,
+                'asset_code' => $l['code'],
+                'brand' => $l['brand'],
+                'name' => $l['name'],
+                'specification' => $l['spec'],
+                'location' => 'RPS1',
+                'total_stock' => $l['stock'],
+                'available_stock' => $l['stock'],
+                'condition' => $l['cond'],
+            ]);
+        }
 
         // --- Wireless AP ---
         Asset::create(['category_id' => $wirelessAp->id, 'asset_code' => 'AP-006', 'brand' => 'TP-Link', 'name' => 'TL-WA801', 'location' => 'RPS1', 'total_stock' => 5, 'available_stock' => 5, 'condition' => 'baik']);
