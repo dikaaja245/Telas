@@ -100,6 +100,11 @@
                                             <p class="text-[10px] font-black uppercase tracking-widest text-amber-500 mb-1">{{ $asset->brand }}</p>
                                         @endif
                                         <h5 class="text-sm font-bold text-slate-100 transition leading-snug {{ $outOfStock ? 'text-slate-500' : 'group-hover:text-white' }}">{{ $asset->name }}</h5>
+                                        @if($asset->specification)
+                                            <div class="mt-1.5">
+                                                <span class="text-[10px] font-bold bg-slate-800 text-amber-300 px-2 py-0.5 rounded border border-slate-700/80">{{ $asset->specification }}</span>
+                                            </div>
+                                        @endif
                                         <p class="text-xs text-slate-500 mt-1.5">Lokasi: <span class="text-slate-300 font-bold">{{ $asset->location }}</span></p>
 
                                         <div class="mt-4 rounded-2xl p-3.5 flex justify-between items-center text-xs {{ $outOfStock ? 'bg-slate-800/60 border border-slate-700' : 'bg-slate-800/80 border border-slate-700' }}">
