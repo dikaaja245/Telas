@@ -223,10 +223,10 @@
                                         </span>
                                     </td>
                                     <td class="p-5">
-                                        <span class="px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-wider border bg-blue-500/10 text-blue-400 border-blue-500/20">
-                                            @if($asset->condition == 'baik') Berfungsi Baik
-                                            @elseif($asset->condition == 'rusak_ringan') Perlu Perbaikan Ringan
-                                            @else Perlu Perbaikan Berat @endif
+                                        <span class="px-2.5 py-1 rounded-xl text-[10px] font-black uppercase tracking-wider border bg-blue-500/10 text-blue-400 border-blue-500/20 whitespace-nowrap">
+                                            @if($asset->condition == 'baik') Baik
+                                            @elseif($asset->condition == 'rusak_ringan') Rusak Ringan
+                                            @else Rusak Berat @endif
                                         </span>
                                     </td>
                                     <td class="p-5 text-center align-top" x-data="{ editOpen: false, deleteOpen: false }">
@@ -292,9 +292,9 @@
                                                         <div class="space-y-1.5">
                                                             <label class="block text-[10px] font-black text-slate-400 uppercase tracking-wider">Kondisi</label>
                                                             <select name="condition" class="w-full border border-slate-700 bg-slate-950 rounded-xl p-2.5 text-sm font-semibold text-slate-200 focus:outline-none focus:border-amber-500" required>
-                                                                <option value="baik" @selected($asset->condition == 'baik')>Berfungsi Baik</option>
-                                                                <option value="rusak_ringan" @selected($asset->condition == 'rusak_ringan')>Perlu Perbaikan Ringan</option>
-                                                                <option value="rusak_berat" @selected($asset->condition == 'rusak_berat')>Perlu Perbaikan Berat</option>
+                                                                <option value="baik" @selected($asset->condition == 'baik')>Baik</option>
+                                                                <option value="rusak_ringan" @selected($asset->condition == 'rusak_ringan')>Rusak Ringan</option>
+                                                                <option value="rusak_berat" @selected($asset->condition == 'rusak_berat')>Rusak Berat</option>
                                                             </select>
                                                         </div>
 
@@ -437,9 +437,9 @@
                         <div class="space-y-1">
                             <label class="block text-[10px] font-black text-slate-400 uppercase tracking-wider">Kondisi</label>
                             <select name="condition" class="w-full border border-slate-700 bg-slate-950 rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-200 focus:outline-none focus:border-amber-500" required>
-                                <option value="baik" @selected(old('condition', 'baik') === 'baik')>Berfungsi Baik</option>
-                                <option value="rusak_ringan" @selected(old('condition') === 'rusak_ringan')>Perlu Perbaikan Ringan</option>
-                                <option value="rusak_berat" @selected(old('condition') === 'rusak_berat')>Perlu Perbaikan Berat</option>
+                                <option value="baik" @selected(old('condition', 'baik') === 'baik')>Baik</option>
+                                <option value="rusak_ringan" @selected(old('condition') === 'rusak_ringan')>Rusak Ringan</option>
+                                <option value="rusak_berat" @selected(old('condition') === 'rusak_berat')>Rusak Berat</option>
                             </select>
                         </div>
                     </div>
