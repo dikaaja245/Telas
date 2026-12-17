@@ -30,7 +30,7 @@ class AuthenticatedSessionController extends Controller
 
         // Cek apakah data identitas sudah lengkap
         $user = Auth::user();
-        if ($user->role !== 'admin' && (empty($user->identifier_number) || empty($user->kelas) || empty($user->jurusan))) {
+        if ($user->role !== 'admin' && $user->role !== 'kajur' && (empty($user->identifier_number) || empty($user->kelas) || empty($user->jurusan))) {
             return redirect()->route('profile.identity.edit');
         }
 
