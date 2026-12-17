@@ -6,7 +6,7 @@
             <div>
                 <h1 class="text-lg font-black tracking-widest text-white uppercase leading-none">TELAS</h1>
                 <p class="text-[9px] font-bold uppercase tracking-[0.15em] text-slate-500 leading-tight mt-1">
-                    Equipment &amp; Asset System
+                    Telkom Equipment Leading &amp; Asset System
                 </p>
             </div>
         </div>
