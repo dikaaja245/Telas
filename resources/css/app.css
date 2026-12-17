@@ -245,11 +245,54 @@ html.light .text-gray-800 { color: #0f172a !important; }
 html.light .text-amber-300 { color: #b45309 !important; }
 html.light .text-amber-400 { color: #d97706 !important; }
 html.light .text-amber-500 { color: #b45309 !important; }
-html.light .text-emerald-300 { color: #047857 !important; }
-html.light .text-emerald-400 { color: #059669 !important; }
 html.light .text-blue-300 { color: #1d4ed8 !important; }
 html.light .text-blue-400 { color: #2563eb !important; }
-html.light .text-rose-400 { color: #e11d48 !important; }
+
+/* Neutralize red/green status colors in light mode (no harsh colors) */
+html.light .bg-emerald-50,
+html.light .bg-emerald-500\/5,
+html.light .bg-emerald-500\/10,
+html.light .bg-red-50,
+html.light .bg-red-50\/30,
+html.light .bg-rose-500\/10 { background-color: #e2e8f0 !important; }
+html.light .bg-emerald-400,
+html.light .bg-emerald-500,
+html.light .bg-emerald-600,
+html.light .bg-rose-400,
+html.light .bg-rose-500,
+html.light .bg-red-500 { background-color: #cbd5e1 !important; }
+html.light .text-emerald-300,
+html.light .text-emerald-400,
+html.light .text-emerald-600,
+html.light .text-green-600 { color: #475569 !important; }
+html.light .text-rose-200,
+html.light .text-rose-300,
+html.light .text-rose-400,
+html.light .text-red-600 { color: #64748b !important; }
+html.light .border-emerald-500,
+html.light .border-emerald-500\/20,
+html.light .border-emerald-500\/30,
+html.light .border-rose-500,
+html.light .border-rose-500\/20,
+html.light .border-rose-500\/30,
+html.light .border-red-500 { border-color: #94a3b8 !important; }
+html.light .ring-emerald-500\/30 { --tw-ring-color: rgba(148, 163, 184, 0.5) !important; }
+html.light .from-emerald-500,
+html.light .from-emerald-400 { --tw-gradient-from: #cbd5e1 var(--tw-gradient-from-position) !important; --tw-gradient-to: rgb(203 213 225 / 0) var(--tw-gradient-to-position) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important; }
+html.light .to-teal-500,
+html.light .to-teal-400,
+html.light .to-emerald-600 { --tw-gradient-to: #94a3b8 var(--tw-gradient-to-position) !important; }
+html.light .from-rose-900,
+html.light .from-rose-500 { --tw-gradient-from: #e2e8f0 var(--tw-gradient-from-position) !important; --tw-gradient-to: rgb(226 232 240 / 0) var(--tw-gradient-to-position) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important; }
+html.light .to-red-900,
+html.light .to-red-600 { --tw-gradient-to: #cbd5e1 var(--tw-gradient-to-position) !important; }
+html.light .hover\:bg-emerald-400:hover,
+html.light .hover\:bg-rose-500:hover { background-color: #94a3b8 !important; }
+html.light .hover\:from-emerald-400:hover { --tw-gradient-from: #94a3b8 var(--tw-gradient-from-position) !important; --tw-gradient-to: rgb(148 163 184 / 0) var(--tw-gradient-to-position) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important; }
+html.light .hover\:to-teal-400:hover,
+html.light .hover\:to-red-500:hover { --tw-gradient-to: #64748b var(--tw-gradient-to-position) !important; }
+html.light .shadow-emerald-500\/20,
+html.light .shadow-rose-500\/20 { --tw-shadow-color: rgba(148, 163, 184, 0.35) !important; }
 
 html.light input, html.light select, html.light textarea { background-color: #ffffff !important; color: #0f172a !important; border-color: #94a3b8 !important; }
 html.light input::placeholder, html.light textarea::placeholder { color: #64748b !important; }
