@@ -12,6 +12,43 @@
         <link href="https://fonts.bunny.net/css?family=inter:300,400,500,600,700,800,900&display=swap" rel="stylesheet" />
 
         <!-- Scripts -->
+        <script>
+            function setTheme(theme) {
+                if (theme === 'light') {
+                    document.documentElement.classList.add('light');
+                    localStorage.setItem('telas_theme', 'light');
+                } else {
+                    document.documentElement.classList.remove('light');
+                    localStorage.setItem('telas_theme', 'dark');
+                }
+                updateThemeButtons();
+            }
+            function updateThemeButtons() {
+                const current = localStorage.getItem('telas_theme') === 'light' ? 'light' : 'dark';
+                document.querySelectorAll('.theme-btn-light').forEach(el => {
+                    if (current === 'light') {
+                        el.classList.add('bg-amber-400', 'text-slate-950', 'shadow-md');
+                        el.classList.remove('text-slate-400', 'hover:text-white');
+                    } else {
+                        el.classList.remove('bg-amber-400', 'text-slate-950', 'shadow-md');
+                        el.classList.add('text-slate-400', 'hover:text-white');
+                    }
+                });
+                document.querySelectorAll('.theme-btn-dark').forEach(el => {
+                    if (current === 'dark') {
+                        el.classList.add('bg-amber-400', 'text-slate-950', 'shadow-md');
+                        el.classList.remove('text-slate-400', 'hover:text-white');
+                    } else {
+                        el.classList.remove('bg-amber-400', 'text-slate-950', 'shadow-md');
+                        el.classList.add('text-slate-400', 'hover:text-white');
+                    }
+                });
+            }
+            if (localStorage.getItem('telas_theme') === 'light') {
+                document.documentElement.classList.add('light');
+            }
+            document.addEventListener('DOMContentLoaded', updateThemeButtons);
+        </script>
         @vite(['resources/css/app.css', 'resources/js/app.js'])
         <style>
             body { font-family: 'Inter', sans-serif; }
@@ -136,6 +173,18 @@
                         <span>Tunas Harapan</span>
                     </div>
                 </div>
+            </div>
+
+            <!-- Theme Switcher Button Group -->
+            <div class="flex items-center bg-slate-900 border border-slate-800 rounded-2xl p-1 shadow-xl backdrop-blur-md">
+                <button onclick="setTheme('light')" class="theme-btn-light px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-slate-400 hover:text-white" title="Mode Terang">
+                    <span>☀️</span>
+                    <span class="hidden sm:inline">Terang</span>
+                </button>
+                <button onclick="setTheme('dark')" class="theme-btn-dark px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-slate-400 hover:text-white" title="Mode Gelap">
+                    <span>🌙</span>
+                    <span class="hidden sm:inline">Gelap</span>
+                </button>
             </div>
         </header>
 
