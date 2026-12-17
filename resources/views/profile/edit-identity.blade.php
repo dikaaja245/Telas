@@ -42,8 +42,8 @@
                 <div class="w-20 h-20 rounded-2xl bg-slate-800 border border-slate-700 text-amber-500 dark:text-amber-400 font-black text-3xl flex items-center justify-center mx-auto mb-4 shadow-lg">
                     {{ substr($user->name, 0, 1) }}
                 </div>
-                <h3 class="text-xl font-extrabold text-slate-900 dark:text-white">{{ $displayName }}</h3>
-                <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Sistem Administrasi Inventaris Sekolah</p>
+                <h3 class="text-xl font-extrabold text-white dark:text-white">{{ $displayName }}</h3>
+                <p class="text-xs text-slate-300 dark:text-slate-400 mt-1">Sistem Administrasi Inventaris Sekolah</p>
             </div>
 
             <!-- Stacked Compact Form -->
