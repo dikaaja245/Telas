@@ -12,7 +12,7 @@ $label = trim(strip_tags(str_replace($icon, '', $slotHtml)));
 @endphp
 
 <a {{ $attributes->merge(['class' => $classes]) }} x-data="{ tip: false }"
-    @click="if (!sidebarOpen) sidebarOpen = true"
+    @click="if (window.innerWidth < 768) { sidebarOpen = false; } else if (!sidebarOpen) { sidebarOpen = true; }"
     @mouseenter="tip = true" @mouseleave="tip = false" @focus="tip = true" @blur="tip = false">
     <span class="flex-shrink-0 flex items-center justify-center">{!! $icon !!}</span>
 
