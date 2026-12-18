@@ -1,17 +1,17 @@
-<aside id="app-sidebar" class="w-full h-full bg-slate-900 text-slate-300 flex flex-col justify-between md:h-screen md:sticky md:top-0 overflow-x-hidden">
-    <div class="p-6">
+<aside id="app-sidebar" class="w-full h-full bg-slate-900 text-slate-300 flex flex-col justify-between md:h-screen md:sticky md:top-0">
+    <div class="transition-all duration-300" :class="sidebarOpen ? 'p-6' : 'p-3'">
         <!-- 1. Nama Brand: TELAS -->
-        <div class="px-3 mb-8 cursor-pointer group flex items-center" :class="sidebarOpen ? 'gap-3' : 'justify-center'" @click="sidebarOpen = !sidebarOpen" title="Toggle Sidebar">
+        <div class="px-2 mb-10 cursor-pointer group flex items-center gap-3" @click="sidebarOpen = !sidebarOpen">
             <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950 font-black text-xl flex items-center justify-center shadow-lg shadow-amber-500/20 flex-shrink-0">T</div>
-            <div x-show="sidebarOpen" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" class="overflow-hidden whitespace-nowrap">
-                <h1 class="text-lg font-black tracking-widest text-white uppercase leading-none">TELAS</h1>
-                <p class="text-[9px] font-bold uppercase tracking-[0.15em] text-slate-500 leading-tight mt-1">
+            <div x-show="sidebarOpen" x-transition.opacity.duration.200ms class="overflow-hidden">
+                <h1 class="text-lg font-black tracking-widest text-white uppercase leading-none whitespace-nowrap">TELAS</h1>
+                <p class="text-[9px] font-bold uppercase tracking-[0.15em] text-slate-500 leading-tight mt-1 whitespace-nowrap">
                     Telkom Equipment Leading &amp; Asset System
                 </p>
             </div>
         </div>
 
-        <div class="space-y-2" @click="if ($event.target.closest('a')) sidebarOpen = false">
+        <div class="space-y-2">
             @php
                 $user = auth()->user();
                 $hasCompletedProfile = $user ? (!empty($user->identifier_number) && !empty($user->kelas) && !empty($user->jurusan)) : false;
@@ -40,13 +40,10 @@
             @endif
 
             @if($isAdmin)
-                <div class="pt-6 pb-2 px-1">
-                    <div class="flex items-center gap-2 text-[9px] font-black text-slate-600 uppercase tracking-[0.2em] justify-center">
-                        <span class="h-px w-full bg-slate-800" x-show="sidebarOpen"></span>
-                        <span x-show="sidebarOpen" class="whitespace-nowrap">Admin</span>
-                        <span class="h-px w-full bg-slate-800" x-show="sidebarOpen"></span>
-                        <span x-show="!sidebarOpen" class="w-2 h-2 rounded-full bg-slate-800"></span>
-                    </div>
+                <div x-show="sidebarOpen" class="flex items-center gap-2 pt-8 pb-3 px-2 text-[9px] font-black text-slate-600 uppercase tracking-[0.2em]">
+                    <span class="h-px w-full bg-slate-800"></span>
+                    <span>Administration</span>
+                    <span class="h-px w-full bg-slate-800"></span>
                 </div>
 
                 <x-sidebar-link :href="route('admin.assets.index')" :active="request()->routeIs('admin.assets.*')" class="justify-center" title="Kelola Aset">
@@ -66,24 +63,22 @@
     </div>
 
     @if(auth()->check())
-    <div class="p-3 m-3 bg-slate-950/60 rounded-2xl border border-slate-800 flex items-center justify-center">
-        <div class="flex items-center gap-3 overflow-hidden w-full" :class="sidebarOpen ? 'justify-between' : 'justify-center'">
+    <div class="p-4 m-4 bg-slate-950/60 rounded-2xl border border-slate-800 flex items-center justify-between gap-2" :class="sidebarOpen ? '' : '!p-2 !m-3 !flex-col'">
+        <div class="flex items-center gap-3 overflow-hidden">
             <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950 font-black flex items-center justify-center flex-shrink-0 shadow-md">
                 {{ substr(Auth::user()->name ?? 'A', 0, 1) }}
             </div>
-            <div class="truncate flex items-center justify-between gap-2 flex-1" x-show="sidebarOpen" x-transition:enter="transition ease-out duration-150">
-                <div>
-                    <div class="text-xs font-bold text-white truncate">{{ Auth::user()->name ?? 'Admin' }}</div>
-                    <div class="text-[10px] text-slate-500 truncate font-mono">{{ Auth::user()->identifier_number ?? Auth::user()->email }}</div>
-                </div>
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
-                    <button type="submit" title="Keluar" class="p-2 text-slate-500 hover:text-red-400 hover:bg-slate-800 rounded-lg transition flex-shrink-0">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>
-                    </button>
-                </form>
+            <div x-show="sidebarOpen" class="truncate">
+                <div class="text-xs font-bold text-white truncate">{{ Auth::user()->name ?? 'Admin' }}</div>
+                <div class="text-[10px] text-slate-500 truncate font-mono">{{ Auth::user()->identifier_number ?? Auth::user()->email }}</div>
             </div>
         </div>
+        <form method="POST" action="{{ route('logout') }}">
+            @csrf
+            <button type="submit" title="Keluar" class="p-2 text-slate-500 hover:text-red-400 hover:bg-slate-800 rounded-lg transition flex-shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>
+            </button>
+        </form>
     </div>
     @endif
 </aside>
