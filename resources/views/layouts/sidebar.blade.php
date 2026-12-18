@@ -1,17 +1,17 @@
 <aside id="app-sidebar" class="w-full h-full bg-slate-900 text-slate-300 flex flex-col justify-between md:h-screen md:sticky md:top-0">
-    <div class="p-6">
+    <div class="transition-all duration-300" :class="sidebarOpen ? 'p-6' : 'p-3'">
         <!-- 1. Nama Brand: TELAS -->
         <div class="px-2 mb-10 cursor-pointer group flex items-center gap-3" @click="sidebarOpen = !sidebarOpen">
-            <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950 font-black text-xl flex items-center justify-center shadow-lg shadow-amber-500/20">T</div>
-            <div>
-                <h1 class="text-lg font-black tracking-widest text-white uppercase leading-none">TELAS</h1>
-                <p class="text-[9px] font-bold uppercase tracking-[0.15em] text-slate-500 leading-tight mt-1">
+            <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950 font-black text-xl flex items-center justify-center shadow-lg shadow-amber-500/20 flex-shrink-0">T</div>
+            <div x-show="sidebarOpen" x-transition.opacity.duration.200ms class="overflow-hidden">
+                <h1 class="text-lg font-black tracking-widest text-white uppercase leading-none whitespace-nowrap">TELAS</h1>
+                <p class="text-[9px] font-bold uppercase tracking-[0.15em] text-slate-500 leading-tight mt-1 whitespace-nowrap">
                     Telkom Equipment Leading &amp; Asset System
                 </p>
             </div>
         </div>
 
-        <div class="space-y-2" @click="if ($event.target.closest('a')) sidebarOpen = false">
+        <div class="space-y-2">
             @php
                 $user = auth()->user();
                 $hasCompletedProfile = $user ? (!empty($user->identifier_number) && !empty($user->kelas) && !empty($user->jurusan)) : false;
@@ -47,7 +47,7 @@
             @endif
 
             @if($isAdmin)
-                <div class="flex items-center gap-2 pt-8 pb-3 px-2 text-[9px] font-black text-slate-600 uppercase tracking-[0.2em]">
+                <div x-show="sidebarOpen" class="flex items-center gap-2 pt-8 pb-3 px-2 text-[9px] font-black text-slate-600 uppercase tracking-[0.2em]">
                     <span class="h-px w-full bg-slate-800"></span>
                     <span>Administration</span>
                     <span class="h-px w-full bg-slate-800"></span>
@@ -70,12 +70,12 @@
     </div>
 
     @if(auth()->check())
-    <div class="p-4 m-4 bg-slate-950/60 rounded-2xl border border-slate-800 flex items-center justify-between">
+    <div class="p-4 m-4 bg-slate-950/60 rounded-2xl border border-slate-800 flex items-center justify-between gap-2" :class="sidebarOpen ? '' : '!p-2 !m-3 !flex-col'">
         <div class="flex items-center gap-3 overflow-hidden">
             <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950 font-black flex items-center justify-center flex-shrink-0 shadow-md">
                 {{ substr(Auth::user()->name ?? 'A', 0, 1) }}
             </div>
-            <div class="truncate">
+            <div x-show="sidebarOpen" class="truncate">
                 <div class="text-xs font-bold text-white truncate">{{ Auth::user()->name ?? 'Admin' }}</div>
                 <div class="text-[10px] text-slate-500 truncate font-mono">{{ Auth::user()->identifier_number ?? Auth::user()->email }}</div>
             </div>

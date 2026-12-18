@@ -78,8 +78,8 @@
         }">
         <div class="min-h-screen flex p-0 overflow-hidden">
             <!-- Sidebar Container -->
-            <div :class="sidebarOpen ? 'w-72' : 'w-0'"
-                class="hidden md:block flex-shrink-0 overflow-hidden transition-all duration-300 ease-in-out z-50 border-r border-slate-800/60 bg-slate-900">
+            <div :class="sidebarOpen ? 'w-72 overflow-hidden' : 'w-20 overflow-visible'"
+                class="hidden md:block flex-shrink-0 transition-all duration-300 ease-in-out z-50 border-r border-slate-800/60 bg-slate-900">
                 @include('layouts.sidebar')
             </div>
 
