@@ -78,8 +78,8 @@
         }">
         <div class="min-h-screen flex p-0 overflow-hidden">
             <!-- Sidebar Container -->
-            <div :class="sidebarOpen ? 'w-72' : 'w-0'"
-                class="hidden md:block flex-shrink-0 overflow-hidden transition-all duration-300 ease-in-out z-50 border-r border-slate-800/60 bg-slate-900">
+            <div :class="sidebarOpen ? 'w-72' : 'w-20'"
+                class="hidden md:block flex-shrink-0 overflow-x-hidden transition-all duration-300 ease-in-out z-50 border-r border-slate-800/60 bg-slate-900">
                 @include('layouts.sidebar')
             </div>
 
@@ -104,13 +104,11 @@
                     <!-- User Actions -->
                     <div class="flex items-center gap-4">
                         <div class="flex items-center bg-slate-900 border border-slate-800 rounded-2xl p-1 shadow-xl">
-                            <button onclick="setTheme('light')" class="theme-btn-light px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-slate-400 hover:text-white" title="Mode Terang">
+                            <button onclick="setTheme('light')" class="theme-btn-light p-2 rounded-xl text-xs font-bold transition flex items-center justify-center text-slate-400 hover:text-white" title="Mode Terang">
                                 <span>☀️</span>
-                                <span class="hidden sm:inline">Terang</span>
                             </button>
-                            <button onclick="setTheme('dark')" class="theme-btn-dark px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-slate-400 hover:text-white" title="Mode Gelap">
+                            <button onclick="setTheme('dark')" class="theme-btn-dark p-2 rounded-xl text-xs font-bold transition flex items-center justify-center text-slate-400 hover:text-white" title="Mode Gelap">
                                 <span>🌙</span>
-                                <span class="hidden sm:inline">Gelap</span>
                             </button>
                         </div>
                         <div class="hidden sm:flex items-center gap-2 px-4 py-2 rounded-2xl bg-slate-900 border border-slate-800 shadow-inner">

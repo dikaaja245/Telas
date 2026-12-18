@@ -308,6 +308,8 @@ html.light ::-webkit-scrollbar-thumb:hover { background: #64748b; }
 
 html.light .dark-hidden { display: none; }
 html:not(.light) .light-hidden { display: none; }
+html.light .dark-only-hidden { display: none; }
+html:not(.light) .dark-only-show { display: block; }
 
 /* Light mode gradient overrides for guest layout */
 html.light .from-slate-950 { --tw-gradient-from: #e2e8f0 var(--tw-gradient-from-position) !important; --tw-gradient-to: rgb(226 232 240 / 0) var(--tw-gradient-to-position) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important; }

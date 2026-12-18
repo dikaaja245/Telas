@@ -57,7 +57,7 @@
     <body class="font-sans text-slate-200 antialiased bg-slate-950 min-h-screen flex flex-col justify-between relative overflow-x-hidden selection:bg-amber-400 selection:text-slate-950">
 
         <!-- Background Sky & Geometric Vector Shapes -->
-        <div class="absolute inset-0 pointer-events-none overflow-hidden -z-10">
+        <div class="absolute inset-0 pointer-events-none overflow-hidden -z-10 light-hidden">
             <!-- Deep Navy Gradient background -->
             <div class="absolute inset-0 bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950"></div>
 
@@ -135,14 +135,14 @@
                     <div class="relative bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 px-5 py-1.5 rounded-full shadow-lg shadow-amber-500/20 flex items-center justify-center overflow-hidden">
                         <span class="font-extrabold text-xl sm:text-2xl tracking-wider pr-1">TELAS</span>
                     </div>
-                    <span class="text-[9px] sm:text-[10px] font-bold text-slate-400 mt-1 tracking-tight">Telkom Equipment Leading &amp; Asset System</span>
+                    <span class="text-[9px] sm:text-[10px] font-bold text-slate-400 mt-1 tracking-tight dark-hidden">Telkom Equipment Leading &amp; Asset System</span>
                 </div>
 
                 <!-- Divider -->
-                <div class="h-10 w-[1.5px] bg-slate-800 hidden sm:block"></div>
+                <div class="h-10 w-[1.5px] bg-slate-800 hidden sm:block dark-hidden"></div>
 
                 <!-- SMK Telekomunikasi Tunas Harapan Logo & Text -->
-                <div class="flex items-center gap-2.5">
+                <div class="flex items-center gap-2.5 dark-hidden">
                     <!-- Shield Emblem SVG -->
                     <div class="w-10 h-11 sm:w-12 sm:h-13 relative flex-shrink-0 drop-shadow-md">
                         <svg viewBox="0 0 100 110" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
@@ -177,13 +177,11 @@
 
             <!-- Theme Switcher Button Group -->
             <div class="flex items-center bg-slate-900 border border-slate-800 rounded-2xl p-1 shadow-xl backdrop-blur-md">
-                <button onclick="setTheme('light')" class="theme-btn-light px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-slate-400 hover:text-white" title="Mode Terang">
+                <button onclick="setTheme('light')" class="theme-btn-light p-2 rounded-xl text-xs font-bold transition flex items-center justify-center text-slate-400 hover:text-white" title="Mode Terang">
                     <span>☀️</span>
-                    <span class="hidden sm:inline">Terang</span>
                 </button>
-                <button onclick="setTheme('dark')" class="theme-btn-dark px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-slate-400 hover:text-white" title="Mode Gelap">
+                <button onclick="setTheme('dark')" class="theme-btn-dark p-2 rounded-xl text-xs font-bold transition flex items-center justify-center text-slate-400 hover:text-white" title="Mode Gelap">
                     <span>🌙</span>
-                    <span class="hidden sm:inline">Gelap</span>
                 </button>
             </div>
         </header>
@@ -192,7 +190,7 @@
         <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between gap-4 sm:gap-8 z-10 my-auto relative">
 
             <!-- LEFT DECORATION COLUMN (Visible on Desktop lg:flex) -->
-            <div class="hidden lg:flex flex-col items-center justify-center w-72 xl:w-80 select-none relative">
+            <div class="hidden lg:flex flex-col items-center justify-center w-72 xl:w-80 select-none relative dark-hidden">
                 <!-- Tower Background Glow -->
                 <div class="absolute inset-0 bg-blue-500/10 blur-3xl rounded-full pointer-events-none"></div>
 
@@ -276,7 +274,7 @@
             </div>
 
             <!-- RIGHT DECORATION COLUMN (Visible on Desktop lg:flex) -->
-            <div class="hidden lg:flex flex-col items-center justify-center w-72 xl:w-80 select-none relative">
+            <div class="hidden lg:flex flex-col items-center justify-center w-72 xl:w-80 select-none relative dark-hidden">
                 <!-- Right Background Glow -->
                 <div class="absolute inset-0 bg-amber-400/5 blur-3xl rounded-full pointer-events-none"></div>
 

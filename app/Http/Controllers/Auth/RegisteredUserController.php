@@ -34,18 +34,24 @@ class RegisteredUserController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
+            'identifier_number' => ['required', 'string', 'max:50'],
+            'kelas' => ['required', 'string', 'max:20'],
+            'jurusan' => ['required', 'string', 'max:100'],
         ]);
 
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
+            'identifier_number' => $request->identifier_number,
+            'kelas' => $request->kelas,
+            'jurusan' => $request->jurusan,
         ]);
 
         event(new Registered($user));
 
         Auth::login($user);
 
-        return redirect()->route('profile.identity.edit');
+        return redirect()->route('dashboard');
     }
 }

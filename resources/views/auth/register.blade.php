@@ -34,14 +34,14 @@
                             </svg>
                         </span>
                         <input id="name" 
-                               type="text" 
-                               name="name" 
-                               value="{{ old('name') }}" 
-                               required 
-                               autofocus 
-                               autocomplete="name" 
-                               placeholder="Nama Lengkap Anda" 
-                               class="w-full h-[44px] pl-11 pr-4 rounded-lg border border-slate-300 bg-slate-50/50 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-600/20 transition font-medium @error('name') border-red-500 focus:border-red-500 focus:ring-red-500/20 bg-red-50/30 @enderror" />
+                                type="text" 
+                                name="name" 
+                                value="{{ old('name') }}" 
+                                required 
+                                autofocus 
+                                autocomplete="name" 
+                                placeholder="Nama Lengkap Anda" 
+                                class="w-full h-[44px] pl-11 pr-4 rounded-lg border border-slate-300 bg-slate-50/50 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-600/20 transition font-medium @error('name') border-red-500 focus:border-red-500 focus:ring-red-500/20 bg-red-50/30 @enderror" />
                     </div>
                     @error('name')
                         <p class="mt-1.5 text-xs font-medium text-red-600 flex items-center gap-1">
@@ -61,13 +61,13 @@
                             </svg>
                         </span>
                         <input id="email" 
-                               type="email" 
-                               name="email" 
-                               value="{{ old('email') }}" 
-                               required 
-                               autocomplete="username" 
-                               placeholder="nama@sekolah.sch.id" 
-                               class="w-full h-[44px] pl-11 pr-4 rounded-lg border border-slate-300 bg-slate-50/50 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-600/20 transition font-medium @error('email') border-red-500 focus:border-red-500 focus:ring-red-500/20 bg-red-50/30 @enderror" />
+                                type="email" 
+                                name="email" 
+                                value="{{ old('email') }}" 
+                                required 
+                                autocomplete="username" 
+                                placeholder="nama@sekolah.sch.id" 
+                                class="w-full h-[44px] pl-11 pr-4 rounded-lg border border-slate-300 bg-slate-50/50 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-600/20 transition font-medium @error('email') border-red-500 focus:border-red-500 focus:ring-red-500/20 bg-red-50/30 @enderror" />
                     </div>
                     @error('email')
                         <p class="mt-1.5 text-xs font-medium text-red-600 flex items-center gap-1">
@@ -87,12 +87,12 @@
                             </svg>
                         </span>
                         <input :type="showPassword ? 'text' : 'password'" 
-                               id="password" 
-                               name="password" 
-                               required 
-                               autocomplete="new-password" 
-                               placeholder="••••••••" 
-                               class="w-full h-[44px] pl-11 pr-12 rounded-lg border border-slate-300 bg-slate-50/50 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-600/20 transition font-medium @error('password') border-red-500 focus:border-red-500 focus:ring-red-500/20 bg-red-50/30 @enderror" />
+                                id="password" 
+                                name="password" 
+                                required 
+                                autocomplete="new-password" 
+                                placeholder="••••••••" 
+                                class="w-full h-[44px] pl-11 pr-12 rounded-lg border border-slate-300 bg-slate-50/50 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-600/20 transition font-medium @error('password') border-red-500 focus:border-red-500 focus:ring-red-500/20 bg-red-50/30 @enderror" />
                         
                         <button type="button" 
                                 @click="showPassword = !showPassword" 
@@ -124,12 +124,12 @@
                             </svg>
                         </span>
                         <input :type="showConfirm ? 'text' : 'password'" 
-                               id="password_confirmation" 
-                               name="password_confirmation" 
-                               required 
-                               autocomplete="new-password" 
-                               placeholder="••••••••" 
-                               class="w-full h-[44px] pl-11 pr-12 rounded-lg border border-slate-300 bg-slate-50/50 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-600/20 transition font-medium @error('password_confirmation') border-red-500 focus:border-red-500 focus:ring-red-500/20 bg-red-50/30 @enderror" />
+                                id="password_confirmation" 
+                                name="password_confirmation" 
+                                required 
+                                autocomplete="new-password" 
+                                placeholder="••••••••" 
+                                class="w-full h-[44px] pl-11 pr-12 rounded-lg border border-slate-300 bg-slate-50/50 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-600/20 transition font-medium @error('password_confirmation') border-red-500 focus:border-red-500 focus:ring-red-500/20 bg-red-50/30 @enderror" />
                         
                         <button type="button" 
                                 @click="showConfirm = !showConfirm" 
@@ -149,6 +149,91 @@
                             {{ $message }}
                         </p>
                     @enderror
+                </div>
+
+                <!-- Student Identity Section -->
+                <div class="pt-4 border-t border-slate-100">
+                    <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4">Informasi Siswa</h3>
+                    
+                    <!-- NISN Field -->
+                    <div class="space-y-4">
+                        <div>
+                            <label for="identifier_number" class="block text-sm font-semibold text-slate-700 mb-1.5">NISN</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2"></path>
+                                    </svg>
+                                </span>
+                                <input id="identifier_number" 
+                                        type="text" 
+                                        name="identifier_number" 
+                                        value="{{ old('identifier_number') }}" 
+                                        required 
+                                        autocomplete="identifier_number" 
+                                        placeholder="Nomor Induk Siswa Nasional (NISN)" 
+                                        class="w-full h-[44px] pl-11 pr-4 rounded-lg border border-slate-300 bg-slate-50/50 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-600/20 transition font-medium @error('identifier_number') border-red-500 focus:border-red-500 focus:ring-red-500/20 bg-red-50/30 @enderror" />
+                            </div>
+                            @error('identifier_number')
+                                <p class="mt-1.5 text-xs font-medium text-red-600 flex items-center gap-1">
+                                    <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                                    {{ $message }}
+                                </p>
+                            @enderror
+                        </div>
+
+                        <!-- Kelas Field -->
+                        <div>
+                            <label for="kelas" class="block text-sm font-semibold text-slate-700 mb-1.5">Kelas</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                                    </svg>
+                                </span>
+                                <input id="kelas" 
+                                        type="text" 
+                                        name="kelas" 
+                                        value="{{ old('kelas') }}" 
+                                        required 
+                                        autocomplete="kelas" 
+                                        placeholder="Contoh: XII TKJ 1" 
+                                        class="w-full h-[44px] pl-11 pr-4 rounded-lg border border-slate-300 bg-slate-50/50 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-600/20 transition font-medium @error('kelas') border-red-500 focus:border-red-500 focus:ring-red-500/20 bg-red-50/30 @enderror" />
+                            </div>
+                            @error('kelas')
+                                <p class="mt-1.5 text-xs font-medium text-red-600 flex items-center gap-1">
+                                    <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                                    {{ $message }}
+                                </p>
+                            @enderror
+                        </div>
+
+                        <!-- Jurusan Field -->
+                        <div>
+                            <label for="jurusan" class="block text-sm font-semibold text-slate-700 mb-1.5">Jurusan</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                                    </svg>
+                                </span>
+                                <input id="jurusan" 
+                                        type="text" 
+                                        name="jurusan" 
+                                        value="{{ old('jurusan') }}" 
+                                        required 
+                                        autocomplete="jurusan" 
+                                        placeholder="Contoh: Teknik Komputer & Jaringan" 
+                                        class="w-full h-[44px] pl-11 pr-4 rounded-lg border border-slate-300 bg-slate-50/50 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-600/20 transition font-medium @error('jurusan') border-red-500 focus:border-red-500 focus:ring-red-500/20 bg-red-50/30 @enderror" />
+                            </div>
+                            @error('jurusan')
+                                <p class="mt-1.5 text-xs font-medium text-red-600 flex items-center gap-1">
+                                    <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                                    {{ $message }}
+                                </p>
+                            @enderror
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Submit Button -->
