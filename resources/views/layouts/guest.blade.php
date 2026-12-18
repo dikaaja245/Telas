@@ -177,13 +177,11 @@
 
             <!-- Theme Switcher Button Group -->
             <div class="flex items-center bg-slate-900 border border-slate-800 rounded-2xl p-1 shadow-xl backdrop-blur-md">
-                <button onclick="setTheme('light')" class="theme-btn-light px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-slate-400 hover:text-white" title="Mode Terang">
+                <button onclick="setTheme('light')" class="theme-btn-light p-2 rounded-xl text-xs font-bold transition flex items-center text-slate-400 hover:text-white" title="Mode Terang">
                     <span>☀️</span>
-                    <span class="hidden sm:inline">Terang</span>
                 </button>
-                <button onclick="setTheme('dark')" class="theme-btn-dark px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-slate-400 hover:text-white" title="Mode Gelap">
+                <button onclick="setTheme('dark')" class="theme-btn-dark p-2 rounded-xl text-xs font-bold transition flex items-center text-slate-400 hover:text-white" title="Mode Gelap">
                     <span>🌙</span>
-                    <span class="hidden sm:inline">Gelap</span>
                 </button>
             </div>
         </header>
