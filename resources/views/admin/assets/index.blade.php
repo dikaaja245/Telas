@@ -185,8 +185,10 @@
                             <tr class="bg-slate-950/60 text-[10px] text-slate-500 uppercase tracking-widest border-b border-slate-800">
                                 <th class="p-5 font-black">Kode Aset</th>
                                 <th class="p-5 font-black">Merk</th>
-                                <th class="p-5 font-black">Seri / Model</th>
-                                <th class="p-5 font-black">Spesifikasi</th>
+                                <th class="p-5 font-black">Seri</th>
+                                @if(strtolower($category->name) === 'laptop')
+                                    <th class="p-5 font-black">Spesifikasi</th>
+                                @endif
                                 <th class="p-5 font-black">Lokasi</th>
                                 <th class="p-5 font-black text-center">Stok Tersedia / Total</th>
                                 <th class="p-5 font-black">Kondisi</th>
@@ -214,8 +216,10 @@
                                             <span class="text-slate-600">—</span>
                                         @endif
                                     </td>
-                                    <td class="p-5 font-medium text-slate-400 text-xs leading-snug">{{ $asset->name }}</td>
-                                    <td class="p-5 font-medium text-slate-400 text-xs leading-snug">{{ $asset->specification ?? '-' }}</td>
+                                    <td class="p-5 font-medium text-slate-400 text-xs leading-snug">{{ $asset->series_name ?: '—' }}</td>
+                                    @if(strtolower($category->name) === 'laptop')
+                                        <td class="p-5 font-medium text-slate-400 text-xs leading-snug">{{ $asset->specification ?? '-' }}</td>
+                                    @endif
                                     <td class="p-5 text-slate-400 text-xs">{{ $asset->location }}</td>
                                     <td class="p-5 text-center">
                                         <span class="bg-blue-500/10 text-blue-300 font-black px-3 py-1.5 rounded-xl border border-blue-500/20 text-xs">
@@ -275,8 +279,8 @@
                                                         </div>
 
                                                         <div class="space-y-1.5">
-                                                            <label class="block text-[10px] font-black text-slate-400 uppercase tracking-wider">Seri / Model</label>
-                                                            <input type="text" name="name" value="{{ $asset->name }}" class="w-full border border-slate-700 bg-slate-950 rounded-xl p-2.5 text-sm font-semibold text-slate-200 focus:outline-none focus:border-amber-500" required>
+                                                            <label class="block text-[10px] font-black text-slate-400 uppercase tracking-wider">Seri</label>
+                                                            <input type="text" name="name" value="{{ $asset->series_name }}" class="w-full border border-slate-700 bg-slate-950 rounded-xl p-2.5 text-sm font-semibold text-slate-200 focus:outline-none focus:border-amber-500" required>
                                                         </div>
 
                                                         <div class="space-y-1.5">
@@ -359,7 +363,7 @@
                                     </td>
                                 </tr>
                             @empty
-                                <tr><td colspan="7" class="p-10 text-center text-slate-500 font-medium italic">Belum ada aset dalam kategori ini.</td></tr>
+                                <tr><td colspan="{{ strtolower($category->name) === 'laptop' ? 8 : 7 }}" class="p-10 text-center text-slate-500 font-medium italic">Belum ada aset dalam kategori ini.</td></tr>
                             @endforelse
                         </tbody>
                     </table>
@@ -419,7 +423,7 @@
                     </div>
 
                     <div class="space-y-1">
-                        <label class="block text-[10px] font-black text-slate-400 uppercase tracking-wider">Seri / Model</label>
+                        <label class="block text-[10px] font-black text-slate-400 uppercase tracking-wider">Seri</label>
                         <input type="text" name="name" value="{{ old('name') }}" placeholder="Contoh: Idea Slim 3" class="w-full border border-slate-700 bg-slate-950 rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-200 focus:outline-none focus:border-amber-500" required>
                     </div>
 

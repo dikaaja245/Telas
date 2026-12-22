@@ -13,48 +13,37 @@
 
         <!-- Scripts -->
         <script>
-            function setTheme(theme) {
-                if (theme === 'light') {
-                    document.documentElement.classList.add('light');
-                    localStorage.setItem('telas_theme', 'light');
-                } else {
+            function toggleTheme() {
+                const isLight = document.documentElement.classList.contains('light');
+                if (isLight) {
                     document.documentElement.classList.remove('light');
                     localStorage.setItem('telas_theme', 'dark');
+                    const icon = document.getElementById('theme-icon');
+                    if (icon) icon.innerText = '🌙';
+                } else {
+                    document.documentElement.classList.add('light');
+                    localStorage.setItem('telas_theme', 'light');
+                    const icon = document.getElementById('theme-icon');
+                    if (icon) icon.innerText = '☀️';
                 }
-                updateThemeButtons();
-            }
-            function updateThemeButtons() {
-                const current = localStorage.getItem('telas_theme') === 'light' ? 'light' : 'dark';
-                document.querySelectorAll('.theme-btn-light').forEach(el => {
-                    if (current === 'light') {
-                        el.classList.add('bg-amber-400', 'text-slate-950', 'shadow-md');
-                        el.classList.remove('text-slate-400', 'hover:text-white');
-                    } else {
-                        el.classList.remove('bg-amber-400', 'text-slate-950', 'shadow-md');
-                        el.classList.add('text-slate-400', 'hover:text-white');
-                    }
-                });
-                document.querySelectorAll('.theme-btn-dark').forEach(el => {
-                    if (current === 'dark') {
-                        el.classList.add('bg-amber-400', 'text-slate-950', 'shadow-md');
-                        el.classList.remove('text-slate-400', 'hover:text-white');
-                    } else {
-                        el.classList.remove('bg-amber-400', 'text-slate-950', 'shadow-md');
-                        el.classList.add('text-slate-400', 'hover:text-white');
-                    }
-                });
             }
             if (localStorage.getItem('telas_theme') === 'light') {
                 document.documentElement.classList.add('light');
             }
-            document.addEventListener('DOMContentLoaded', updateThemeButtons);
+            document.addEventListener('DOMContentLoaded', () => {
+                if (localStorage.getItem('telas_theme') === 'light') {
+                    document.documentElement.classList.add('light');
+                    const icon = document.getElementById('theme-icon');
+                    if (icon) icon.innerText = '☀️';
+                }
+            });
         </script>
         @vite(['resources/css/app.css', 'resources/js/app.js'])
         <style>
             body { font-family: 'Inter', sans-serif; }
         </style>
     </head>
-    <body class="font-sans text-slate-200 antialiased bg-slate-950 min-h-screen flex flex-col justify-between relative overflow-x-hidden selection:bg-amber-400 selection:text-slate-950">
+    <body class="font-sans text-slate-200 antialiased bg-slate-950 min-h-screen flex flex-col relative overflow-x-hidden selection:bg-amber-400 selection:text-slate-950">
 
         <!-- Background Sky & Geometric Vector Shapes -->
         <div class="absolute inset-0 pointer-events-none overflow-hidden -z-10 light-hidden">
@@ -135,14 +124,14 @@
                     <div class="relative bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 px-5 py-1.5 rounded-full shadow-lg shadow-amber-500/20 flex items-center justify-center overflow-hidden">
                         <span class="font-extrabold text-xl sm:text-2xl tracking-wider pr-1">TELAS</span>
                     </div>
-                    <span class="text-[9px] sm:text-[10px] font-bold text-slate-400 mt-1 tracking-tight dark-hidden">Telkom Equipment Leading &amp; Asset System</span>
+                    <span class="text-[9px] sm:text-[10px] font-bold text-slate-400 mt-1 tracking-tight">Telkom Equipment Leading &amp; Asset System</span>
                 </div>
 
                 <!-- Divider -->
-                <div class="h-10 w-[1.5px] bg-slate-800 hidden sm:block dark-hidden"></div>
+                <div class="h-10 w-[1.5px] bg-slate-800 hidden sm:block"></div>
 
                 <!-- SMK Telekomunikasi Tunas Harapan Logo & Text -->
-                <div class="flex items-center gap-2.5 dark-hidden">
+                <div class="flex items-center gap-2.5">
                     <!-- Shield Emblem SVG -->
                     <div class="w-10 h-11 sm:w-12 sm:h-13 relative flex-shrink-0 drop-shadow-md">
                         <svg viewBox="0 0 100 110" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
@@ -175,22 +164,17 @@
                 </div>
             </div>
 
-            <!-- Theme Switcher Button Group -->
-            <div class="flex items-center bg-slate-900 border border-slate-800 rounded-2xl p-1 shadow-xl backdrop-blur-md">
-                <button onclick="setTheme('light')" class="theme-btn-light p-2 rounded-xl text-xs font-bold transition flex items-center justify-center text-slate-400 hover:text-white" title="Mode Terang">
-                    <span>☀️</span>
-                </button>
-                <button onclick="setTheme('dark')" class="theme-btn-dark p-2 rounded-xl text-xs font-bold transition flex items-center justify-center text-slate-400 hover:text-white" title="Mode Gelap">
-                    <span>🌙</span>
-                </button>
-            </div>
+            <!-- Theme Switcher Button -->
+            <button onclick="toggleTheme()" class="p-2.5 rounded-2xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white transition-all shadow-xl backdrop-blur-md" title="Ubah Tema" aria-label="Ubah tema terang atau gelap">
+                <span id="theme-icon">🌙</span>
+            </button>
         </header>
 
         <!-- Main Body Content: Centered Layout with Left & Right Decorations -->
         <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between gap-4 sm:gap-8 z-10 my-auto relative">
 
             <!-- LEFT DECORATION COLUMN (Visible on Desktop lg:flex) -->
-            <div class="hidden lg:flex flex-col items-center justify-center w-72 xl:w-80 select-none relative dark-hidden">
+            <div class="hidden lg:flex flex-col items-center justify-center w-72 xl:w-80 select-none relative">
                 <!-- Tower Background Glow -->
                 <div class="absolute inset-0 bg-blue-500/10 blur-3xl rounded-full pointer-events-none"></div>
 
@@ -274,7 +258,7 @@
             </div>
 
             <!-- RIGHT DECORATION COLUMN (Visible on Desktop lg:flex) -->
-            <div class="hidden lg:flex flex-col items-center justify-center w-72 xl:w-80 select-none relative dark-hidden">
+            <div class="hidden lg:flex flex-col items-center justify-center w-72 xl:w-80 select-none relative">
                 <!-- Right Background Glow -->
                 <div class="absolute inset-0 bg-amber-400/5 blur-3xl rounded-full pointer-events-none"></div>
 
@@ -360,6 +344,8 @@
             </div>
 
         </main>
+
+        @stack('auth-info')
 
         <!-- Footer Bar -->
         <footer class="w-full bg-slate-950 text-slate-400 py-3.5 px-4 text-center text-xs sm:text-sm font-medium border-t border-slate-800 flex items-center justify-center gap-2 flex-wrap z-20 shadow-inner">

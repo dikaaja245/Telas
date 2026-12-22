@@ -71,9 +71,24 @@ class AdminAssetManagementTest extends TestCase
 
         $response->assertOk();
         $response->assertSee('Merk');
-        $response->assertSee('Seri / Model');
+        $response->assertSee('Seri');
         $response->assertSee('Lenovo');
         $response->assertSee('Idea Slim 3');
+    }
+
+    public function test_series_name_strips_brand_prefix_and_suffix_from_asset_name(): void
+    {
+        $prefixed = new Asset(['brand' => 'Lenovo', 'name' => 'Lenovo G475']);
+        $this->assertSame('G475', $prefixed->series_name);
+        $this->assertSame('Lenovo G475', $prefixed->display_name);
+
+        $suffixed = new Asset(['brand' => 'Rexus', 'name' => 'Keyboard Rexus']);
+        $this->assertSame('Keyboard', $suffixed->series_name);
+        $this->assertSame('Rexus Keyboard', $suffixed->display_name);
+
+        $plain = new Asset(['brand' => 'TP-Link', 'name' => 'TL-WR840N']);
+        $this->assertSame('TL-WR840N', $plain->series_name);
+        $this->assertSame('TP-Link TL-WR840N', $plain->display_name);
     }
 
     public function test_admin_can_add_stock_without_leaving_the_index_page(): void

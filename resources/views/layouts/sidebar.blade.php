@@ -1,7 +1,7 @@
 <aside id="app-sidebar" class="w-full h-full bg-slate-900 text-slate-300 flex flex-col justify-between md:h-screen md:sticky md:top-0">
     <div class="transition-all duration-300" :class="sidebarOpen ? 'p-6' : 'p-3'">
         <!-- 1. Nama Brand: TELAS -->
-        <div class="px-2 mb-10 cursor-pointer group flex items-center gap-3" @click="sidebarOpen = !sidebarOpen">
+        <div class="px-2 mb-10 group flex items-center gap-3">
             <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950 font-black text-xl flex items-center justify-center shadow-lg shadow-amber-500/20 flex-shrink-0">T</div>
             <div x-show="sidebarOpen" x-transition.opacity.duration.200ms class="overflow-hidden">
                 <h1 class="text-lg font-black tracking-widest text-white uppercase leading-none whitespace-nowrap">TELAS</h1>
