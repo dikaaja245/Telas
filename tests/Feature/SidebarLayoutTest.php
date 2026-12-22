@@ -28,7 +28,7 @@ class SidebarLayoutTest extends TestCase
         $response = $this->actingAs($admin)->get(route('admin.assets.index'));
 
         $response->assertOk();
-        $response->assertSee("@click=\"if (window.innerWidth < 768) { sidebarOpen = false; } else if (!sidebarOpen) { sidebarOpen = true; }\"", false);
+        $response->assertSee('@click="if (window.innerWidth < 768) { sidebarOpen = false; } else if (!sidebarOpen) { sidebarOpen = true; }"', false);
     }
 
     public function test_sidebar_state_is_persisted_between_page_loads(): void
