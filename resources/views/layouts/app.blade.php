@@ -13,41 +13,30 @@
 
         <!-- Scripts -->
         <script>
-            function setTheme(theme) {
-                if (theme === 'light') {
-                    document.documentElement.classList.add('light');
-                    localStorage.setItem('telas_theme', 'light');
-                } else {
+            function toggleTheme() {
+                const isLight = document.documentElement.classList.contains('light');
+                if (isLight) {
                     document.documentElement.classList.remove('light');
                     localStorage.setItem('telas_theme', 'dark');
+                    const icon = document.getElementById('theme-icon');
+                    if (icon) icon.innerText = '🌙';
+                } else {
+                    document.documentElement.classList.add('light');
+                    localStorage.setItem('telas_theme', 'light');
+                    const icon = document.getElementById('theme-icon');
+                    if (icon) icon.innerText = '☀️';
                 }
-                updateThemeButtons();
-            }
-            function updateThemeButtons() {
-                const current = localStorage.getItem('telas_theme') === 'light' ? 'light' : 'dark';
-                document.querySelectorAll('.theme-btn-light').forEach(el => {
-                    if (current === 'light') {
-                        el.classList.add('bg-amber-400', 'text-slate-950', 'shadow-md');
-                        el.classList.remove('text-slate-400', 'hover:text-white');
-                    } else {
-                        el.classList.remove('bg-amber-400', 'text-slate-950', 'shadow-md');
-                        el.classList.add('text-slate-400', 'hover:text-white');
-                    }
-                });
-                document.querySelectorAll('.theme-btn-dark').forEach(el => {
-                    if (current === 'dark') {
-                        el.classList.add('bg-amber-400', 'text-slate-950', 'shadow-md');
-                        el.classList.remove('text-slate-400', 'hover:text-white');
-                    } else {
-                        el.classList.remove('bg-amber-400', 'text-slate-950', 'shadow-md');
-                        el.classList.add('text-slate-400', 'hover:text-white');
-                    }
-                });
             }
             if (localStorage.getItem('telas_theme') === 'light') {
                 document.documentElement.classList.add('light');
             }
-            document.addEventListener('DOMContentLoaded', updateThemeButtons);
+            document.addEventListener('DOMContentLoaded', () => {
+                if (localStorage.getItem('telas_theme') === 'light') {
+                    document.documentElement.classList.add('light');
+                    const icon = document.getElementById('theme-icon');
+                    if (icon) icon.innerText = '☀️';
+                }
+            });
         </script>
         @vite(['resources/css/app.css', 'resources/js/app.js'])
         <style>
@@ -65,12 +54,10 @@
     </head>
     <body class="antialiased bg-slate-950 text-slate-200"
         x-data="{
-            sidebarOpen: true,
+            sidebarOpen: false,
             init() {
                 const saved = localStorage.getItem('telasSidebarOpen');
-                if (saved === null) {
-                    this.sidebarOpen = window.innerWidth >= 1024;
-                } else {
+                if (saved !== null) {
                     this.sidebarOpen = saved === '1';
                 }
                 this.$watch('sidebarOpen', (value) => localStorage.setItem('telasSidebarOpen', value ? '1' : '0'));
@@ -95,7 +82,10 @@
                             </svg>
                         </button>
                         <nav class="hidden md:flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">
-                            <span class="text-amber-500">{{ config('app.name', 'TELAS') }}</span>
+                            <span class="flex flex-col leading-tight">
+                                <span class="text-amber-500">{{ config('app.name', 'TELAS') }}</span>
+                                <span class="text-[8px] font-semibold normal-case tracking-[0.08em] text-slate-500">Telkom Equipment Leading &amp; Asset System</span>
+                            </span>
                             <span class="text-slate-800">/</span>
                             <span class="text-slate-300 tracking-widest">{{ request()->route()->getName() }}</span>
                         </nav>
@@ -103,14 +93,9 @@
 
                     <!-- User Actions -->
                     <div class="flex items-center gap-4">
-                        <div class="flex items-center bg-slate-900 border border-slate-800 rounded-2xl p-1 shadow-xl">
-                            <button onclick="setTheme('light')" class="theme-btn-light p-2 rounded-xl text-xs font-bold transition flex items-center justify-center text-slate-400 hover:text-white" title="Mode Terang">
-                                <span>☀️</span>
-                            </button>
-                            <button onclick="setTheme('dark')" class="theme-btn-dark p-2 rounded-xl text-xs font-bold transition flex items-center justify-center text-slate-400 hover:text-white" title="Mode Gelap">
-                                <span>🌙</span>
-                            </button>
-                        </div>
+                        <button onclick="toggleTheme()" class="p-2.5 rounded-2xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white transition-all shadow-inner" title="Ubah Tema" aria-label="Ubah tema terang atau gelap">
+                            <span id="theme-icon">🌙</span>
+                        </button>
                         <div class="hidden sm:flex items-center gap-2 px-4 py-2 rounded-2xl bg-slate-900 border border-slate-800 shadow-inner">
                             <span class="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]"></span>
                             <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Enterprise Core</span>

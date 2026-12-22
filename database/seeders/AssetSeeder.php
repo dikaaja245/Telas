@@ -24,15 +24,16 @@ class AssetSeeder extends Seeder
 
         Schema::enableForeignKeyConstraints();
 
-        // --- Kategori ---
+        // --- Kategori Sesuai Foto Perangkat ---
         $laptop = Category::create(['name' => 'Laptop', 'description' => 'Komputer Laptop']);
-        $wirelessAp = Category::create(['name' => 'Wireless AP', 'description' => 'Access Point Nirkabel']);
+        $wireless = Category::create(['name' => 'Wireless', 'description' => 'Wireless Access Point']);
         $router = Category::create(['name' => 'Router', 'description' => 'Perangkat Router Jaringan']);
         $switch = Category::create(['name' => 'Switch', 'description' => 'Network Switch']);
-        $kabelTester = Category::create(['name' => 'Kabel & Tester', 'description' => 'Kabel LAN dan Alat Uji']);
+        $kabelLan = Category::create(['name' => 'Kabel LAN', 'description' => 'Kabel LAN UTP']);
+        $lanTester = Category::create(['name' => 'LAN Tester', 'description' => 'Alat Uji Kabel LAN']);
         $keyboard = Category::create(['name' => 'Keyboard', 'description' => 'Keyboard Komputer']);
 
-        // --- Laptop (15 item sesuai permintaan) ---
+        // --- Laptop ---
         $laptops = [
             ['code' => 'LAP-001', 'brand' => 'HP', 'name' => 'Laptop HP', 'spec' => null, 'stock' => 2, 'cond' => 'rusak_berat'],
             ['code' => 'LAP-002', 'brand' => 'Lenovo', 'name' => 'Lenovo G475', 'spec' => 'RAM 2 GB', 'stock' => 1, 'cond' => 'rusak_ringan'],
@@ -65,12 +66,12 @@ class AssetSeeder extends Seeder
             ]);
         }
 
-        // --- Wireless AP ---
-        Asset::create(['category_id' => $wirelessAp->id, 'asset_code' => 'AP-006', 'brand' => 'TP-Link', 'name' => 'TL-WA801', 'location' => 'RPS1', 'total_stock' => 5, 'available_stock' => 5, 'condition' => 'baik']);
-        Asset::create(['category_id' => $wirelessAp->id, 'asset_code' => 'AP-007', 'brand' => 'TP-Link', 'name' => 'TL-WR820N', 'location' => 'RPS1', 'total_stock' => 8, 'available_stock' => 8, 'condition' => 'baik']);
-        Asset::create(['category_id' => $wirelessAp->id, 'asset_code' => 'AP-012', 'brand' => 'TP-Link', 'name' => 'TL-WR840N', 'location' => 'RPS1', 'total_stock' => 3, 'available_stock' => 3, 'condition' => 'baik']);
-        Asset::create(['category_id' => $wirelessAp->id, 'asset_code' => 'AP-013', 'brand' => 'Tenda', 'name' => 'N300', 'location' => 'RPS1', 'total_stock' => 5, 'available_stock' => 5, 'condition' => 'baik']);
-        Asset::create(['category_id' => $wirelessAp->id, 'asset_code' => 'AP-014', 'brand' => 'Mecusy', 'name' => 'MW302R', 'location' => 'RPS1', 'total_stock' => 5, 'available_stock' => 5, 'condition' => 'baik']);
+        // --- Wireless ---
+        Asset::create(['category_id' => $wireless->id, 'asset_code' => 'AP-006', 'brand' => 'TP-Link', 'name' => 'TL-WA801', 'location' => 'RPS1', 'total_stock' => 5, 'available_stock' => 5, 'condition' => 'baik']);
+        Asset::create(['category_id' => $wireless->id, 'asset_code' => 'AP-007', 'brand' => 'TP-Link', 'name' => 'TL-WR820N', 'location' => 'RPS1', 'total_stock' => 8, 'available_stock' => 8, 'condition' => 'baik']);
+        Asset::create(['category_id' => $wireless->id, 'asset_code' => 'AP-012', 'brand' => 'TP-Link', 'name' => 'TL-WR840N', 'location' => 'RPS1', 'total_stock' => 3, 'available_stock' => 3, 'condition' => 'baik']);
+        Asset::create(['category_id' => $wireless->id, 'asset_code' => 'AP-013', 'brand' => 'Tenda', 'name' => 'N300', 'location' => 'RPS1', 'total_stock' => 5, 'available_stock' => 5, 'condition' => 'baik']);
+        Asset::create(['category_id' => $wireless->id, 'asset_code' => 'AP-014', 'brand' => 'Mecusy', 'name' => 'MW302R', 'location' => 'RPS1', 'total_stock' => 5, 'available_stock' => 5, 'condition' => 'baik']);
 
         // --- Router ---
         Asset::create(['category_id' => $router->id, 'asset_code' => 'RT-008', 'brand' => 'Mikrotik', 'name' => '951-2n', 'location' => 'RPS1', 'total_stock' => 55, 'available_stock' => 55, 'condition' => 'baik']);
@@ -79,11 +80,13 @@ class AssetSeeder extends Seeder
         // --- Switch ---
         Asset::create(['category_id' => $switch->id, 'asset_code' => 'SW-010', 'brand' => 'D-link', 'name' => 'DGS-1100-05V2', 'location' => 'RPS1', 'total_stock' => 22, 'available_stock' => 22, 'condition' => 'baik']);
 
-        // --- Kabel & Tester ---
-        Asset::create(['category_id' => $kabelTester->id, 'asset_code' => 'CBL-011', 'brand' => 'UTP Cat6', 'name' => 'Kabel LAN', 'location' => 'RPS1', 'total_stock' => 98, 'available_stock' => 98, 'condition' => 'baik']);
-        Asset::create(['category_id' => $kabelTester->id, 'asset_code' => 'TST-015', 'brand' => 'UGreen', 'name' => 'Network Cable Tester NW167', 'location' => 'RPS1', 'total_stock' => 2, 'available_stock' => 2, 'condition' => 'baik']);
+        // --- Kabel LAN ---
+        Asset::create(['category_id' => $kabelLan->id, 'asset_code' => 'CBL-011', 'brand' => 'UTP Cat6', 'name' => 'Kabel LAN UTP', 'location' => 'RPS1', 'total_stock' => 98, 'available_stock' => 98, 'condition' => 'baik']);
+
+        // --- LAN Tester ---
+        Asset::create(['category_id' => $lanTester->id, 'asset_code' => 'TST-015', 'brand' => 'UGreen', 'name' => 'Network Cable Tester NW167', 'location' => 'RPS1', 'total_stock' => 2, 'available_stock' => 2, 'condition' => 'baik']);
 
         // --- Keyboard ---
-        Asset::create(['category_id' => $keyboard->id, 'asset_code' => 'KBD-016', 'brand' => 'REXUS', 'name' => 'Keyboard', 'location' => 'RPS1', 'total_stock' => 7, 'available_stock' => 7, 'condition' => 'baik']);
+        Asset::create(['category_id' => $keyboard->id, 'asset_code' => 'KBD-016', 'brand' => 'REXUS', 'name' => 'Keyboard Rexus', 'location' => 'RPS1', 'total_stock' => 7, 'available_stock' => 7, 'condition' => 'baik']);
     }
 }
