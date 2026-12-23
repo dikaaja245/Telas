@@ -12,8 +12,53 @@
         <link href="https://fonts.bunny.net/css?family=inter:300,400,500,600,700,800,900&display=swap" rel="stylesheet" />
 
         <!-- Scripts -->
+        <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js"></script>
         <script>
             const TELAS_FORCE_DARK = @js($forceDark ?? false);
+
+            window.TELASAudio = {
+                ctx: null,
+                init() {
+                    if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+                },
+                playClick() {
+                    if (!this.ctx) return;
+                    if (this.ctx.state === 'suspended') this.ctx.resume();
+                    const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+                    o.connect(g); g.connect(this.ctx.destination);
+                    o.frequency.setValueAtTime(400, this.ctx.currentTime);
+                    o.frequency.exponentialRampToValueAtTime(150, this.ctx.currentTime + 0.1);
+                    g.gain.setValueAtTime(0.1, this.ctx.currentTime);
+                    g.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + 0.1);
+                    o.start(); o.stop(this.ctx.currentTime + 0.1);
+                },
+                playSuccess() {
+                    if (!this.ctx) return;
+                    if (this.ctx.state === 'suspended') this.ctx.resume();
+                    const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+                    o.connect(g); g.connect(this.ctx.destination);
+                    o.type = 'triangle';
+                    o.frequency.setValueAtTime(500, this.ctx.currentTime);
+                    o.frequency.exponentialRampToValueAtTime(1000, this.ctx.currentTime + 0.2);
+                    g.gain.setValueAtTime(0.2, this.ctx.currentTime);
+                    g.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + 0.2);
+                    o.start(); o.stop(this.ctx.currentTime + 0.2);
+                }
+            };
+            // Inisialisasi suara saat user pertama kali berinteraksi (kebijakan browser)
+            document.addEventListener('click', function() {
+                if (!TELASAudio.ctx) TELASAudio.init();
+            }, { once: true });
+
+            // Event global: dipicu saat peminjaman disetujui/di-approve
+            document.addEventListener('telas:success', function(e) {
+                TELASAudio.playSuccess();
+                if (window.confetti) {
+                    var colors = ['#3b82f6', '#6366f1', '#22d3ee', '#ffffff'];
+                    confetti({ particleCount: 120, spread: 70, origin: { y: 0.6 }, colors: colors });
+                    setTimeout(function() { confetti({ particleCount: 80, spread: 90, origin: { y: 0.5 }, colors: colors }); }, 250);
+                }
+            });
 
             function setTheme(theme) {
                 if (TELAS_FORCE_DARK) {
@@ -96,6 +141,15 @@
                 ::view-transition-old(root),
                 ::view-transition-new(root) { animation: none; }
             }
+            @keyframes shimmer {
+                0% { background-position: -1000px 0; }
+                100% { background-position: 1000px 0; }
+            }
+            .skeleton {
+                background: linear-gradient(90deg, #0f172a 25%, #1e293b 50%, #0f172a 75%);
+                background-size: 1000px 100%;
+                animation: shimmer 2s infinite linear;
+            }
         </style>
     </head>
     <body class="antialiased bg-slate-950 text-slate-200"
@@ -135,6 +189,59 @@
                             title="Ubah ke Mode Terang" aria-label="Ubah ke Mode Terang" aria-pressed="false">
                             <span class="theme-toggle-icon text-xs leading-none">🌙</span>
                         </button>
+
+                        <!-- Notification Bell -->
+                        <div class="relative" x-data="{ open: false }">
+                            <button @click="open = !open"
+                                class="p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:border-violet-500/40 shadow-xl transition-all relative"
+                                title="Notifikasi" aria-label="Notifikasi">
+                                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.108V11a6 6 0 10-3-5.25V11a3 3 0 11-6 0v-5V5a6 6 0 00-3 5.25V14a2.032 2.032 0 01-.594 1.495L5 17h7zm3 0a3 3 0 11-6 0v-1h6v1z"></path>
+                                </svg>
+                                @if(auth()->check())
+                                    @php $unreadCount = auth()->user()->notifications()->whereNull('read_at')->count(); @endphp
+                                    @if($unreadCount > 0)
+                                        <span class="absolute top-1 right-1 w-4 h-4 bg-red-500 text-white text-[9px] font-black rounded-full flex items-center justify-center">
+                                            {{ $unreadCount }}
+                                        </span>
+                                    @endif
+                                @endif
+                            </button>
+
+                            @if(auth()->check())
+                            <div x-show="open" x-cloak @click.outside="open = false"
+                                class="absolute right-0 mt-2 w-80 max-w-[calc(100vw-2rem)] bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden z-50">
+                                <div class="p-4 border-b border-slate-800 bg-slate-950/50">
+                                    <h3 class="text-xs font-black text-white uppercase tracking-widest">Notifikasi</h3>
+                                </div>
+                                <div class="max-h-96 overflow-y-auto">
+                                    @forelse(auth()->user()->notifications()->latest()->take(10)->get() as $notification)
+                                        @php $unread = $notification->read_at === null; @endphp
+                                        <form action="{{ route('notifications.read', $notification) }}" method="POST"
+                                            class="border-b border-slate-800/50 last:border-0 {{ $unread ? 'bg-violet-500/5' : '' }} hover:bg-slate-800/30 transition-colors">
+                                            @csrf
+                                            <button type="submit" class="w-full text-left p-4 flex gap-3">
+                                                <div class="flex-shrink-0 pt-1">
+                                                    <span class="block w-2 h-2 rounded-full {{ $unread ? 'bg-red-500' : 'bg-slate-600' }}"></span>
+                                                </div>
+                                                <div class="text-left flex-1 min-w-0">
+                                                    <p class="text-xs font-bold {{ $unread ? 'text-white' : 'text-slate-400' }} leading-snug">
+                                                        {{ data_get($notification->data, 'message', 'Pemberitahuan baru') }}
+                                                    </p>
+                                                    <p class="text-[10px] text-slate-500 mt-1">
+                                                        {{ $notification->created_at->diffForHumans() }}
+                                                        @if($unread) — Belum dibaca @endif
+                                                    </p>
+                                                </div>
+                                            </button>
+                                        </form>
+                                    @empty
+                                        <div class="p-8 text-center text-xs text-slate-500">Tidak ada notifikasi.</div>
+                                    @endforelse
+                                </div>
+                            </div>
+                            @endif
+                        </div>
                         <div class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 shadow-inner">
                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]"></span>
                             <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Enterprise Core</span>

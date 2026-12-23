@@ -226,6 +226,20 @@
                                         @endif
                                     </div>
 
+                                    @if($b->admin_note && in_array($b->status, ['approved', 'rejected']))
+                                        <div class="flex flex-wrap gap-2">
+                                            @if($b->evidences->filter(fn($e) => $e->type === 'return')->isNotEmpty())
+                                                <span class="inline-flex items-center gap-1.5 bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-[10px] font-black uppercase tracking-wider px-3 py-1.5 rounded-lg">
+                                                    ✅ Peminjaman Selesai
+                                                </span>
+                                            @else
+                                                <span class="inline-flex items-center gap-1.5 bg-violet-500/10 border border-violet-500/25 text-violet-300 text-[10px] font-black uppercase tracking-wider px-3 py-1.5 rounded-lg">
+                                                    Status Diperbarui
+                                                </span>
+                                            @endif
+                                        </div>
+                                    @endif
+
                                     @if($isStudent && in_array($b->status, ['approved', 'borrowed', 'overdue']))
                                         <details class="group/ret">
                                             <summary class="list-none cursor-pointer inline-flex w-full items-center justify-center gap-2 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider shadow-lg shadow-emerald-500/20 transition">

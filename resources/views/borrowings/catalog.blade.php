@@ -7,7 +7,27 @@
         </div>
     </x-slot>
 
-    <div class="space-y-8">
+    <div class="space-y-8" x-data="{
+        search: '',
+        filter: 'all',
+        isAssetVisible(asset) {
+            const s = this.search.trim().toLowerCase();
+            const matchesSearch = !s
+                || asset.name.toLowerCase().includes(s)
+                || asset.code.toLowerCase().includes(s)
+                || (asset.brand && asset.brand.toLowerCase().includes(s));
+
+            const matchesFilter =
+                this.filter === 'all'
+                || (this.filter === 'available' && asset.stock > 0)
+                || (this.filter === 'good' && asset.condition === 'baik');
+
+            return matchesSearch && matchesFilter;
+        },
+        isCategoryVisible(assets) {
+            return assets.some(a => this.isAssetVisible(a));
+        }
+    }">
         @if(session('success'))
             <div class="bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 px-6 py-4 rounded-2xl font-bold flex items-center space-x-3">
                 <span>✨</span><span>{{ session('success') }}</span>
@@ -21,6 +41,24 @@
                 <span class="bg-slate-800 text-violet-300 border border-slate-700 text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest">TELAS Smart Inventory</span>
                 <h3 class="text-2xl font-black text-white mt-3">Daftar Inventaris</h3>
                 <p class="text-slate-400 text-sm mt-1">Peralatan praktik, jaringan, dan perangkat pendukung sekolah.</p>
+                
+                <!-- Live Search & Filter Bar -->
+                <div class="mt-6 flex flex-wrap gap-3">
+                    <input type="text" x-model.debounce.250ms="search" placeholder="Cari aset... (nama, kode, brand)"
+                        class="bg-slate-950/60 border border-slate-700 rounded-full px-5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition w-full md:w-72">
+
+                    <div class="flex flex-wrap gap-2">
+                        <button @click="filter = 'all'"
+                            :class="filter === 'all' ? 'bg-violet-600 text-white border-violet-500 shadow-lg shadow-violet-600/20' : 'bg-slate-800 text-slate-400 border-slate-700 hover:border-violet-500/40'"
+                            class="px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-widest transition border">Semua</button>
+                        <button @click="filter = 'available'"
+                            :class="filter === 'available' ? 'bg-violet-600 text-white border-violet-500 shadow-lg shadow-violet-600/20' : 'bg-slate-800 text-slate-400 border-slate-700 hover:border-violet-500/40'"
+                            class="px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-widest transition border">Stok Tersedia</button>
+                        <button @click="filter = 'good'"
+                            :class="filter === 'good' ? 'bg-violet-600 text-white border-violet-500 shadow-lg shadow-violet-600/20' : 'bg-slate-800 text-slate-400 border-slate-700 hover:border-violet-500/40'"
+                            class="px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-widest transition border">Kondisi Baik</button>
+                    </div>
+                </div>
             </div>
             <div class="relative bg-slate-950/60 px-5 py-3 rounded-2xl border border-slate-800 flex items-center space-x-4">
                 @if(auth()->check())
@@ -43,8 +81,17 @@
         <!-- KATEGORI & PILIHAN SERI -->
         <div class="space-y-6">
             @foreach($categories as $category)
+                @php
+                    $categoryAssetsData = $category->assets->map(fn($a) => [
+                        'name' => $a->name,
+                        'code' => $a->asset_code,
+                        'brand' => $a->brand,
+                        'stock' => $a->available_stock,
+                        'condition' => $a->condition,
+                    ])->toJson();
+                @endphp
                 @if($category->assets->isNotEmpty())
-                    <div class="bg-slate-900 rounded-3xl border border-slate-800 overflow-hidden shadow-xl" x-data="{ open: false }">
+                    <div class="bg-slate-900 rounded-3xl border border-slate-800 overflow-hidden shadow-xl" x-data="{ open: false, assets: {{ $categoryAssetsData }} }" x-show="isCategoryVisible(assets)">
                         <!-- Tombol Kategori -->
                         <button @click="open = !open" class="w-full p-6 text-left flex justify-between items-center hover:bg-slate-800/40 transition cursor-pointer">
                             <div class="flex items-center space-x-4">
@@ -73,7 +120,8 @@
                         <div :class="open ? 'border-t border-slate-800' : ''" class="p-6 pt-0 bg-slate-950/40 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                             @foreach($category->assets as $asset)
                                 @php $outOfStock = $asset->available_stock <= 0; @endphp
-                                <div class="bg-slate-900 border rounded-3xl p-6 flex flex-col justify-between transition-all duration-300 group {{ $outOfStock ? 'border-slate-800/60 opacity-70' : 'border-slate-800 hover:border-violet-500/40 hover:shadow-2xl hover:shadow-violet-500/5 hover:-translate-y-1' }}">
+                                <div x-show="isAssetVisible({ name: @js($asset->name), code: @js($asset->asset_code), brand: @js($asset->brand), stock: {{ $asset->available_stock }}, condition: @js($asset->condition) })"
+                                     class="bg-slate-900 border rounded-3xl p-6 flex flex-col justify-between transition-all duration-300 group {{ $outOfStock ? 'border-slate-800/60 opacity-70' : 'border-slate-800 hover:border-violet-500/40 hover:shadow-2xl hover:shadow-violet-500/5 hover:-translate-y-1' }}">
                                     <div>
                                         <div class="flex justify-between items-start mb-3">
                                             <span class="text-[10px] font-mono font-bold bg-slate-800 text-slate-400 px-3 py-1 rounded-xl border border-slate-700">{{ $asset->asset_code }}</span>
@@ -195,15 +243,33 @@
                                                 </div>
 
                                                 <!-- UPLOAD BUKTI FOTO -->
-                                                <div>
+                                                <div x-data="{ fileName: '', previewUrl: null }">
                                                     <label class="block text-[11px] font-black uppercase tracking-wider text-slate-400 mb-1.5">UPLOAD BUKTI FOTO KONDISI AWAL PINJAM</label>
-                                                    <label class="flex flex-col items-center justify-center w-full h-24 border-2 border-slate-700 border-dashed rounded-2xl cursor-pointer bg-slate-800/40 hover:bg-slate-800 transition group">
-                                                        <div class="flex flex-col items-center justify-center pt-2 pb-3">
-                                                            <svg class="w-6 h-6 mb-1 text-violet-300 group-hover:scale-110 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
-                                                            <p class="text-xs text-slate-300 font-medium"><span class="font-bold text-white">Klik untuk upload</span> atau seret file foto</p>
-                                                            <p class="text-[10px] text-slate-400">PNG, JPG atau JPEG (Maks. 2MB)</p>
-                                                        </div>
-                                                        <input type="file" name="handover_photo" accept="image/*" class="hidden" required>
+                                                    <label class="flex flex-col items-center justify-center w-full min-h-[96px] border-2 border-slate-700 border-dashed rounded-2xl cursor-pointer bg-slate-800/40 hover:bg-slate-800 transition group p-3 text-center">
+                                                        <template x-if="!previewUrl">
+                                                            <div class="flex flex-col items-center justify-center pt-1 pb-1">
+                                                                <svg class="w-6 h-6 mb-1 text-violet-300 group-hover:scale-110 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+                                                                <p class="text-xs text-slate-300 font-medium"><span class="font-bold text-white">Klik untuk upload</span> atau seret file foto</p>
+                                                                <p class="text-[10px] text-slate-400 mt-0.5">PNG, JPG atau JPEG (Maks. 2MB)</p>
+                                                            </div>
+                                                        </template>
+                                                        <template x-if="previewUrl">
+                                                            <div class="flex items-center gap-3 w-full">
+                                                                <img :src="previewUrl" class="w-14 h-14 object-cover rounded-xl border border-slate-600 shadow-md flex-shrink-0">
+                                                                <div class="text-left overflow-hidden">
+                                                                    <p class="text-xs font-bold text-white truncate" x-text="fileName"></p>
+                                                                    <p class="text-[10px] text-emerald-400 font-medium">Foto siap diunggah (Klik untuk ganti)</p>
+                                                                </div>
+                                                            </div>
+                                                        </template>
+                                                        <input type="file" name="handover_photo" accept="image/*" class="hidden" required
+                                                            @change="
+                                                                const file = $event.target.files[0];
+                                                                if (file) {
+                                                                    fileName = file.name;
+                                                                    previewUrl = URL.createObjectURL(file);
+                                                                }
+                                                            ">
                                                     </label>
                                                 </div>
                                             </div>

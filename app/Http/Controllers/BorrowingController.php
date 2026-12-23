@@ -7,6 +7,8 @@ use App\Models\Asset;
 use App\Models\Borrowing;
 use App\Models\BorrowingEvidence;
 use App\Models\Category;
+use App\Models\User;
+use App\Notifications\BorrowingNotification;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -86,6 +88,16 @@ class BorrowingController extends Controller
                     'condition_note' => 'Bukti foto kondisi awal saat pengajuan',
                 ]);
             }
+
+            // Kirim notifikasi database ke semua admin & kajur
+            User::where('role', 'in', ['admin', 'kajur'])->get()->each(
+                fn (User $admin) => $admin->notify(
+                    new BorrowingNotification(
+                        "Pengajuan baru untuk aset: {$asset->display_name}",
+                        (string) $borrowing->id
+                    )
+                )
+            );
         });
 
         return redirect()->route('borrowings.index')->with('success', 'Pengajuan peminjaman berhasil dikirim. Menunggu persetujuan Admin.');
@@ -171,6 +183,21 @@ class BorrowingController extends Controller
                 'status' => $request->status,
                 'admin_note' => $request->admin_note,
             ]);
+
+            // Kirim notifikasi ke peminjam mengenai status baru
+            $statusLabel = match ($request->status) {
+                'approved' => 'Disetujui',
+                'borrowed' => 'Sedang Dipinjam',
+                'returned' => 'Dikembalikan',
+                'rejected' => 'Ditolak',
+                'overdue' => 'Terlambat',
+            };
+            $borrowing->user->notify(
+                new BorrowingNotification(
+                    "Peminjaman aset {$borrowing->asset->display_name} Anda: {$statusLabel}",
+                    (string) $borrowing->id
+                )
+            );
         });
 
         return back()->with('success', 'Status peminjaman dan bukti berhasil diperbarui.');
