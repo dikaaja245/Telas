@@ -208,14 +208,34 @@
                                                 <!-- UPLOAD BUKTI FOTO -->
                                                 <div>
                                                     <label class="block text-[11px] font-black uppercase tracking-wider text-slate-400 mb-1.5">UPLOAD BUKTI FOTO KONDISI AWAL PINJAM</label>
-                                                    <label class="flex flex-col items-center justify-center w-full h-24 border-2 border-slate-700 border-dashed rounded-2xl cursor-pointer bg-slate-800/40 hover:bg-slate-800 transition group">
-                                                        <div class="flex flex-col items-center justify-center pt-2 pb-3">
-                                                            <svg class="w-6 h-6 mb-1 text-amber-400 group-hover:scale-110 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
-                                                            <p class="text-xs text-slate-300 font-medium"><span class="font-bold text-white">Klik untuk upload</span> atau seret file foto</p>
-                                                            <p class="text-[10px] text-slate-500">PNG, JPG atau JPEG (Maks. 2MB)</p>
-                                                        </div>
-                                                        <input type="file" name="handover_photo" accept="image/*" class="hidden" required>
-                                                    </label>
+                                                    <div x-data="{ fileName: '', previewUrl: null }">
+                                                        <label class="flex flex-col items-center justify-center w-full min-h-[96px] border-2 border-slate-700 border-dashed rounded-2xl cursor-pointer bg-slate-800/40 hover:bg-slate-800 transition group p-3 text-center">
+                                                            <template x-if="!previewUrl">
+                                                                <div class="flex flex-col items-center justify-center pt-1 pb-1">
+                                                                    <svg class="w-6 h-6 mb-1 text-amber-400 group-hover:scale-110 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+                                                                    <p class="text-xs text-slate-300 font-medium"><span class="font-bold text-white">Klik untuk upload</span> atau seret file foto</p>
+                                                                    <p class="text-[10px] text-slate-500 mt-0.5">PNG, JPG atau JPEG (Maks. 2MB)</p>
+                                                                </div>
+                                                            </template>
+                                                            <template x-if="previewUrl">
+                                                                <div class="flex items-center gap-3 w-full">
+                                                                    <img :src="previewUrl" class="w-14 h-14 object-cover rounded-xl border border-slate-600 shadow-md flex-shrink-0">
+                                                                    <div class="text-left overflow-hidden">
+                                                                        <p class="text-xs font-bold text-white truncate" x-text="fileName"></p>
+                                                                        <p class="text-[10px] text-emerald-400 font-medium">Foto siap diunggah (Klik untuk ganti)</p>
+                                                                    </div>
+                                                                </div>
+                                                            </template>
+                                                            <input type="file" name="handover_photo" accept="image/*" class="hidden" required
+                                                                @change="
+                                                                    const file = $event.target.files[0];
+                                                                    if (file) {
+                                                                        fileName = file.name;
+                                                                        previewUrl = URL.createObjectURL(file);
+                                                                    }
+                                                                ">
+                                                        </label>
+                                                    </div>
                                                 </div>
                                             </div>
 

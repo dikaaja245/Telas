@@ -302,7 +302,7 @@
                             'router' => 'router_transparent.png',
                             'switch' => 'switch_transparent.png',
                             'kabel lan' => 'kabel_lan_transparent.png',
-                            'lan tester' => 'tester_transparent.png',
+                            'kabel & tester', 'lan tester' => 'tester_transparent.png',
                             'keyboard' => 'keyboard_transparent.png',
                             default => null
                         };
