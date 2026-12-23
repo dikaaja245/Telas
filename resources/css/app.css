@@ -342,6 +342,12 @@ html.light .hover\:to-red-500:hover { --tw-gradient-to: #64748b var(--tw-gradien
 html.light .shadow-emerald-500\/20,
 html.light .shadow-rose-500\/20 { --tw-shadow-color: rgba(148, 163, 184, 0.35) !important; }
 
+/* Banner Gradient & Border Overrides for Light Mode */
+html.light .from-indigo-900 { --tw-gradient-from: #dbeafe var(--tw-gradient-from-position) !important; --tw-gradient-to: rgb(219 234 254 / 0) var(--tw-gradient-to-position) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important; }
+html.light .via-blue-900 { --tw-gradient-to: rgb(224 231 255 / 0) var(--tw-gradient-to-position) !important; --tw-gradient-stops: var(--tw-gradient-from), #e0e7ff var(--tw-gradient-via-position), var(--tw-gradient-to) !important; }
+html.light .to-purple-900 { --tw-gradient-to: #ede9fe var(--tw-gradient-to-position) !important; }
+html.light .border-indigo-500\/30 { border-color: #c7d2fe !important; }
+
 html.light input, html.light select, html.light textarea { background-color: #ffffff !important; color: #0f172a !important; border-color: #94a3b8 !important; }
 html.light input::placeholder, html.light textarea::placeholder { color: #64748b !important; }
 

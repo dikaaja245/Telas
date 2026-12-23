@@ -15,7 +15,7 @@
         @endif
 
         <!-- Banner -->
-        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-blue-950 border border-slate-800 p-8 shadow-2xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-900 via-blue-900 to-purple-900 border border-indigo-500/30 p-8 shadow-2xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
             <div class="pointer-events-none absolute -top-24 -right-16 w-72 h-72 bg-violet-500/10 rounded-full blur-3xl"></div>
             <div class="relative">
                 <span class="bg-slate-800 text-violet-300 border border-slate-700 text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest">TELAS Smart Inventory</span>
@@ -145,7 +145,7 @@
                                 @if(! $outOfStock)
                                 <!-- Modal Form Peminjaman -->
                                 <x-modal name="borrow-{{ $asset->id }}" focusable>
-                                    <div class="bg-gradient-to-br from-slate-900 via-slate-900 to-blue-950 p-8 rounded-[36px] shadow-2xl text-white relative overflow-hidden border border-slate-700">
+                                    <div class="bg-gradient-to-br from-indigo-900 via-blue-900 to-purple-900 p-8 rounded-[36px] shadow-2xl text-white relative overflow-hidden border border-indigo-500/30">
                                         <div class="absolute -top-16 -right-16 w-48 h-48 bg-violet-500/10 rounded-full blur-2xl pointer-events-none"></div>
                                         <div class="absolute -bottom-16 -left-16 w-48 h-48 bg-blue-400/10 rounded-full blur-2xl pointer-events-none"></div>
 
