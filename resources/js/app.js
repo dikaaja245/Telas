@@ -38,4 +38,192 @@ Alpine.data('countUp', (target = 0) => ({
     },
 }));
 
+/**
+ * Live search / autocomplete pada halaman Katalog Aset.
+ */
+Alpine.data('catalogSearch', (config = {}) => ({
+    query: config.initialQuery ?? '',
+    endpoint: config.endpoint ?? '',
+    suggestions: [],
+    open: false,
+    loading: false,
+    searched: false,
+    resultsTerm: '',
+    activeIndex: -1,
+    requestId: 0,
+    debounceTimer: null,
+
+    onInput(value) {
+        this.query = value ?? '';
+        const term = this.query.trim();
+
+        window.clearTimeout(this.debounceTimer);
+        this.activeIndex = -1;
+        this.requestId += 1;
+
+        if (term === '') {
+            this.suggestions = [];
+            this.searched = false;
+            this.loading = false;
+            this.open = false;
+
+            return;
+        }
+
+        this.suggestions = [];
+        this.loading = true;
+        this.searched = false;
+        this.open = true;
+
+        const token = this.requestId;
+        this.debounceTimer = window.setTimeout(() => this.fetchSuggestions(term, token), 160);
+    },
+
+    async fetchSuggestions(term, token) {
+        try {
+            const response = await window.fetch(`${this.endpoint}?search=${encodeURIComponent(term)}`, {
+                headers: {
+                    Accept: 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest',
+                },
+            });
+
+            if (!response.ok) {
+                throw new Error('Gagal memuat rekomendasi.');
+            }
+
+            const data = await response.json();
+
+            if (token !== this.requestId) {
+                return;
+            }
+
+            this.suggestions = Array.isArray(data.suggestions) ? data.suggestions : [];
+            this.resultsTerm = term;
+            this.searched = true;
+            this.open = true;
+        } catch (error) {
+            if (token !== this.requestId) {
+                return;
+            }
+
+            this.suggestions = [];
+            this.resultsTerm = term;
+            this.searched = true;
+            this.open = true;
+        } finally {
+            if (token === this.requestId) {
+                this.loading = false;
+            }
+        }
+    },
+
+    onFocus() {
+        if (this.query.trim() === '' || this.open) {
+            return;
+        }
+
+        if (this.suggestions.length > 0 || this.searched) {
+            this.open = true;
+
+            return;
+        }
+
+        this.onInput(this.query);
+    },
+
+    onKeydown(event) {
+        if (event.key === 'ArrowDown') {
+            if (!this.open && this.suggestions.length > 0) {
+                this.open = true;
+            }
+
+            if (this.suggestions.length > 0) {
+                event.preventDefault();
+                this.activeIndex = (this.activeIndex + 1) % this.suggestions.length;
+                this.scrollActiveIntoView();
+            }
+
+            return;
+        }
+
+        if (event.key === 'ArrowUp') {
+            if (this.suggestions.length > 0) {
+                event.preventDefault();
+                this.activeIndex = this.activeIndex <= 0 ? this.suggestions.length - 1 : this.activeIndex - 1;
+                this.scrollActiveIntoView();
+            }
+
+            return;
+        }
+
+        if (event.key === 'Enter' && this.open && this.activeIndex >= 0 && this.suggestions[this.activeIndex]) {
+            event.preventDefault();
+            this.selectSuggestion(this.suggestions[this.activeIndex]);
+
+            return;
+        }
+
+        if (event.key === 'Escape' || event.key === 'Tab') {
+            this.close();
+        }
+    },
+
+    scrollActiveIntoView() {
+        this.$nextTick(() => {
+            const activeItem = this.$root.querySelector(`[data-suggestion-index="${this.activeIndex}"]`);
+
+            activeItem?.scrollIntoView({ block: 'nearest' });
+        });
+    },
+
+    selectSuggestion(suggestion) {
+        this.open = false;
+        this.activeIndex = -1;
+        this.query = suggestion.name;
+        window.location.assign(suggestion.url);
+    },
+
+    close() {
+        this.open = false;
+        this.activeIndex = -1;
+    },
+
+    highlight(text, term) {
+        const value = String(text ?? '');
+        const needle = String(term ?? '').trim();
+
+        if (needle === '') {
+            return this.escapeHtml(value);
+        }
+
+        const lowerValue = value.toLowerCase();
+        const lowerNeedle = needle.toLowerCase();
+        let result = '';
+        let cursor = 0;
+        let matchIndex = lowerValue.indexOf(lowerNeedle, cursor);
+
+        while (matchIndex !== -1) {
+            result += this.escapeHtml(value.slice(cursor, matchIndex));
+            result += `<mark class="catalog-search-mark">${this.escapeHtml(value.slice(matchIndex, matchIndex + needle.length))}</mark>`;
+            cursor = matchIndex + needle.length;
+            matchIndex = lowerValue.indexOf(lowerNeedle, cursor);
+        }
+
+        result += this.escapeHtml(value.slice(cursor));
+
+        return result;
+    },
+
+    escapeHtml(value) {
+        return String(value ?? '').replace(/[&<>"']/g, (character) => ({
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#39;',
+        }[character]));
+    },
+}));
+
 Alpine.start();

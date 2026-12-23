@@ -122,19 +122,19 @@
 
             /* Transisi halus antar halaman/menu */
             @view-transition { navigation: auto; }
-            @keyframes telas-page-in {
-                from { opacity: 0; }
-                to { opacity: 1; }
-            }
-            .page-enter {
-                animation: telas-page-in 0.3s ease-out both;
-                will-change: opacity;
-            }
             .custom-scrollbar { scroll-behavior: smooth; }
-            ::view-transition-old(root),
+            ::view-transition-old(root) {
+                animation: telas-vt-out 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+            }
             ::view-transition-new(root) {
-                animation-duration: 0.28s;
-                animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+                animation: telas-vt-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+            }
+            @keyframes telas-vt-out {
+                to { opacity: 0; transform: translate3d(-8px, 0, 0); }
+            }
+            @keyframes telas-vt-in {
+                from { opacity: 0; transform: translate3d(10px, 8px, 0); }
+                to { opacity: 1; transform: none; }
             }
             @media (prefers-reduced-motion: reduce) {
                 .page-enter { animation: none; }

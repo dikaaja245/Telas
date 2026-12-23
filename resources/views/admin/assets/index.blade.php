@@ -7,7 +7,7 @@
                 <p class="text-sm text-slate-400 mt-1">Pusat kontrol data inventaris peralatan dan perangkat sekolah.</p>
             </div>
             <div class="flex items-center space-x-3">
-                <button type="button" onclick="window.dispatchEvent(new CustomEvent('open-create-asset'))" class="bg-gradient-to-r from-blue-500 to-violet-600 hover:from-blue-400 hover:to-violet-500 text-white font-black px-6 py-3 rounded-2xl shadow-lg shadow-violet-600/25 transition-all text-xs flex items-center space-x-2 uppercase tracking-widest">
+                <button type="button" onclick="window.dispatchEvent(new CustomEvent('open-create-asset'))" class="asset-add-btn bg-gradient-to-r from-blue-500 to-violet-600 hover:from-blue-400 hover:to-violet-500 text-white font-black px-6 py-3 rounded-2xl shadow-lg shadow-violet-600/25 transition-all text-xs flex items-center space-x-2 uppercase tracking-widest">
                     <span>+</span>
                     <span>Tambah Aset Baru</span>
                 </button>
@@ -15,8 +15,8 @@
         </div>
     </x-slot>
 
-    <div class="space-y-8"
-        x-data="{ createOpen: {{ old('form_source') === 'create' ? 'true' : 'false' }}, newAssetOpen: true }"
+    <div class="asset-list-page space-y-8"
+        x-data="{ createOpen: false, newAssetOpen: true }"
         @open-create-asset.window="createOpen = true">
 
         @if(session('success'))
@@ -51,22 +51,22 @@
 
         <!-- KARTU RINGKASAN STATISTIK -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div class="bg-slate-900 p-6 rounded-3xl border border-slate-800 hover:border-violet-500/40 transition shadow-lg">
+            <div class="bg-slate-900 p-6 rounded-3xl border border-slate-800 hover:border-violet-500/40 transition shadow-lg" data-reveal>
                 <p class="text-[10px] font-black uppercase tracking-widest text-slate-400">Total Jenis Aset</p>
                 <h3 class="text-4xl font-black text-white mt-2">{{ $totalAssets }} <span class="text-xs font-medium text-slate-400">item</span></h3>
             </div>
 
-            <div class="bg-slate-900 p-6 rounded-3xl border border-slate-800 hover:border-violet-500/40 transition shadow-lg">
+            <div class="bg-slate-900 p-6 rounded-3xl border border-slate-800 hover:border-violet-500/40 transition shadow-lg" data-reveal>
                 <p class="text-[10px] font-black uppercase tracking-widest text-slate-400">Kondisi Baik</p>
                 <h3 class="text-4xl font-black text-emerald-400 mt-2">{{ $conditionBaikCount }} <span class="text-xs font-medium text-slate-400">item</span></h3>
             </div>
 
-            <div class="bg-slate-900 p-6 rounded-3xl border border-slate-800 hover:border-violet-500/40 transition shadow-lg">
+            <div class="bg-slate-900 p-6 rounded-3xl border border-slate-800 hover:border-violet-500/40 transition shadow-lg" data-reveal>
                 <p class="text-[10px] font-black uppercase tracking-widest text-slate-400">Perlu Perhatian</p>
                 <h3 class="text-4xl font-black text-violet-300 mt-2">{{ $perluPerhatianCount }} <span class="text-xs font-medium text-slate-400">item</span></h3>
             </div>
 
-            <div class="bg-slate-900 p-6 rounded-3xl border border-slate-800 hover:border-violet-500/40 transition shadow-lg">
+            <div class="bg-slate-900 p-6 rounded-3xl border border-slate-800 hover:border-violet-500/40 transition shadow-lg" data-reveal>
                 <p class="text-[10px] font-black uppercase tracking-widest text-slate-400">Akumulasi Unit</p>
                 <h3 class="text-4xl font-black text-blue-400 mt-2">{{ $totalUnitCount }} <span class="text-xs font-medium text-slate-400">unit</span></h3>
             </div>
@@ -133,7 +133,7 @@
                 </div>
                 <h3 class="mt-4 text-lg font-black text-white">Belum ada aset</h3>
                 <p class="text-sm text-slate-400 mt-1">Tambahkan aset baru untuk mulai mengelola inventaris.</p>
-                <button type="button" @click="createOpen = true" class="mt-5 inline-flex items-center gap-2 bg-gradient-to-r from-blue-500 to-violet-600 text-white px-5 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider shadow-lg shadow-violet-600/25 transition">+ Tambah Aset Baru</button>
+                <button type="button" @click="createOpen = true" class="asset-add-btn mt-5 inline-flex items-center gap-2 bg-gradient-to-r from-blue-500 to-violet-600 text-white px-5 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider shadow-lg shadow-violet-600/25 transition">+ Tambah Aset Baru</button>
             </div>
         @else
             <div x-data="{
@@ -157,7 +157,7 @@
                     }
                 }" class="space-y-6">
                 <!-- Filter kategori -->
-                <div class="bg-slate-900 rounded-3xl border border-slate-800 p-5 sm:p-6">
+                <div class="bg-slate-900 rounded-3xl border border-slate-800 p-5 sm:p-6" data-reveal>
                     <h3 class="text-lg font-black text-white">Data Aset per Kategori</h3>
 
                     <!-- Tab kategori -->
@@ -190,7 +190,7 @@
                             </span>
                         </div>
 
-                <div class="overflow-x-auto">
+                <div class="overflow-x-auto asset-table-wrap">
                     <table class="w-full text-left border-collapse">
                         <thead>
                             <tr class="bg-slate-950/60 text-[10px] text-slate-400 uppercase tracking-widest border-b border-slate-800">
@@ -248,12 +248,12 @@
                                         <div class="flex justify-center items-center space-x-2">
                                             <form action="{{ route('admin.assets.add-stock', $asset->id) }}" method="POST">
                                                 @csrf
-                                                <button type="submit" class="bg-emerald-500 hover:bg-emerald-400 text-white px-3.5 py-1.5 rounded-xl text-xs font-black shadow-sm transition whitespace-nowrap">+ Stok</button>
+                                                <button type="submit" class="asset-action-btn asset-action-btn--stock bg-emerald-500 hover:bg-emerald-400 text-white px-3.5 py-1.5 rounded-xl text-xs font-black shadow-sm transition whitespace-nowrap">+ Stok</button>
                                             </form>
 
-                                            <button type="button" @click="editOpen = true" class="bg-violet-600 hover:bg-violet-500 text-white px-3.5 py-1.5 rounded-xl text-xs font-black shadow-sm transition">Edit</button>
+                                            <button type="button" @click="editOpen = true" class="asset-action-btn asset-action-btn--edit bg-violet-600 hover:bg-violet-500 text-white px-3.5 py-1.5 rounded-xl text-xs font-black shadow-sm transition">Edit</button>
 
-                                            <button type="button" @click="deleteOpen = true" class="bg-slate-800 border border-rose-500/30 text-rose-400 hover:bg-rose-500 hover:border-rose-500 hover:text-white px-3.5 py-1.5 rounded-xl text-xs font-black shadow-sm transition">Hapus</button>
+                                            <button type="button" @click="deleteOpen = true" class="asset-action-btn asset-action-btn--delete bg-slate-800 border border-rose-500/30 text-rose-400 hover:bg-rose-500 hover:border-rose-500 hover:text-white px-3.5 py-1.5 rounded-xl text-xs font-black shadow-sm transition">Hapus</button>
                                         </div>
 
                                         <!-- Modal Edit Aset -->
@@ -327,7 +327,7 @@
 
                                                     <div class="flex gap-3 pt-2">
                                                         <button type="button" @click="editOpen = false" class="flex-1 px-4 py-2.5 bg-slate-800 text-slate-300 rounded-xl text-xs font-bold hover:bg-slate-700 transition">Batal</button>
-                                                        <button type="submit" class="flex-1 px-4 py-2.5 bg-gradient-to-r from-blue-500 to-violet-600 text-white rounded-xl text-xs font-black hover:from-blue-400 hover:to-violet-500 transition">Simpan Perubahan</button>
+                                                        <button type="submit" class="asset-action-btn asset-action-btn--edit flex-1 px-4 py-2.5 bg-gradient-to-r from-blue-500 to-violet-600 text-white rounded-xl text-xs font-black hover:from-blue-400 hover:to-violet-500 transition">Simpan Perubahan</button>
                                                     </div>
                                                 </form>
                                             </div>
@@ -365,7 +365,7 @@
                                                         <form action="{{ route('admin.assets.destroy', $asset->id) }}" method="POST" class="flex gap-3">
                                                             @csrf @method('DELETE')
                                                             <button type="button" @click="deleteOpen = false" class="flex-1 px-4 py-2.5 bg-slate-800 text-slate-300 rounded-xl text-xs font-bold hover:bg-slate-700 transition">Batal</button>
-                                                            <button type="submit" class="flex-1 px-4 py-2.5 bg-gradient-to-r from-rose-500 to-red-600 text-white rounded-xl text-xs font-black hover:from-rose-400 hover:to-red-500 transition">Hapus Permanen</button>
+                                                            <button type="submit" class="asset-action-btn asset-action-btn--delete flex-1 px-4 py-2.5 bg-gradient-to-r from-rose-500 to-red-600 text-white rounded-xl text-xs font-black hover:from-rose-400 hover:to-red-500 transition">Hapus Permanen</button>
                                                         </form>
                                                     @endif
                                                 </div>
@@ -383,7 +383,7 @@
                 @endforeach
 
                 <!-- Navigasi bawah -->
-                <div class="bg-slate-900 rounded-3xl border border-slate-800 px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div class="bg-slate-900 rounded-3xl border border-slate-800 px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-3" data-reveal>
                     <p class="text-[10px] font-black uppercase tracking-widest text-slate-400">
                         Kategori <span x-text="active + 1"></span> dari {{ $assetCategories->count() }}
                     </p>
@@ -473,11 +473,50 @@
 
                     <div class="flex gap-2.5 pt-1">
                         <button type="button" @click="createOpen = false" class="flex-1 px-3 py-2 bg-slate-800 text-slate-300 rounded-lg text-xs font-bold hover:bg-slate-700 transition">Batal</button>
-                        <button type="submit" class="flex-1 px-3 py-2 bg-gradient-to-r from-blue-500 to-violet-600 text-white rounded-lg text-xs font-black hover:from-blue-400 hover:to-violet-500 transition">Simpan Aset</button>
+                        <button type="submit" class="asset-add-btn flex-1 px-3 py-2 bg-gradient-to-r from-blue-500 to-violet-600 text-white rounded-lg text-xs font-black hover:from-blue-400 hover:to-violet-500 transition">Simpan Aset</button>
                     </div>
                 </form>
             </div>
         </div>
 
     </div>
+
+    <script>
+        (() => {
+            const page = document.querySelector('.asset-list-page');
+
+            if (!page) {
+                return;
+            }
+
+            const items = page.querySelectorAll('[data-reveal]');
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+                items.forEach((item) => item.classList.add('is-revealed'));
+
+                return;
+            }
+
+            page.classList.add('js-reveal');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) {
+                        return;
+                    }
+
+                    entry.target.classList.add('is-revealed');
+                    observer.unobserve(entry.target);
+                });
+            }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+
+            items.forEach((item, index) => {
+                item.style.setProperty('--reveal-delay', `${Math.min(index, 5) * 65}ms`);
+                observer.observe(item);
+            });
+
+            window.addEventListener('beforeunload', () => observer.disconnect(), { once: true });
+        })();
+    </script>
 </x-app-layout>

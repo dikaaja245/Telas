@@ -3,31 +3,11 @@
         <div class="flex flex-col gap-1">
             <span class="text-[10px] font-black text-violet-300 bg-violet-500/10 border border-violet-500/25 px-3 py-1 rounded-full uppercase tracking-widest w-fit">Smart Inventory Access</span>
             <h1 class="text-2xl font-black text-white tracking-tight">Katalog Aset & Peralatan</h1>
-            <p class="text-sm text-slate-400">Pilih kategori untuk melihat peralatan, kondisi, dan stok tersedia.</p>
+            <p class="text-sm text-slate-400">Pilih kategori untuk melihat detail peralatan, kondisi, dan stok yang tersedia.</p>
         </div>
     </x-slot>
 
-    <div class="space-y-8" x-data="{
-        search: '',
-        filter: 'all',
-        isAssetVisible(asset) {
-            const s = this.search.trim().toLowerCase();
-            const matchesSearch = !s
-                || asset.name.toLowerCase().includes(s)
-                || asset.code.toLowerCase().includes(s)
-                || (asset.brand && asset.brand.toLowerCase().includes(s));
-
-            const matchesFilter =
-                this.filter === 'all'
-                || (this.filter === 'available' && asset.stock > 0)
-                || (this.filter === 'good' && asset.condition === 'baik');
-
-            return matchesSearch && matchesFilter;
-        },
-        isCategoryVisible(assets) {
-            return assets.some(a => this.isAssetVisible(a));
-        }
-    }">
+    <div class="catalog-page space-y-8">
         @if(session('success'))
             <div class="bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 px-6 py-4 rounded-2xl font-bold flex items-center space-x-3">
                 <span>✨</span><span>{{ session('success') }}</span>
@@ -35,30 +15,12 @@
         @endif
 
         <!-- Banner -->
-        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-blue-950 border border-slate-800 p-8 shadow-2xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+        <div class="catalog-banner relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-blue-950 border border-slate-800 p-8 shadow-2xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
             <div class="pointer-events-none absolute -top-24 -right-16 w-72 h-72 bg-violet-500/10 rounded-full blur-3xl"></div>
             <div class="relative">
                 <span class="bg-slate-800 text-violet-300 border border-slate-700 text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest">TELAS Smart Inventory</span>
                 <h3 class="text-2xl font-black text-white mt-3">Daftar Inventaris</h3>
                 <p class="text-slate-400 text-sm mt-1">Peralatan praktik, jaringan, dan perangkat pendukung sekolah.</p>
-                
-                <!-- Live Search & Filter Bar -->
-                <div class="mt-6 flex flex-wrap gap-3">
-                    <input type="text" x-model.debounce.250ms="search" placeholder="Cari aset... (nama, kode, brand)"
-                        class="bg-slate-950/60 border border-slate-700 rounded-full px-5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition w-full md:w-72">
-
-                    <div class="flex flex-wrap gap-2">
-                        <button @click="filter = 'all'"
-                            :class="filter === 'all' ? 'bg-violet-600 text-white border-violet-500 shadow-lg shadow-violet-600/20' : 'bg-slate-800 text-slate-400 border-slate-700 hover:border-violet-500/40'"
-                            class="px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-widest transition border">Semua</button>
-                        <button @click="filter = 'available'"
-                            :class="filter === 'available' ? 'bg-violet-600 text-white border-violet-500 shadow-lg shadow-violet-600/20' : 'bg-slate-800 text-slate-400 border-slate-700 hover:border-violet-500/40'"
-                            class="px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-widest transition border">Stok Tersedia</button>
-                        <button @click="filter = 'good'"
-                            :class="filter === 'good' ? 'bg-violet-600 text-white border-violet-500 shadow-lg shadow-violet-600/20' : 'bg-slate-800 text-slate-400 border-slate-700 hover:border-violet-500/40'"
-                            class="px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-widest transition border">Kondisi Baik</button>
-                    </div>
-                </div>
             </div>
             <div class="relative bg-slate-950/60 px-5 py-3 rounded-2xl border border-slate-800 flex items-center space-x-4">
                 @if(auth()->check())
@@ -78,22 +40,115 @@
             </div>
         </div>
 
+        <!-- PENCARIAN ASET -->
+        <div class="bg-slate-900 rounded-3xl border border-slate-800 p-4 sm:p-5 shadow-xl" data-reveal>
+            <form action="{{ route('borrowings.catalog') }}" method="GET" class="flex flex-col sm:flex-row gap-3"
+                x-data="catalogSearch({ endpoint: '{{ route('borrowings.catalog.suggestions') }}', initialQuery: @js($search) })"
+                @click.outside="close()">
+                <label for="catalog-search" class="sr-only">Cari aset</label>
+                <div class="relative flex-1 group">
+                    <span class="pointer-events-none absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400 group-focus-within:text-violet-300 transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+                    </span>
+                    <input id="catalog-search" type="search" name="search" value="{{ $search }}" x-model="query"
+                        @input="onInput($event.target.value)" @keydown="onKeydown($event)" @focus="onFocus()"
+                        placeholder="Cari nama aset, kode, merek, atau kategori..." autocomplete="off"
+                        role="combobox" aria-autocomplete="list" aria-controls="catalog-search-results"
+                        :aria-expanded="open ? 'true' : 'false'"
+                        class="w-full bg-slate-950 border border-slate-700 rounded-2xl py-3.5 pl-12 pr-4 text-sm font-semibold text-slate-100 placeholder-slate-500 focus:outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 transition-all">
+
+                    <div x-show="open" x-cloak x-transition.opacity.duration.150ms id="catalog-search-results" role="listbox" aria-label="Rekomendasi aset" class="catalog-search-dropdown absolute left-0 right-0 top-full mt-2 z-50">
+                        <div x-show="loading" class="flex items-center gap-3 px-4 py-3.5 text-xs font-bold text-slate-400">
+                            <span class="catalog-search-spinner" aria-hidden="true"></span>
+                            <span>Mencari aset...</span>
+                        </div>
+
+                        <template x-if="!loading && searched && suggestions.length === 0">
+                            <div class="px-4 py-5 text-center">
+                                <p class="text-sm font-black text-slate-100">Barang tidak ditemukan</p>
+                                <p class="text-xs text-slate-400 mt-1">Coba gunakan kata kunci lain.</p>
+                            </div>
+                        </template>
+
+                        <template x-if="!loading && suggestions.length > 0">
+                            <ul class="max-h-80 overflow-y-auto py-1.5">
+                                <template x-for="(suggestion, index) in suggestions" :key="suggestion.id">
+                                    <li role="option" :aria-selected="activeIndex === index ? 'true' : 'false'">
+                                        <button type="button" @click="selectSuggestion(suggestion)" @mouseenter="activeIndex = index"
+                                            :data-suggestion-index="index" :class="{ 'is-active': activeIndex === index }"
+                                            class="catalog-search-option w-full text-left px-4 py-3 flex items-center gap-3">
+                                            <span class="w-9 h-9 shrink-0 rounded-xl bg-violet-500/10 border border-violet-500/25 text-violet-300 flex items-center justify-center">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+                                            </span>
+                                            <span class="min-w-0 flex-1">
+                                                <span class="block text-sm font-bold text-slate-100 truncate" x-html="highlight(suggestion.name, resultsTerm)"></span>
+                                                <span class="block text-[11px] text-slate-400 mt-0.5 truncate">
+                                                    <span x-text="suggestion.asset_code"></span> · <span x-text="suggestion.category"></span><template x-if="suggestion.location"><span> · <span x-text="suggestion.location"></span></span></template>
+                                                </span>
+                                            </span>
+                                            <span class="shrink-0 text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-lg border"
+                                                :class="suggestion.available_stock > 0 ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/25' : 'bg-slate-800 text-slate-400 border-slate-700'">
+                                                <span x-text="suggestion.available_stock > 0 ? 'Stok ' + suggestion.available_stock : 'Stok habis'"></span>
+                                            </span>
+                                        </button>
+                                    </li>
+                                </template>
+                            </ul>
+                        </template>
+
+                        <div x-show="!loading && suggestions.length > 0" class="hidden sm:flex items-center justify-between px-4 py-2 border-t border-slate-800/80 text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                            <span>Gunakan ↑ ↓ untuk memilih</span>
+                            <span>Enter untuk membuka</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="submit" class="catalog-borrow-btn inline-flex flex-1 sm:flex-none items-center justify-center gap-2 bg-gradient-to-r from-blue-500 to-violet-600 hover:from-blue-400 hover:to-violet-500 text-white font-black px-6 py-3.5 rounded-2xl text-xs uppercase tracking-widest shadow-lg shadow-violet-600/25 transition-all">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+                        <span>Cari</span>
+                    </button>
+                    @if($search !== '')
+                        <a href="{{ route('borrowings.catalog') }}" class="inline-flex items-center justify-center px-4 py-3.5 rounded-2xl border border-slate-700 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs font-black uppercase tracking-widest transition-all">
+                            Reset
+                        </a>
+                    @endif
+                </div>
+            </form>
+            @if($search !== '')
+                <p class="mt-3 text-xs text-slate-400">
+                    Ditemukan <span class="text-violet-300 font-black">{{ $categories->sum(fn ($category) => $category->assets->count()) }} aset</span>
+                    dari pencarian <span class="text-white font-bold">&ldquo;{{ $search }}&rdquo;</span>.
+                </p>
+            @endif
+        </div>
+
         <!-- KATEGORI & PILIHAN SERI -->
         <div class="space-y-6">
+            @if($categories->isEmpty())
+                <div class="bg-slate-900 rounded-3xl border border-slate-800 p-10 text-center shadow-xl">
+                    <div class="w-16 h-16 rounded-2xl bg-slate-800 border border-slate-700 text-violet-300 flex items-center justify-center mx-auto">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+                    </div>
+                    <h3 class="mt-4 text-lg font-black text-white">{{ $search !== '' ? 'Aset tidak ditemukan' : 'Belum ada aset tersedia' }}</h3>
+                    <p class="text-sm text-slate-400 mt-1">
+                        @if($search !== '')
+                            Tidak ada aset yang cocok dengan kata kunci <span class="font-bold text-slate-300">&ldquo;{{ $search }}&rdquo;</span>. Coba gunakan kata kunci lain atau reset pencarian.
+                        @else
+                            Daftar inventaris belum memiliki aset yang dapat ditampilkan.
+                        @endif
+                    </p>
+                    @if($search !== '')
+                        <a href="{{ route('borrowings.catalog') }}" class="mt-5 inline-flex items-center justify-center px-5 py-2.5 rounded-xl border border-slate-700 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs font-black uppercase tracking-wider transition">
+                            Lihat Semua Aset
+                        </a>
+                    @endif
+                </div>
+            @endif
             @foreach($categories as $category)
-                @php
-                    $categoryAssetsData = $category->assets->map(fn($a) => [
-                        'name' => $a->name,
-                        'code' => $a->asset_code,
-                        'brand' => $a->brand,
-                        'stock' => $a->available_stock,
-                        'condition' => $a->condition,
-                    ])->toJson();
-                @endphp
                 @if($category->assets->isNotEmpty())
-                    <div class="bg-slate-900 rounded-3xl border border-slate-800 overflow-hidden shadow-xl" x-data="{ open: false, assets: {{ $categoryAssetsData }} }" x-show="isCategoryVisible(assets)">
+                    <div class="catalog-category bg-slate-900 rounded-3xl border border-slate-800 overflow-hidden shadow-xl" x-data="{ open: {{ $search !== '' ? 'true' : 'false' }} }" :class="open ? 'is-open' : ''" data-reveal>
                         <!-- Tombol Kategori -->
-                        <button @click="open = !open" class="w-full p-6 text-left flex justify-between items-center hover:bg-slate-800/40 transition cursor-pointer">
+                        <button @click="open = !open" class="catalog-toggle w-full p-6 text-left flex justify-between items-center hover:bg-slate-800/40 transition cursor-pointer">
                             <div class="flex items-center space-x-4">
                                 <div>
                                     <h4 class="text-xl font-black text-white tracking-wide">{{ $category->name }}</h4>
@@ -108,7 +163,7 @@
                                 <span class="bg-slate-800 text-slate-300 border border-slate-700 text-xs font-bold px-3 py-1.5 rounded-xl">
                                     {{ $category->assets->count() }} Pilihan
                                 </span>
-                                <div class="w-10 h-10 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-center text-slate-400 transition-transform duration-300" :class="{ 'rotate-180': open }">
+                                <div class="catalog-toggle-icon w-10 h-10 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-center text-slate-400 transition-transform duration-300" :class="{ 'rotate-180': open }">
                                     ↓
                                 </div>
                             </div>
@@ -120,8 +175,7 @@
                         <div :class="open ? 'border-t border-slate-800' : ''" class="p-6 pt-0 bg-slate-950/40 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                             @foreach($category->assets as $asset)
                                 @php $outOfStock = $asset->available_stock <= 0; @endphp
-                                <div x-show="isAssetVisible({ name: @js($asset->name), code: @js($asset->asset_code), brand: @js($asset->brand), stock: {{ $asset->available_stock }}, condition: @js($asset->condition) })"
-                                     class="bg-slate-900 border rounded-3xl p-6 flex flex-col justify-between transition-all duration-300 group {{ $outOfStock ? 'border-slate-800/60 opacity-70' : 'border-slate-800 hover:border-violet-500/40 hover:shadow-2xl hover:shadow-violet-500/5 hover:-translate-y-1' }}">
+                                <div id="asset-{{ $asset->id }}" class="catalog-asset-card scroll-mt-24 bg-slate-900 border rounded-3xl p-6 flex flex-col justify-between transition-all duration-300 group {{ $outOfStock ? 'border-slate-800/60 opacity-70' : 'border-slate-800 hover:border-violet-500/40 hover:shadow-2xl hover:shadow-violet-500/5 hover:-translate-y-1' }}" style="--card-delay: {{ min($loop->index, 9) * 50 }}ms">
                                     <div>
                                         <div class="flex justify-between items-start mb-3">
                                             <span class="text-[10px] font-mono font-bold bg-slate-800 text-slate-400 px-3 py-1 rounded-xl border border-slate-700">{{ $asset->asset_code }}</span>
@@ -169,7 +223,7 @@
                                                     <span>Stok Habis</span>
                                                 </button>
                                             @else
-                                                <button x-data @click="$dispatch('open-modal', 'borrow-{{ $asset->id }}')" class="w-full bg-gradient-to-r from-blue-500 to-violet-600 hover:from-blue-400 hover:to-violet-500 text-white font-black py-3 px-4 rounded-2xl shadow-lg shadow-violet-600/25 transition-all duration-200 text-xs uppercase tracking-widest flex items-center justify-center space-x-2">
+                                                <button x-data @click="$dispatch('open-modal', 'borrow-{{ $asset->id }}')" class="catalog-borrow-btn w-full bg-gradient-to-r from-blue-500 to-violet-600 hover:from-blue-400 hover:to-violet-500 text-white font-black py-3 px-4 rounded-2xl shadow-lg shadow-violet-600/25 transition-all duration-200 text-xs uppercase tracking-widest flex items-center justify-center space-x-2">
                                                     <span>🚀</span>
                                                     <span>Pinjam</span>
                                                 </button>
@@ -181,7 +235,7 @@
                                                     <span>Stok Habis</span>
                                                 </button>
                                             @else
-                                                <a href="{{ route('login') }}" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold py-3 px-4 rounded-2xl transition text-xs flex items-center justify-center space-x-2 border border-slate-700">
+                                                <a href="{{ route('login') }}" class="catalog-borrow-btn w-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold py-3 px-4 rounded-2xl transition text-xs flex items-center justify-center space-x-2 border border-slate-700">
                                                     <span>Masuk untuk Pinjam</span>
                                                 </a>
                                             @endif
@@ -243,40 +297,22 @@
                                                 </div>
 
                                                 <!-- UPLOAD BUKTI FOTO -->
-                                                <div x-data="{ fileName: '', previewUrl: null }">
+                                                <div>
                                                     <label class="block text-[11px] font-black uppercase tracking-wider text-slate-400 mb-1.5">UPLOAD BUKTI FOTO KONDISI AWAL PINJAM</label>
-                                                    <label class="flex flex-col items-center justify-center w-full min-h-[96px] border-2 border-slate-700 border-dashed rounded-2xl cursor-pointer bg-slate-800/40 hover:bg-slate-800 transition group p-3 text-center">
-                                                        <template x-if="!previewUrl">
-                                                            <div class="flex flex-col items-center justify-center pt-1 pb-1">
-                                                                <svg class="w-6 h-6 mb-1 text-violet-300 group-hover:scale-110 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
-                                                                <p class="text-xs text-slate-300 font-medium"><span class="font-bold text-white">Klik untuk upload</span> atau seret file foto</p>
-                                                                <p class="text-[10px] text-slate-400 mt-0.5">PNG, JPG atau JPEG (Maks. 2MB)</p>
-                                                            </div>
-                                                        </template>
-                                                        <template x-if="previewUrl">
-                                                            <div class="flex items-center gap-3 w-full">
-                                                                <img :src="previewUrl" class="w-14 h-14 object-cover rounded-xl border border-slate-600 shadow-md flex-shrink-0">
-                                                                <div class="text-left overflow-hidden">
-                                                                    <p class="text-xs font-bold text-white truncate" x-text="fileName"></p>
-                                                                    <p class="text-[10px] text-emerald-400 font-medium">Foto siap diunggah (Klik untuk ganti)</p>
-                                                                </div>
-                                                            </div>
-                                                        </template>
-                                                        <input type="file" name="handover_photo" accept="image/*" class="hidden" required
-                                                            @change="
-                                                                const file = $event.target.files[0];
-                                                                if (file) {
-                                                                    fileName = file.name;
-                                                                    previewUrl = URL.createObjectURL(file);
-                                                                }
-                                                            ">
+                                                    <label class="flex flex-col items-center justify-center w-full h-24 border-2 border-slate-700 border-dashed rounded-2xl cursor-pointer bg-slate-800/40 hover:bg-slate-800 transition group">
+                                                        <div class="flex flex-col items-center justify-center pt-2 pb-3">
+                                                            <svg class="w-6 h-6 mb-1 text-violet-300 group-hover:scale-110 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+                                                            <p class="text-xs text-slate-300 font-medium"><span class="font-bold text-white">Klik untuk upload</span> atau seret file foto</p>
+                                                            <p class="text-[10px] text-slate-400">PNG, JPG atau JPEG (Maks. 2MB)</p>
+                                                        </div>
+                                                        <input type="file" name="handover_photo" accept="image/*" class="hidden" required>
                                                     </label>
                                                 </div>
                                             </div>
 
                                             <div class="mt-6 flex items-center justify-end space-x-3 pt-2 border-t border-slate-800">
                                                 <button type="button" x-on:click="$dispatch('close')" class="text-slate-400 font-bold text-xs hover:text-white px-4 py-2.5 transition">Batal</button>
-                                                <button type="submit" class="bg-gradient-to-r from-blue-500 to-violet-600 hover:from-blue-400 hover:to-violet-500 text-white font-black text-xs px-8 py-3 rounded-2xl shadow-xl shadow-violet-600/25 transition flex items-center space-x-2 uppercase tracking-widest">
+                                                <button type="submit" class="catalog-borrow-btn bg-gradient-to-r from-blue-500 to-violet-600 hover:from-blue-400 hover:to-violet-500 text-white font-black text-xs px-8 py-3 rounded-2xl shadow-xl shadow-violet-600/25 transition flex items-center space-x-2 uppercase tracking-widest">
                                                     <span>Submit</span>
                                                 </button>
                                             </div>
@@ -293,4 +329,43 @@
             @endforeach
         </div>
     </div>
+
+    <script>
+        (() => {
+            const page = document.querySelector('.catalog-page');
+
+            if (!page) {
+                return;
+            }
+
+            const items = page.querySelectorAll('[data-reveal]');
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+                items.forEach((item) => item.classList.add('is-revealed'));
+
+                return;
+            }
+
+            page.classList.add('js-reveal');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) {
+                        return;
+                    }
+
+                    entry.target.classList.add('is-revealed');
+                    observer.unobserve(entry.target);
+                });
+            }, { threshold: 0.06, rootMargin: '0px 0px -5% 0px' });
+
+            items.forEach((item, index) => {
+                item.style.setProperty('--reveal-delay', `${Math.min(index, 4) * 65}ms`);
+                observer.observe(item);
+            });
+
+            window.addEventListener('beforeunload', () => observer.disconnect(), { once: true });
+        })();
+    </script>
 </x-app-layout>

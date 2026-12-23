@@ -7,7 +7,7 @@
             <div class="absolute top-0 left-12 right-12 h-[2px] bg-blue-200/80 -z-0"></div>
 
             <!-- Top Floating Circular Icon Badge -->
-            <div class="guest-on-accent guest-badge-ring absolute -top-7 left-1/2 -translate-x-1/2 w-14 h-14 bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-600 rounded-full flex items-center justify-center text-white shadow-lg shadow-indigo-600/30 border-4 border-slate-900 z-10">
+            <div class="guest-on-accent guest-badge-ring absolute -top-7 left-1/2 -translate-x-1/2 w-14 h-14 bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-600 rounded-full flex items-center justify-center text-white shadow-lg shadow-indigo-600/30 border-4 border-slate-900 z-10 transition-colors duration-300">
                 <!-- Computer / Laptop with Gear Icon -->
                 <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <rect x="3" y="4" width="18" height="12" rx="2" stroke="currentColor" stroke-width="2"/>

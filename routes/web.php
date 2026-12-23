@@ -18,6 +18,7 @@ Route::get('/dashboard', [DashboardController::class, 'index'])->middleware(['au
 
 // Katalog Aset (Public - dapat diakses tanpa login)
 Route::get('/catalog', [BorrowingController::class, 'catalog'])->name('borrowings.catalog');
+Route::get('/catalog/suggestions', [BorrowingController::class, 'catalogSuggestions'])->name('borrowings.catalog.suggestions');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

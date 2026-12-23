@@ -54,8 +54,8 @@
                     <div class="relative z-10 flex items-center justify-between mb-4">
                         <span class="text-[10px] font-black uppercase tracking-widest text-slate-400">Total Jenis Aset</span>
                     </div>
-                    <div class="relative z-10 flex items-end gap-2">
-                        <span class="text-3xl font-black text-violet-300">{{ $totalAssets ?? 0 }}</span>
+                    <div class="relative z-10 flex items-end gap-2" x-data="countUp({{ $totalAssets ?? 0 }})">
+                        <span class="stat-value text-3xl font-black text-violet-300" x-text="value">0</span>
                         <span class="text-xs font-semibold text-slate-400 mb-1">item</span>
                     </div>
                 </div>
@@ -65,8 +65,8 @@
                     <div class="relative z-10 flex items-center justify-between mb-4">
                         <span class="text-[10px] font-black uppercase tracking-widest text-slate-400">Stok Unit Tersedia</span>
                     </div>
-                    <div class="relative z-10 flex items-end gap-2">
-                        <span class="text-3xl font-black text-emerald-400">{{ $availableStock ?? 0 }}</span>
+                    <div class="relative z-10 flex items-end gap-2" x-data="countUp({{ $availableStock ?? 0 }})">
+                        <span class="stat-value text-3xl font-black text-emerald-400" x-text="value">0</span>
                         <span class="text-xs font-semibold text-slate-400 mb-1">unit</span>
                     </div>
                 </div>
@@ -77,8 +77,8 @@
                     <div class="relative z-10 flex items-center justify-between mb-4">
                         <span class="text-[10px] font-black uppercase tracking-widest text-slate-400">Total Peminjaman Saya</span>
                     </div>
-                    <div class="relative z-10 flex items-end gap-2">
-                        <span class="text-3xl font-black text-violet-300">{{ $myBorrowingsCount ?? 0 }}</span>
+                    <div class="relative z-10 flex items-end gap-2" x-data="countUp({{ $myBorrowingsCount ?? 0 }})">
+                        <span class="stat-value text-3xl font-black text-violet-300" x-text="value">0</span>
                         <span class="text-xs font-semibold text-slate-400 mb-1">kali</span>
                     </div>
                 </div>
@@ -90,8 +90,8 @@
                 <div class="relative z-10 flex items-center justify-between mb-4">
                     <span class="text-[10px] font-black uppercase tracking-widest text-slate-400">Peminjaman Aktif</span>
                 </div>
-                <div class="relative z-10 flex items-end gap-2">
-                    <span class="text-3xl font-black text-blue-400">{{ $activeBorrowings ?? $myActiveBorrowings ?? 0 }}</span>
+                <div class="relative z-10 flex items-end gap-2" x-data="countUp({{ $activeBorrowings ?? $myActiveBorrowings ?? 0 }})">
+                    <span class="stat-value text-3xl font-black text-blue-400" x-text="value">0</span>
                     <span class="text-xs font-semibold text-slate-400 mb-1">kali</span>
                 </div>
             </div>
@@ -102,8 +102,8 @@
                 <div class="relative z-10 flex items-center justify-between mb-4">
                     <span class="text-[10px] font-black uppercase tracking-widest text-slate-400">Peminjaman Terlambat</span>
                 </div>
-                <div class="relative z-10 flex items-end gap-2">
-                    <span class="text-3xl font-black text-rose-400">{{ $overdueBorrowings ?? $myOverdueBorrowings ?? 0 }}</span>
+                <div class="relative z-10 flex items-end gap-2" x-data="countUp({{ $overdueBorrowings ?? $myOverdueBorrowings ?? 0 }})">
+                    <span class="stat-value text-3xl font-black text-rose-400" x-text="value">0</span>
                     <span class="text-xs font-semibold text-slate-400 mb-1">kali</span>
                 </div>
             </div>
@@ -119,10 +119,10 @@
                         <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800">
                             <div class="flex justify-between items-center mb-2">
                                 <span class="text-xs font-bold text-slate-300">{{ $cat->name }}</span>
-                                <span class="text-[10px] font-black text-violet-300">{{ $cat->assets_count }} item</span>
+                                <span class="text-[10px] font-black text-violet-300" x-data="countUp({{ $cat->assets_count }})" x-text="value + ' item'">0 item</span>
                             </div>
                             <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
-                                <div class="bg-violet-600 h-full rounded-full" style="width: {{ min(100, $cat->assets_count * 10) }}%"></div>
+                                <div class="bg-violet-600 h-full rounded-full transition-all duration-1000 ease-out" x-data="{ width: 0 }" x-init="setTimeout(() => width = '{{ min(100, $cat->assets_count * 10) }}%', 100)" :style="'width: ' + width"></div>
                             </div>
                         </div>
                     @endforeach

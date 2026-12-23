@@ -22,16 +22,21 @@
                     document.documentElement.classList.add('light');
                     localStorage.setItem('telas_theme', 'light');
                 }
-                const icon = document.getElementById('theme-icon');
-                if (icon) icon.innerText = document.documentElement.classList.contains('light') ? '☀️' : '🌙';
+                updateThemeToggle();
+            }
+            function updateThemeToggle() {
+                const isLight = document.documentElement.classList.contains('light');
+                const btn = document.querySelector('.guest-theme-btn');
+                if (btn) {
+                    btn.setAttribute('title', isLight ? 'Ubah ke Mode Gelap' : 'Ubah ke Mode Terang');
+                    btn.setAttribute('aria-label', btn.getAttribute('title'));
+                    btn.setAttribute('aria-pressed', isLight ? 'true' : 'false');
+                }
             }
             if (localStorage.getItem('telas_theme') === 'light') {
                 document.documentElement.classList.add('light');
             }
-            document.addEventListener('DOMContentLoaded', function () {
-                const icon = document.getElementById('theme-icon');
-                if (icon) icon.innerText = document.documentElement.classList.contains('light') ? '☀️' : '🌙';
-            });
+            document.addEventListener('DOMContentLoaded', updateThemeToggle);
         </script>
         @vite(['resources/css/app.css', 'resources/js/app.js'])
         <style>
@@ -48,6 +53,12 @@
             .guest-accent-text { color: #a5b4fc; }
             .guest-link { color: #a5b4fc; }
             .guest-link:hover { color: #c7d2fe; }
+            .theme-icon-sun { display: none; }
+            .theme-icon-moon { display: block; }
+            html.light .theme-icon-sun { display: block; }
+            html.light .theme-icon-moon { display: none; }
+            .guest-theme-btn { background-color: rgba(15, 23, 42, 0.78); border-color: rgba(99, 102, 241, 0.3); color: #c7d2fe; }
+            html.light .guest-theme-btn { background-color: rgba(255, 255, 255, 0.9); border-color: #bfdbfe; color: #1d4ed8; }
             .guest-on-accent { color: #ffffff !important; }
             .guest-badge-ring { border-color: #0f172a; }
             .guest-badge { background-color: rgba(99, 102, 241, 0.18); color: #c7d2fe; }
@@ -58,6 +69,7 @@
             /* ==== Mode Terang ==== */
             html.light body.guest-body { background-color: #CBE3F7; color: #0f172a; }
             html.light .guest-sky { background-image: linear-gradient(to bottom right, #E3F0FC, #CDE3F7, #B3D7F5) !important; }
+            html.light .guest-badge-ring { border-color: #ffffff !important; background-image: linear-gradient(135deg, #3b82f6, #6366f1, #8b5cf6) !important; box-shadow: 0 10px 25px rgba(59, 130, 246, 0.35) !important; }
             html.light .guest-brand-sub { color: #0B3C7A; }
             html.light .guest-brand-text { color: #0E3D7A; }
             html.light .guest-divider { background-color: rgba(147, 197, 253, 0.8); }
@@ -202,8 +214,14 @@
             </div>
 
             <!-- Theme Switcher (satu tombol) -->
-            <button onclick="toggleTheme()" class="guest-theme-btn p-2.5 rounded-2xl border transition-all shadow-md" title="Ubah Tema">
-                <span id="theme-icon">🌙</span>
+            <button type="button" onclick="toggleTheme()" class="guest-theme-btn p-2.5 rounded-2xl border transition-all shadow-md" title="Ubah Tema" aria-label="Ubah Tema">
+                <svg class="theme-icon-sun w-5 h-5 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4" stroke-width="2"/>
+                    <path stroke-linecap="round" stroke-width="2" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+                </svg>
+                <svg class="theme-icon-moon w-5 h-5 text-indigo-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+                </svg>
             </button>
         </header>
 

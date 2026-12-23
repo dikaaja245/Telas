@@ -2,8 +2,8 @@
 
 @php
 $classes = ($active ?? false)
-            ? 'relative flex items-center w-full px-3.5 py-3 text-xs font-bold text-white bg-slate-800 border border-slate-700 shadow-inner rounded-2xl group transition'
-            : 'relative flex items-center w-full px-3.5 py-3 text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-2xl group transition';
+            ? 'sidebar-link is-active relative flex items-center w-full px-3.5 py-3 text-xs font-bold text-white bg-slate-800 border border-slate-700 shadow-inner rounded-2xl group transition'
+            : 'sidebar-link relative flex items-center w-full px-3.5 py-3 text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-2xl group transition';
 
 $slotHtml = (string) $slot;
 preg_match('/<svg.*?<\/svg>/s', $slotHtml, $matches);

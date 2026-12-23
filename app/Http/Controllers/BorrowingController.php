@@ -16,18 +16,71 @@ class BorrowingController extends Controller
 {
     public function catalog(Request $request)
     {
-        $categories = Category::with(['assets' => function ($q) use ($request) {
-            $q->orderByDesc('available_stock')->orderBy('name');
+        $search = trim((string) $request->query('search', ''));
 
-            if ($request->filled('search')) {
-                $q->where(function ($query) use ($request) {
-                    $query->where('name', 'like', '%'.$request->search.'%')
-                        ->orWhere('asset_code', 'like', '%'.$request->search.'%');
-                });
-            }
+        $categories = Category::with(['assets' => function ($q) {
+            $q->orderByDesc('available_stock')->orderBy('name');
         }])->get();
 
-        return view('borrowings.catalog', compact('categories'));
+        if ($search !== '') {
+            $needle = mb_strtolower($search);
+
+            $categories = $categories
+                ->map(function (Category $category) use ($needle) {
+                    $categoryMatches = str_contains(mb_strtolower($category->name), $needle);
+
+                    if (! $categoryMatches) {
+                        $category->setRelation('assets', $category->assets->filter(function ($asset) use ($needle) {
+                            return str_contains(mb_strtolower((string) $asset->name), $needle)
+                                || str_contains(mb_strtolower((string) $asset->asset_code), $needle)
+                                || str_contains(mb_strtolower((string) $asset->brand), $needle)
+                                || str_contains(mb_strtolower((string) $asset->specification), $needle)
+                                || str_contains(mb_strtolower((string) $asset->location), $needle);
+                        })->values());
+                    }
+
+                    return $category;
+                });
+        }
+
+        $categories = $categories
+            ->filter(fn (Category $category) => $category->assets->isNotEmpty())
+            ->values();
+
+        return view('borrowings.catalog', compact('categories', 'search'));
+    }
+
+    public function catalogSuggestions(Request $request)
+    {
+        $search = trim((string) $request->query('search', ''));
+
+        if ($search === '') {
+            return response()->json(['suggestions' => []]);
+        }
+
+        $needle = mb_strtolower($search);
+
+        $suggestions = Asset::query()
+            ->with('category:id,name')
+            ->whereRaw('LOWER(name) LIKE ?', ['%'.$needle.'%'])
+            ->orderByDesc('available_stock')
+            ->orderBy('name')
+            ->limit(8)
+            ->get()
+            ->map(fn (Asset $asset) => [
+                'id' => $asset->id,
+                'name' => $asset->name,
+                'asset_code' => $asset->asset_code,
+                'brand' => $asset->brand,
+                'category' => $asset->category?->name ?? '-',
+                'location' => $asset->location,
+                'available_stock' => (int) $asset->available_stock,
+                'total_stock' => (int) $asset->total_stock,
+                'url' => route('borrowings.catalog', ['search' => $asset->name]).'#asset-'.$asset->id,
+            ])
+            ->values();
+
+        return response()->json(['suggestions' => $suggestions]);
     }
 
     public function index()
