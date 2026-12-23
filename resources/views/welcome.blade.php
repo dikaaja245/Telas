@@ -93,7 +93,7 @@
                             <div class="h-12 bg-white border-b border-[#E2E8F0] flex items-center px-4 gap-2">
                                 <div class="flex gap-1.5">
                                     <div class="w-3 h-3 rounded-full bg-red-400"></div>
-                                    <div class="w-3 h-3 rounded-full bg-amber-400"></div>
+                                    <div class="w-3 h-3 rounded-full bg-violet-500"></div>
                                     <div class="w-3 h-3 rounded-full bg-emerald-400"></div>
                                 </div>
                                 <div class="mx-auto bg-[#F8FAFC] px-4 py-1 rounded-lg text-[10px] text-[#64748B] font-medium border border-[#E2E8F0]">telas-sekolah.com/dashboard</div>
@@ -116,7 +116,7 @@
                                         <div class="h-4 w-10 bg-slate-100 rounded"></div>
                                     </div>
                                     <div class="h-24 bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-4">
-                                        <div class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center mb-2">
+                                        <div class="w-8 h-8 rounded-lg bg-indigo-50 text-violet-600 flex items-center justify-center mb-2">
                                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
                                         </div>
                                         <div class="h-2 w-16 bg-[#F8FAFC] rounded mb-1"></div>
@@ -148,7 +148,7 @@
                                                 <div class="h-3 w-2/3 bg-slate-50 rounded"></div>
                                                 <div class="h-2 w-1/3 bg-[#F8FAFC] rounded"></div>
                                             </div>
-                                            <div class="h-6 w-20 bg-amber-50 rounded-full"></div>
+                                            <div class="h-6 w-20 bg-indigo-50 rounded-full"></div>
                                         </div>
                                     </div>
                                 </div>
@@ -206,7 +206,7 @@
                         </div>
                         <!-- Feature 3 -->
                         <div class="bg-white p-8 rounded-3xl border border-[#E2E8F0] shadow-sm hover:shadow-md transition-shadow">
-                            <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mb-6">
+                            <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-violet-600 flex items-center justify-center mb-6">
                                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                             </div>
                             <h4 class="text-xl font-bold text-[#0F172A] mb-3">Laporan Otomatis</h4>

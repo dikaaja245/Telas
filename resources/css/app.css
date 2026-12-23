@@ -209,9 +209,46 @@
 }
 
 /* ============================================================
+   Dashboard Stat Cards (transparent photo backgrounds)
+   ============================================================ */
+.stat-photo {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0.85;
+    transition: opacity 0.3s ease, transform 0.6s ease;
+    pointer-events: none;
+}
+
+.group:hover .stat-photo {
+    opacity: 1;
+    transform: scale(1.05);
+}
+
+.stat-overlay {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(115deg, rgba(15, 23, 42, 0.96) 0%, rgba(15, 23, 42, 0.82) 45%, rgba(15, 23, 42, 0.35) 100%);
+    pointer-events: none;
+}
+
+html.light .stat-photo {
+    opacity: 0.5;
+}
+
+html.light .group:hover .stat-photo {
+    opacity: 0.65;
+}
+
+html.light .stat-overlay {
+    background-image: linear-gradient(115deg, rgba(226, 232, 240, 0.97) 0%, rgba(226, 232, 240, 0.86) 45%, rgba(226, 232, 240, 0.5) 100%);
+}
+
+/* ============================================================
    Theme Mode Switcher (Light Mode Overrides)
    ============================================================ */
-html.light .bg-white { background-color: #f1f5f9 !important; }
+html.light .bg-white { background-color: #0f172a !important; }
 html.light .bg-gray-50 { background-color: #e2e8f0 !important; }
 html.light .bg-gray-100 { background-color: #cbd5e1 !important; }
 html.light .bg-slate-50 { background-color: #f1f5f9 !important; }
@@ -242,11 +279,22 @@ html.light .text-gray-700 { color: #1e293b !important; }
 html.light .text-gray-800 { color: #0f172a !important; }
 
 /* Vibrant yet readable accent colors in light mode */
-html.light .text-amber-300 { color: #b45309 !important; }
-html.light .text-amber-400 { color: #d97706 !important; }
-html.light .text-amber-500 { color: #b45309 !important; }
+html.light .text-violet-200 { color: #5b21b6 !important; }
+html.light .text-violet-300 { color: #6d28d9 !important; }
+html.light .text-violet-400 { color: #7c3aed !important; }
 html.light .text-blue-300 { color: #1d4ed8 !important; }
 html.light .text-blue-400 { color: #2563eb !important; }
+
+/* Keep white text on colored/gradient accents in light mode */
+html.light [class*="bg-gradient-to-"].text-white,
+html.light .bg-blue-600.text-white,
+html.light .bg-blue-500.text-white,
+html.light .bg-violet-600.text-white,
+html.light .bg-violet-500.text-white,
+html.light .bg-indigo-600.text-white,
+html.light .bg-indigo-500.text-white,
+html.light .bg-purple-600.text-white,
+html.light .bg-purple-500.text-white { color: #ffffff !important; }
 
 /* Neutralize red/green status colors in light mode (no harsh colors) */
 html.light .bg-emerald-50,
@@ -258,9 +306,9 @@ html.light .bg-rose-500\/10 { background-color: #e2e8f0 !important; }
 html.light .bg-emerald-400,
 html.light .bg-emerald-500,
 html.light .bg-emerald-600,
-html.light .bg-rose-400,
-html.light .bg-rose-500,
 html.light .bg-red-500 { background-color: #cbd5e1 !important; }
+html.light .bg-rose-400,
+html.light .bg-rose-500 { background-color: #f87171 !important; }
 html.light .text-emerald-300,
 html.light .text-emerald-400,
 html.light .text-emerald-600,
@@ -268,7 +316,7 @@ html.light .text-green-600 { color: #475569 !important; }
 html.light .text-rose-200,
 html.light .text-rose-300,
 html.light .text-rose-400,
-html.light .text-red-600 { color: #64748b !important; }
+html.light .text-red-600 { color: #be123c !important; }
 html.light .border-emerald-500,
 html.light .border-emerald-500\/20,
 html.light .border-emerald-500\/30,
@@ -315,4 +363,5 @@ html:not(.light) .dark-only-show { display: block; }
 html.light .from-slate-950 { --tw-gradient-from: #e2e8f0 var(--tw-gradient-from-position) !important; --tw-gradient-to: rgb(226 232 240 / 0) var(--tw-gradient-to-position) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important; }
 html.light .via-slate-900 { --tw-gradient-to: rgb(248 250 252 / 0) var(--tw-gradient-to-position) !important; --tw-gradient-stops: var(--tw-gradient-from), #f8fafc var(--tw-gradient-via-position), var(--tw-gradient-to) !important; }
 html.light .to-blue-950 { --tw-gradient-to: #cbd5e1 var(--tw-gradient-to-position) !important; }
+
 

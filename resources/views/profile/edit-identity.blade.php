@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <div class="flex flex-col gap-1">
-            <span class="text-[10px] font-black text-amber-400 bg-amber-500/10 border border-amber-500/20 px-3 py-1 rounded-full uppercase tracking-widest w-fit">Account Center</span>
+            <span class="text-[10px] font-black text-violet-300 bg-violet-500/10 border border-violet-500/25 px-3 py-1 rounded-full uppercase tracking-widest w-fit">Account Center</span>
             <h1 class="text-2xl font-black text-white tracking-tight">Lengkapi Identitas</h1>
             <p class="text-sm text-slate-400">Verifikasi & lengkapi data profil untuk administrasi peminjaman aset sekolah.</p>
         </div>
@@ -14,13 +14,13 @@
         @endphp
 
         @unless($isComplete)
-            <div class="mb-6 p-5 bg-amber-500/10 border border-amber-500/20 text-amber-300 rounded-3xl shadow-sm flex items-center gap-4">
-                <div class="w-12 h-12 rounded-2xl bg-amber-500/20 flex items-center justify-center flex-shrink-0">
-                    <svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+            <div class="mb-6 p-5 bg-violet-500/10 border border-violet-500/25 text-violet-200 rounded-3xl shadow-sm flex items-center gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-violet-500/20 flex items-center justify-center flex-shrink-0">
+                    <svg class="w-6 h-6 text-violet-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
                 </div>
                 <div>
                     <h4 class="font-black text-sm">Lengkapi Identitas Anda</h4>
-                    <p class="text-xs text-amber-300/80 leading-relaxed mt-0.5">Satu langkah lagi! Isi data di bawah untuk membuka akses penuh ke Katalog Aset & Peminjaman.</p>
+                    <p class="text-xs text-violet-200/80 leading-relaxed mt-0.5">Satu langkah lagi! Isi data di bawah untuk membuka akses penuh ke Katalog Aset & Peminjaman.</p>
                 </div>
             </div>
         @endunless
@@ -39,7 +39,7 @@
                 @php
                     $displayName = $isComplete ? $user->name : 'Profil Anda';
                 @endphp
-                <div class="w-20 h-20 rounded-2xl bg-slate-800 border border-slate-700 text-amber-500 dark:text-amber-400 font-black text-3xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+                <div class="w-20 h-20 rounded-2xl bg-slate-800 border border-slate-700 text-violet-400 dark:text-violet-300 font-black text-3xl flex items-center justify-center mx-auto mb-4 shadow-lg">
                     {{ substr($user->name, 0, 1) }}
                 </div>
                 <h3 class="text-xl font-extrabold text-white dark:text-white">{{ $displayName }}</h3>
@@ -55,7 +55,7 @@
                 <div class="space-y-1.5">
                     <label class="text-[10px] font-black text-slate-700 dark:text-slate-300 uppercase tracking-widest">Nama Lengkap</label>
                     <div class="relative">
-                        <input type="text" name="name" value="{{ old('name', $user->name) }}" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-xs font-semibold text-white focus:outline-none focus:border-amber-500 transition shadow-inner" required />
+                        <input type="text" name="name" value="{{ old('name', $user->name) }}" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-xs font-semibold text-white focus:outline-none focus:border-violet-500 transition shadow-inner" required />
                     </div>
                 </div>
 
@@ -63,7 +63,7 @@
                 <div class="space-y-1.5">
                     <label class="text-[10px] font-black text-slate-700 dark:text-slate-300 uppercase tracking-widest">NISN / NIP</label>
                     <div class="relative">
-                        <input type="text" name="identifier_number" value="{{ old('identifier_number', $user->identifier_number) }}" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-xs font-semibold text-white focus:outline-none focus:border-amber-500 transition shadow-inner" placeholder="Contoh: 0058291823" required />
+                        <input type="text" name="identifier_number" value="{{ old('identifier_number', $user->identifier_number) }}" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-xs font-semibold text-white focus:outline-none focus:border-violet-500 transition shadow-inner" placeholder="Contoh: 0058291823" required />
                     </div>
                 </div>
 
@@ -71,7 +71,7 @@
                 <div class="space-y-1.5">
                     <label class="text-[10px] font-black text-slate-700 dark:text-slate-300 uppercase tracking-widest">Kelas</label>
                     <div class="relative">
-                        <input type="text" name="kelas" value="{{ old('kelas', $user->kelas) }}" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-xs font-semibold text-white focus:outline-none focus:border-amber-500 transition shadow-inner" placeholder="Contoh: XII TKJ 1" required />
+                        <input type="text" name="kelas" value="{{ old('kelas', $user->kelas) }}" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-xs font-semibold text-white focus:outline-none focus:border-violet-500 transition shadow-inner" placeholder="Contoh: XII TKJ 1" required />
                     </div>
                 </div>
 
@@ -79,13 +79,13 @@
                 <div class="space-y-1.5">
                     <label class="text-[10px] font-black text-slate-700 dark:text-slate-300 uppercase tracking-widest">Jurusan</label>
                     <div class="relative">
-                        <input type="text" name="jurusan" value="{{ old('jurusan', $user->jurusan) }}" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-xs font-semibold text-white focus:outline-none focus:border-amber-500 transition shadow-inner" placeholder="Contoh: Teknik Komputer & Jaringan" required />
+                        <input type="text" name="jurusan" value="{{ old('jurusan', $user->jurusan) }}" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-xs font-semibold text-white focus:outline-none focus:border-violet-500 transition shadow-inner" placeholder="Contoh: Teknik Komputer & Jaringan" required />
                     </div>
                 </div>
 
                 <!-- Submit Button -->
                 <div class="pt-4">
-                    <button type="submit" class="w-full py-4 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-black text-xs tracking-widest uppercase rounded-2xl shadow-xl shadow-amber-500/20 transition-all flex items-center justify-center gap-2">
+                    <button type="submit" class="w-full py-4 bg-gradient-to-r from-blue-500 to-violet-600 hover:from-blue-400 hover:to-violet-500 text-white font-black text-xs tracking-widest uppercase rounded-2xl shadow-xl shadow-violet-600/25 transition-all flex items-center justify-center gap-2">
                         <span>Simpan Identitas</span>
                     </button>
                 </div>

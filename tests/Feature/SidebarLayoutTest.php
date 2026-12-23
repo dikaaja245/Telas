@@ -21,14 +21,15 @@ class SidebarLayoutTest extends TestCase
         $response->assertSee('aria-controls="app-sidebar"', false);
     }
 
-    public function test_sidebar_closes_when_a_menu_link_is_clicked(): void
+    public function test_sidebar_does_not_open_when_a_menu_link_is_clicked(): void
     {
         $admin = User::factory()->create(['role' => 'admin']);
 
         $response = $this->actingAs($admin)->get(route('admin.assets.index'));
 
         $response->assertOk();
-        $response->assertSee("@click=\"if (window.innerWidth < 768) { sidebarOpen = false; } else if (!sidebarOpen) { sidebarOpen = true; }\"", false);
+        $response->assertSee('@click="if (window.innerWidth < 768) { sidebarOpen = false; }"', false);
+        $response->assertDontSee('else if (!sidebarOpen) { sidebarOpen = true; }', false);
     }
 
     public function test_sidebar_state_is_persisted_between_page_loads(): void

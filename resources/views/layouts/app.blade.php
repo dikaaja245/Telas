@@ -13,7 +13,15 @@
 
         <!-- Scripts -->
         <script>
+            const TELAS_FORCE_DARK = @js($forceDark ?? false);
+
             function setTheme(theme) {
+                if (TELAS_FORCE_DARK) {
+                    document.documentElement.classList.remove('light');
+                    updateThemeButtons();
+                    return;
+                }
+
                 if (theme === 'light') {
                     document.documentElement.classList.add('light');
                     localStorage.setItem('telas_theme', 'light');
@@ -23,31 +31,36 @@
                 }
                 updateThemeButtons();
             }
+            function toggleTheme() {
+                const isLight = document.documentElement.classList.contains('light');
+                setTheme(isLight ? 'dark' : 'light');
+            }
             function updateThemeButtons() {
-                const current = localStorage.getItem('telas_theme') === 'light' ? 'light' : 'dark';
-                document.querySelectorAll('.theme-btn-light').forEach(el => {
-                    if (current === 'light') {
-                        el.classList.add('bg-amber-400', 'text-slate-950', 'shadow-md');
-                        el.classList.remove('text-slate-400', 'hover:text-white');
-                    } else {
-                        el.classList.remove('bg-amber-400', 'text-slate-950', 'shadow-md');
-                        el.classList.add('text-slate-400', 'hover:text-white');
-                    }
+                const current = TELAS_FORCE_DARK
+                    ? 'dark'
+                    : (document.documentElement.classList.contains('light') ? 'light' : 'dark');
+
+                document.querySelectorAll('.theme-toggle-icon').forEach(el => {
+                    el.textContent = current === 'light' ? '☀️' : '🌙';
                 });
-                document.querySelectorAll('.theme-btn-dark').forEach(el => {
-                    if (current === 'dark') {
-                        el.classList.add('bg-amber-400', 'text-slate-950', 'shadow-md');
-                        el.classList.remove('text-slate-400', 'hover:text-white');
-                    } else {
-                        el.classList.remove('bg-amber-400', 'text-slate-950', 'shadow-md');
-                        el.classList.add('text-slate-400', 'hover:text-white');
-                    }
+
+                document.querySelectorAll('.theme-toggle').forEach(el => {
+                    el.setAttribute('title', current === 'light' ? 'Ubah ke Mode Gelap' : 'Ubah ke Mode Terang');
+                    el.setAttribute('aria-label', el.getAttribute('title'));
+                    el.setAttribute('aria-pressed', current === 'light' ? 'true' : 'false');
                 });
             }
-            if (localStorage.getItem('telas_theme') === 'light') {
+            if (! TELAS_FORCE_DARK && localStorage.getItem('telas_theme') === 'light') {
                 document.documentElement.classList.add('light');
             }
-            document.addEventListener('DOMContentLoaded', updateThemeButtons);
+            document.addEventListener('DOMContentLoaded', () => {
+                if (! TELAS_FORCE_DARK && localStorage.getItem('telas_theme') === 'light') {
+                    document.documentElement.classList.add('light');
+                } else {
+                    document.documentElement.classList.remove('light');
+                }
+                updateThemeButtons();
+            });
         </script>
         @vite(['resources/css/app.css', 'resources/js/app.js'])
         <style>
@@ -61,18 +74,34 @@
             ::-webkit-scrollbar-track { background: #0f172a; }
             ::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
             ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+            /* Transisi halus antar halaman/menu */
+            @view-transition { navigation: auto; }
+            @keyframes telas-page-in {
+                from { opacity: 0; }
+                to { opacity: 1; }
+            }
+            .page-enter {
+                animation: telas-page-in 0.3s ease-out both;
+                will-change: opacity;
+            }
+            .custom-scrollbar { scroll-behavior: smooth; }
+            ::view-transition-old(root),
+            ::view-transition-new(root) {
+                animation-duration: 0.28s;
+                animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+            }
+            @media (prefers-reduced-motion: reduce) {
+                .page-enter { animation: none; }
+                ::view-transition-old(root),
+                ::view-transition-new(root) { animation: none; }
+            }
         </style>
     </head>
     <body class="antialiased bg-slate-950 text-slate-200"
         x-data="{
-            sidebarOpen: true,
+            sidebarOpen: false,
             init() {
-                const saved = localStorage.getItem('telasSidebarOpen');
-                if (saved === null) {
-                    this.sidebarOpen = window.innerWidth >= 1024;
-                } else {
-                    this.sidebarOpen = saved === '1';
-                }
                 this.$watch('sidebarOpen', (value) => localStorage.setItem('telasSidebarOpen', value ? '1' : '0'));
             }
         }">
@@ -86,40 +115,35 @@
             <!-- Main Content Area -->
             <div class="flex-1 flex flex-col min-w-0 bg-slate-950 transition-all duration-300 ease-in-out">
                 <!-- Top Navigation Bar (Premium Glass) -->
-                <header class="sticky top-0 z-40 px-6 py-4 flex items-center justify-between bg-slate-950/80 backdrop-blur-xl border-b border-slate-800/60 shadow-2xl flex-shrink-0">
-                    <div class="flex items-center gap-4">
+                <header class="sticky top-0 z-40 px-6 py-3 flex items-center justify-between bg-slate-950/80 backdrop-blur-xl border-b border-slate-800/60 shadow-2xl flex-shrink-0">
+                    <div class="flex items-center gap-3">
                         <button @click="sidebarOpen = !sidebarOpen" aria-controls="app-sidebar"
-                            class="text-slate-400 hover:text-white hover:bg-slate-800 p-2.5 rounded-2xl focus:outline-none transition-all border border-slate-800">
-                            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            class="text-slate-400 hover:text-white hover:bg-slate-800 p-2 rounded-xl focus:outline-none transition-all border border-slate-800">
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
                             </svg>
                         </button>
-                        <nav class="hidden md:flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">
-                            <span class="text-amber-500">{{ config('app.name', 'TELAS') }}</span>
-                            <span class="text-slate-800">/</span>
-                            <span class="text-slate-300 tracking-widest">{{ request()->route()->getName() }}</span>
+                        <nav class="hidden md:flex items-center gap-1.5 text-[11px] font-black uppercase tracking-[0.2em] text-slate-200">
+                            <span class="tracking-widest">{{ request()->route()->getName() }}</span>
                         </nav>
                     </div>
 
                     <!-- User Actions -->
-                    <div class="flex items-center gap-4">
-                        <div class="flex items-center bg-slate-900 border border-slate-800 rounded-2xl p-1 shadow-xl">
-                            <button onclick="setTheme('light')" class="theme-btn-light p-2 rounded-xl text-xs font-bold transition flex items-center justify-center text-slate-400 hover:text-white" title="Mode Terang">
-                                <span>☀️</span>
-                            </button>
-                            <button onclick="setTheme('dark')" class="theme-btn-dark p-2 rounded-xl text-xs font-bold transition flex items-center justify-center text-slate-400 hover:text-white" title="Mode Gelap">
-                                <span>🌙</span>
-                            </button>
-                        </div>
-                        <div class="hidden sm:flex items-center gap-2 px-4 py-2 rounded-2xl bg-slate-900 border border-slate-800 shadow-inner">
-                            <span class="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]"></span>
-                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Enterprise Core</span>
+                    <div class="flex items-center gap-2.5">
+                        <button type="button" onclick="toggleTheme()"
+                            class="theme-toggle p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:border-violet-500/40 shadow-xl transition-all"
+                            title="Ubah ke Mode Terang" aria-label="Ubah ke Mode Terang" aria-pressed="false">
+                            <span class="theme-toggle-icon text-xs leading-none">🌙</span>
+                        </button>
+                        <div class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 shadow-inner">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]"></span>
+                            <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Enterprise Core</span>
                         </div>
                     </div>
                 </header>
 
                 <!-- Page Content Wrapper -->
-                <div class="flex-1 overflow-y-auto custom-scrollbar">
+                <div class="page-enter flex-1 overflow-y-auto custom-scrollbar">
                     @isset($header)
                         <div class="px-8 pt-10 pb-6">
                             {{ $header }}

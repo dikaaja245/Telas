@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <div class="flex flex-col gap-1">
-            <span class="text-[10px] font-black text-amber-400 bg-amber-500/10 border border-amber-500/20 px-3 py-1 rounded-full uppercase tracking-widest w-fit">Transaction History</span>
+            <span class="text-[10px] font-black text-violet-300 bg-violet-500/10 border border-violet-500/25 px-3 py-1 rounded-full uppercase tracking-widest w-fit">Transaction History</span>
             <h1 class="text-2xl font-black text-white tracking-tight">Riwayat Peminjaman</h1>
             <p class="text-sm text-slate-400">Pantau pengajuan, bukti foto, dan status pengembalian aset sekolah.</p>
         </div>
@@ -14,12 +14,12 @@
             $formatDate = fn ($date) => $date ? \Carbon\Carbon::parse($date)->format('d/m/Y') : '-';
 
             $statusStyles = [
-                'pending' => ['label' => 'Menunggu', 'badge' => 'bg-amber-500/10 text-amber-300 border-amber-500/20', 'dot' => 'bg-amber-400'],
+                'pending' => ['label' => 'Menunggu', 'badge' => 'bg-violet-500/10 text-violet-200 border-violet-500/25', 'dot' => 'bg-violet-500'],
                 'approved' => ['label' => 'Disetujui', 'badge' => 'bg-blue-500/10 text-blue-300 border-blue-500/20', 'dot' => 'bg-blue-400'],
                 'borrowed' => ['label' => 'Dipinjam', 'badge' => 'bg-indigo-500/10 text-indigo-300 border-indigo-500/20', 'dot' => 'bg-indigo-400'],
                 'returned' => ['label' => 'Selesai', 'badge' => 'bg-emerald-500/10 text-emerald-300 border-emerald-500/20', 'dot' => 'bg-emerald-400'],
                 'rejected' => ['label' => 'Ditolak', 'badge' => 'bg-rose-500/10 text-rose-300 border-rose-500/20', 'dot' => 'bg-rose-400'],
-                'overdue' => ['label' => 'Terlambat', 'badge' => 'bg-orange-500/10 text-orange-300 border-orange-500/20', 'dot' => 'bg-orange-400'],
+                'overdue' => ['label' => 'Terlambat', 'badge' => 'bg-rose-500/10 text-rose-300 border-rose-500/20', 'dot' => 'bg-rose-400'],
             ];
         @endphp
 
@@ -39,24 +39,24 @@
 
         <!-- Ringkasan status -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
-            <div class="bg-slate-900 border border-slate-800 p-6 rounded-3xl shadow-xl relative overflow-hidden hover:border-amber-500/30 transition">
+            <div class="bg-slate-900 border border-slate-800 p-6 rounded-3xl shadow-xl relative overflow-hidden hover:border-violet-500/40 transition">
                 <svg class="absolute -right-4 -bottom-4 w-24 h-24 text-slate-800" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
-                <p class="text-[10px] font-black uppercase tracking-widest text-slate-500 relative z-10">Total Pengajuan</p>
+                <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 relative z-10">Total Pengajuan</p>
                 <h3 class="text-4xl font-black text-white mt-2 relative z-10">{{ $stats['total'] }}</h3>
             </div>
-            <div class="bg-slate-900 border border-slate-800 p-6 rounded-3xl shadow-xl relative overflow-hidden hover:border-amber-500/30 transition">
+            <div class="bg-slate-900 border border-slate-800 p-6 rounded-3xl shadow-xl relative overflow-hidden hover:border-violet-500/40 transition">
                 <svg class="absolute -right-4 -bottom-4 w-24 h-24 text-slate-800" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                <p class="text-[10px] font-black uppercase tracking-widest text-slate-500 relative z-10">Menunggu Verifikasi</p>
-                <h3 class="text-4xl font-black text-amber-400 mt-2 relative z-10">{{ $stats['pending'] }}</h3>
+                <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 relative z-10">Menunggu Verifikasi</p>
+                <h3 class="text-4xl font-black text-violet-300 mt-2 relative z-10">{{ $stats['pending'] }}</h3>
             </div>
-            <div class="bg-slate-900 border border-slate-800 p-6 rounded-3xl shadow-xl relative overflow-hidden hover:border-amber-500/30 transition">
+            <div class="bg-slate-900 border border-slate-800 p-6 rounded-3xl shadow-xl relative overflow-hidden hover:border-violet-500/40 transition">
                 <svg class="absolute -right-4 -bottom-4 w-24 h-24 text-slate-800" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
-                <p class="text-[10px] font-black uppercase tracking-widest text-slate-500 relative z-10">Sedang Dipinjam</p>
+                <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 relative z-10">Sedang Dipinjam</p>
                 <h3 class="text-4xl font-black text-blue-400 mt-2 relative z-10">{{ $stats['active'] }}</h3>
             </div>
-            <div class="bg-slate-900 border border-slate-800 p-6 rounded-3xl shadow-xl relative overflow-hidden hover:border-amber-500/30 transition">
+            <div class="bg-slate-900 border border-slate-800 p-6 rounded-3xl shadow-xl relative overflow-hidden hover:border-violet-500/40 transition">
                 <svg class="absolute -right-4 -bottom-4 w-24 h-24 text-slate-800" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                <p class="text-[10px] font-black uppercase tracking-widest text-slate-500 relative z-10">Selesai</p>
+                <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 relative z-10">Selesai</p>
                 <h3 class="text-4xl font-black text-emerald-400 mt-2 relative z-10">{{ $stats['returned'] }}</h3>
             </div>
         </div>
@@ -72,7 +72,7 @@
                     <div class="p-6 flex flex-col lg:flex-row lg:items-start gap-6">
                         <!-- Info utama -->
                         <div class="flex items-start gap-4 flex-1 min-w-0">
-                            <div class="w-14 h-14 rounded-2xl bg-slate-800 border border-slate-700 text-amber-400 flex items-center justify-center shrink-0">
+                            <div class="w-14 h-14 rounded-2xl bg-slate-800 border border-slate-700 text-violet-300 flex items-center justify-center shrink-0">
                                 <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
                             </div>
 
@@ -88,7 +88,7 @@
 
                                 <p class="text-xs text-slate-400 mt-2">
                                     Peminjam: <span class="font-bold text-slate-200">{{ $b->user->name ?? '-' }}</span>
-                                    <span class="mx-1 text-slate-600">•</span> {{ $b->quantity }} unit
+                                    <span class="mx-1 text-slate-400">•</span> {{ $b->quantity }} unit
                                 </p>
 
                                 <div class="mt-3 flex flex-wrap gap-2">
@@ -112,7 +112,7 @@
                                 @endif
 
                                 @if($b->admin_note)
-                                    <p class="mt-1.5 text-xs text-amber-300/90 leading-relaxed">
+                                    <p class="mt-1.5 text-xs text-violet-200/90 leading-relaxed">
                                         <span class="font-bold">Catatan admin:</span> {{ $b->admin_note }}
                                     </p>
                                 @endif
@@ -121,16 +121,16 @@
 
                         <!-- Bukti foto -->
                         <div class="lg:w-52 lg:border-l lg:border-slate-800 lg:pl-5">
-                            <div class="text-[10px] font-black uppercase tracking-wider text-slate-500 mb-2">Bukti Foto</div>
+                            <div class="text-[10px] font-black uppercase tracking-wider text-slate-400 mb-2">Bukti Foto</div>
                             @if($b->evidences->isEmpty())
-                                <div class="h-16 rounded-xl border border-dashed border-slate-700 flex items-center justify-center text-[11px] text-slate-500">
+                                <div class="h-16 rounded-xl border border-dashed border-slate-700 flex items-center justify-center text-[11px] text-slate-400">
                                     Belum ada bukti
                                 </div>
                             @else
                                 <div class="flex flex-wrap gap-2">
                                     @foreach($b->evidences as $ev)
                                         <a href="{{ asset('storage/' . $ev->photo_path) }}" target="_blank" class="relative block group/ev" title="{{ $ev->condition_note }}">
-                                            <img src="{{ asset('storage/' . $ev->photo_path) }}" alt="Bukti foto {{ $ev->type === 'handover' ? 'awal' : 'pengembalian' }}" class="w-16 h-16 object-cover rounded-xl border border-slate-700 group-hover/ev:ring-2 group-hover/ev:ring-amber-400 transition">
+                                            <img src="{{ asset('storage/' . $ev->photo_path) }}" alt="Bukti foto {{ $ev->type === 'handover' ? 'awal' : 'pengembalian' }}" class="w-16 h-16 object-cover rounded-xl border border-slate-700 group-hover/ev:ring-2 group-hover/ev:ring-violet-400 transition">
                                             <span class="absolute bottom-1 left-1 bg-black/70 backdrop-blur-sm text-white text-[9px] font-bold px-1.5 py-0.5 rounded-md">
                                                 {{ $ev->type === 'handover' ? 'Awal' : 'Kembali' }}
                                             </span>
@@ -143,7 +143,7 @@
                         <!-- Aksi -->
                         <div class="lg:w-64 lg:border-l lg:border-slate-800 lg:pl-5" x-data="{ openModal: false }">
                             @if($isManager)
-                                <button @click="openModal = true" class="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider shadow-lg shadow-amber-500/20 transition">
+                                <button @click="openModal = true" class="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-blue-500 to-violet-600 hover:from-blue-400 hover:to-violet-500 text-white px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider shadow-lg shadow-violet-600/25 transition">
                                     Review & Verifikasi
                                 </button>
 
@@ -160,18 +160,18 @@
 
                                             <div class="grid grid-cols-2 gap-3 text-xs bg-slate-950/60 border border-slate-800 p-4 rounded-2xl">
                                                 <div>
-                                                    <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">Peminjam</span>
+                                                    <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Peminjam</span>
                                                     <span class="font-bold text-slate-200">{{ $b->user->name ?? '-' }}</span>
                                                 </div>
                                                 <div>
-                                                    <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">Jumlah</span>
+                                                    <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Jumlah</span>
                                                     <span class="font-bold text-slate-200">{{ $b->quantity }} unit</span>
                                                 </div>
                                             </div>
 
                                             <div class="space-y-1.5">
                                                 <label class="block text-[10px] font-black text-slate-400 uppercase tracking-wider">Status</label>
-                                                <select name="status" class="border border-slate-700 bg-slate-950 rounded-xl p-2.5 w-full text-sm font-semibold text-slate-200 focus:outline-none focus:border-amber-500">
+                                                <select name="status" class="border border-slate-700 bg-slate-950 rounded-xl p-2.5 w-full text-sm font-semibold text-slate-200 focus:outline-none focus:border-violet-500">
                                                     <option value="approved" @selected($b->status == 'approved')>Setujui (Approved)</option>
                                                     <option value="borrowed" @selected($b->status == 'borrowed')>Serah Terima (Borrowed)</option>
                                                     <option value="returned" @selected($b->status == 'returned')>Kembalikan (Returned)</option>
@@ -181,17 +181,17 @@
 
                                             <div class="space-y-1.5">
                                                 <label class="block text-[10px] font-black text-slate-400 uppercase tracking-wider">Foto Bukti (Jika Ada)</label>
-                                                <input type="file" name="photo" class="text-xs w-full border border-slate-700 bg-slate-950 rounded-xl p-2 text-slate-300 file:mr-3 file:rounded-lg file:border-0 file:bg-amber-400 file:text-slate-950 file:px-3 file:py-1.5 file:text-xs file:font-bold">
+                                                <input type="file" name="photo" class="text-xs w-full border border-slate-700 bg-slate-950 rounded-xl p-2 text-slate-300 file:mr-3 file:rounded-lg file:border-0 file:bg-violet-500 file:text-white file:px-3 file:py-1.5 file:text-xs file:font-bold">
                                             </div>
 
                                             <div class="space-y-1.5">
                                                 <label class="block text-[10px] font-black text-slate-400 uppercase tracking-wider">Catatan Admin</label>
-                                                <textarea name="admin_note" rows="3" class="border border-slate-700 bg-slate-950 rounded-xl p-2.5 w-full text-sm text-slate-200 focus:outline-none focus:border-amber-500">{{ $b->admin_note }}</textarea>
+                                                <textarea name="admin_note" rows="3" class="border border-slate-700 bg-slate-950 rounded-xl p-2.5 w-full text-sm text-slate-200 focus:outline-none focus:border-violet-500">{{ $b->admin_note }}</textarea>
                                             </div>
 
                                             <div class="flex gap-3 pt-2">
                                                 <button type="button" @click="openModal = false" class="flex-1 px-4 py-2.5 bg-slate-800 text-slate-300 rounded-xl text-xs font-bold hover:bg-slate-700 transition">Batal</button>
-                                                <button type="submit" class="flex-1 px-4 py-2.5 bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 rounded-xl text-xs font-black hover:from-amber-300 hover:to-amber-400 transition">Simpan Verifikasi</button>
+                                                <button type="submit" class="flex-1 px-4 py-2.5 bg-gradient-to-r from-blue-500 to-violet-600 text-white rounded-xl text-xs font-black hover:from-blue-400 hover:to-violet-500 transition">Simpan Verifikasi</button>
                                             </div>
                                         </form>
                                     </div>
@@ -200,26 +200,26 @@
                                 <div class="space-y-3">
                                     <div class="text-xs text-slate-400">
                                         @if($b->admin_note)
-                                            <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">Catatan Admin</span>
+                                            <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Catatan Admin</span>
                                             <span class="text-slate-200 font-medium">{{ $b->admin_note }}</span>
                                         @else
-                                            <span class="italic text-slate-500">Menunggu proses admin</span>
+                                            <span class="italic text-slate-400">Menunggu proses admin</span>
                                         @endif
                                     </div>
 
                                     @if($isStudent && in_array($b->status, ['approved', 'borrowed', 'overdue']))
                                         <details class="group/ret">
-                                            <summary class="list-none cursor-pointer inline-flex w-full items-center justify-center gap-2 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider shadow-lg shadow-emerald-500/20 transition">
+                                            <summary class="list-none cursor-pointer inline-flex w-full items-center justify-center gap-2 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider shadow-lg shadow-emerald-500/20 transition">
                                                 Kirim Bukti Pengembalian
                                             </summary>
                                             <form action="{{ route('borrowings.return', $b->id) }}" method="POST" enctype="multipart/form-data" class="mt-3 space-y-2.5 bg-emerald-500/5 border border-emerald-500/20 p-3.5 rounded-2xl">
                                                 @csrf
                                                 <div class="space-y-1">
                                                     <label class="block text-[10px] font-bold uppercase tracking-wider text-emerald-400">Foto Kondisi Saat Kembali</label>
-                                                    <input type="file" name="return_photo" accept="image/*" required class="text-xs w-full text-slate-300 file:mr-3 file:rounded-lg file:border-0 file:bg-emerald-500 file:text-slate-950 file:px-3 file:py-1.5 file:text-xs file:font-bold">
+                                                    <input type="file" name="return_photo" accept="image/*" required class="text-xs w-full text-slate-300 file:mr-3 file:rounded-lg file:border-0 file:bg-emerald-500 file:text-white file:px-3 file:py-1.5 file:text-xs file:font-bold">
                                                 </div>
                                                 <input type="text" name="condition_note" placeholder="Catatan kondisi akhir (opsional)" class="border border-emerald-500/30 bg-slate-950 rounded-lg p-2 w-full text-xs text-slate-200 focus:outline-none focus:border-emerald-500">
-                                                <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 px-4 py-2 rounded-lg text-xs font-black transition">Kirim Bukti</button>
+                                                <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-400 text-white px-4 py-2 rounded-lg text-xs font-black transition">Kirim Bukti</button>
                                             </form>
                                         </details>
                                     @endif
@@ -230,12 +230,12 @@
                 </div>
             @empty
                 <div class="bg-slate-900 rounded-3xl border border-slate-800 shadow-lg p-12 text-center">
-                    <div class="w-16 h-16 rounded-2xl bg-slate-800 border border-slate-700 text-amber-400 flex items-center justify-center mx-auto">
+                    <div class="w-16 h-16 rounded-2xl bg-slate-800 border border-slate-700 text-violet-300 flex items-center justify-center mx-auto">
                         <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
                     </div>
                     <h3 class="mt-4 text-lg font-black text-white">Belum ada peminjaman</h3>
                     <p class="text-sm text-slate-400 mt-1">Ajukan peminjaman pertama Anda melalui katalog aset.</p>
-                    <a href="{{ route('borrowings.catalog') }}" class="mt-5 inline-flex items-center gap-2 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 px-5 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider shadow-lg shadow-amber-500/20 transition">
+                    <a href="{{ route('borrowings.catalog') }}" class="mt-5 inline-flex items-center gap-2 bg-gradient-to-r from-blue-500 to-violet-600 hover:from-blue-400 hover:to-violet-500 text-white px-5 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider shadow-lg shadow-violet-600/25 transition">
                         Buka Katalog Aset
                     </a>
                 </div>
