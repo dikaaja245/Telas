@@ -27,6 +27,24 @@
                 : null;
         @endphp
 
+        <!-- Notification for Pending Approval -->
+        @if($isManager && ($pendingBorrowingsCount = \App\Models\Borrowing::where('status', 'pending')->count()) > 0)
+            <div class="relative overflow-hidden rounded-[32px] bg-gradient-to-r from-amber-500/20 via-amber-500/10 to-transparent border border-amber-500/30 p-6 flex items-center justify-between group">
+                <div class="flex items-center gap-5">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-500 text-slate-950 flex items-center justify-center shadow-lg shadow-amber-500/30">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-black text-white">Persetujuan Menunggu</h3>
+                        <p class="text-sm text-slate-400">Ada <span class="text-amber-400 font-bold">{{ $pendingBorrowingsCount }} pengajuan peminjaman</span> baru yang memerlukan verifikasi Anda.</p>
+                    </div>
+                </div>
+                <a href="{{ route('borrowings.index', ['status' => 'pending']) }}" class="px-6 py-3 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs uppercase tracking-widest rounded-xl transition shadow-lg shadow-amber-500/20 active:scale-95">
+                    Proses Sekarang
+                </a>
+            </div>
+        @endif
+
         <!-- Stats Cards -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             @if($isManager)

@@ -28,13 +28,6 @@
                 } else {
                     document.documentElement.classList.remove('light');
                     localStorage.setItem('telas_theme', 'dark');
-                    const icon = document.getElementById('theme-icon');
-                    if (icon) icon.innerText = '🌙';
-                } else {
-                    document.documentElement.classList.add('light');
-                    localStorage.setItem('telas_theme', 'light');
-                    const icon = document.getElementById('theme-icon');
-                    if (icon) icon.innerText = '☀️';
                 }
                 updateThemeButtons();
             }

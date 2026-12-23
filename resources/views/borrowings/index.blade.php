@@ -127,15 +127,34 @@
                                     Belum ada bukti
                                 </div>
                             @else
-                                <div class="flex flex-wrap gap-2">
+                                <div class="flex flex-wrap gap-2" x-data="{ activeImage: null, activeTitle: '' }">
                                     @foreach($b->evidences as $ev)
-                                        <a href="{{ asset('storage/' . $ev->photo_path) }}" target="_blank" class="relative block group/ev" title="{{ $ev->condition_note }}">
+                                        <button type="button" @click="activeImage = '{{ asset('storage/' . $ev->photo_path) }}'; activeTitle = '{{ $ev->type === 'handover' ? 'Bukti Foto Kondisi Awal' : 'Bukti Foto Pengembalian' }}'" class="relative block group/ev text-left">
                                             <img src="{{ asset('storage/' . $ev->photo_path) }}" alt="Bukti foto {{ $ev->type === 'handover' ? 'awal' : 'pengembalian' }}" class="w-16 h-16 object-cover rounded-xl border border-slate-700 group-hover/ev:ring-2 group-hover/ev:ring-violet-400 transition">
                                             <span class="absolute bottom-1 left-1 bg-black/70 backdrop-blur-sm text-white text-[9px] font-bold px-1.5 py-0.5 rounded-md">
                                                 {{ $ev->type === 'handover' ? 'Awal' : 'Kembali' }}
                                             </span>
-                                        </a>
+                                        </button>
                                     @endforeach
+
+                                    <!-- Modal Preview Foto dengan Tombol Kembali -->
+                                    <div x-show="activeImage !== null" x-cloak class="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md">
+                                        <div @click.away="activeImage = null" class="bg-slate-900 border border-slate-700 rounded-3xl p-6 max-w-xl w-full shadow-2xl space-y-4 text-center">
+                                            <div class="flex items-center justify-between">
+                                                <h3 class="text-base font-black text-white" x-text="activeTitle"></h3>
+                                                <button @click="activeImage = null" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center font-black transition">✕</button>
+                                            </div>
+                                            <div class="relative overflow-hidden rounded-2xl bg-slate-950 border border-slate-800 p-2">
+                                                <img :src="activeImage" class="max-h-[70vh] mx-auto object-contain rounded-xl">
+                                            </div>
+                                            <div class="pt-2">
+                                                <button @click="activeImage = null" class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-blue-500 to-violet-600 hover:from-blue-400 hover:to-violet-500 text-white font-black text-xs uppercase tracking-widest px-6 py-3 rounded-xl shadow-lg shadow-violet-600/25 transition">
+                                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+                                                    Kembali
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             @endif
                         </div>
