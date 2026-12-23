@@ -20,6 +20,7 @@ class AuthenticationTest extends TestCase
     public function test_users_can_authenticate_using_the_login_screen(): void
     {
         $user = User::factory()->create([
+            'role' => 'admin',
             'identifier_number' => 'NISN-12345',
             'kelas' => '10 RPL',
             'jurusan' => 'Rekayasa Perangkat Lunak',
@@ -34,9 +35,14 @@ class AuthenticationTest extends TestCase
         $response->assertRedirect(route('dashboard', absolute: false));
     }
 
-    public function test_users_incomplete_profile_redirects_to_identity_edit(): void
+    public function test_student_login_redirects_to_identity_edit(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->create([
+            'role' => 'siswa',
+            'identifier_number' => 'NISN-12345',
+            'kelas' => '10 RPL',
+            'jurusan' => 'Rekayasa Perangkat Lunak',
+        ]);
 
         $response = $this->post('/login', [
             'email' => $user->email,
@@ -45,6 +51,21 @@ class AuthenticationTest extends TestCase
 
         $this->assertAuthenticated();
         $response->assertRedirect(route('profile.identity.edit', absolute: false));
+    }
+
+    public function test_guru_incomplete_profile_does_not_redirect_to_identity_edit(): void
+    {
+        $user = User::factory()->create([
+            'role' => 'guru',
+        ]);
+
+        $response = $this->post('/login', [
+            'email' => $user->email,
+            'password' => 'password',
+        ]);
+
+        $this->assertAuthenticated();
+        $response->assertRedirect(route('dashboard', absolute: false));
     }
 
     public function test_users_can_not_authenticate_with_invalid_password(): void

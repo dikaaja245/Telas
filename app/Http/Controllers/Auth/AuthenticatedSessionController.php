@@ -28,9 +28,9 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        // Cek apakah data identitas sudah lengkap
+        // Jika role adalah siswa, langsung arahkan ke halaman pengisian identitas setelah login
         $user = Auth::user();
-        if ($user->role !== 'admin' && $user->role !== 'kajur' && (empty($user->identifier_number) || empty($user->kelas) || empty($user->jurusan))) {
+        if ($user->role === 'siswa') {
             return redirect()->route('profile.identity.edit');
         }
 

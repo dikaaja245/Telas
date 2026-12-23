@@ -134,10 +134,10 @@
                                                 </button>
                                             @else
                                                 <a href="{{ route('login') }}" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold py-3 px-4 rounded-2xl transition text-xs flex items-center justify-center space-x-2 border border-slate-700">
-                                                    <span>🔒</span>
                                                     <span>Masuk untuk Pinjam</span>
                                                 </a>
                                             @endif
+
                                         @endif
                                     </div>
                                 </div>
@@ -212,7 +212,6 @@
                                                 <button type="button" x-on:click="$dispatch('close')" class="text-slate-400 font-bold text-xs hover:text-white px-4 py-2.5 transition">Batal</button>
                                                 <button type="submit" class="bg-gradient-to-r from-blue-500 to-violet-600 hover:from-blue-400 hover:to-violet-500 text-white font-black text-xs px-8 py-3 rounded-2xl shadow-xl shadow-violet-600/25 transition flex items-center space-x-2 uppercase tracking-widest">
                                                     <span>Submit</span>
-                                                    <span>🚀</span>
                                                 </button>
                                             </div>
                                         </form>

@@ -382,6 +382,8 @@
 
         </main>
 
+        @stack('auth-info')
+
         <!-- Footer Bar -->
         <footer class="guest-footer w-full py-3.5 px-4 text-center text-xs sm:text-sm font-medium border-t flex items-center justify-center gap-2 flex-wrap z-20 shadow-inner">
             <span class="guest-footer-text">&copy; 2026 SMK Telekomunikasi Tunas Harapan</span>

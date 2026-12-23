@@ -25,9 +25,40 @@ class Asset extends Model
         return $this->belongsTo(Category::class);
     }
 
+    public function getSeriesNameAttribute(): string
+    {
+        $name = trim((string) $this->name);
+        $brand = trim((string) $this->brand);
+
+        if ($name === '' || $brand === '') {
+            return $name;
+        }
+
+        $quoted = preg_quote($brand, '/');
+
+        $withoutLeadingBrand = preg_replace('/^'.$quoted.'\s+/i', '', $name);
+
+        if ($withoutLeadingBrand !== $name) {
+            return trim($withoutLeadingBrand);
+        }
+
+        return trim(preg_replace('/\s+'.$quoted.'$/i', '', $name));
+    }
+
     public function getDisplayNameAttribute(): string
     {
-        return trim(($this->brand ?? '').' '.$this->name);
+        $brand = trim((string) $this->brand);
+        $series = $this->series_name;
+
+        if ($series === '') {
+            return $brand !== '' ? $brand : '-';
+        }
+
+        if ($brand === '' || str_contains(mb_strtolower($series), mb_strtolower($brand))) {
+            return $series;
+        }
+
+        return trim($brand.' '.$series);
     }
 
     public function borrowings(): HasMany

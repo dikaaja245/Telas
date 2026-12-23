@@ -29,12 +29,25 @@
                 </p>
             </div>
 
-            <!-- Session Status Alert -->
-            <x-auth-session-status class="mt-4 mb-2" :status="session('status')" />
+                <!-- Bottom Left Blue Sweeping Shape -->
+                <path d="M-40 662 C 105 670, 224 722, 318 810 C 378 866, 408 902, 430 950 L -40 950 Z" fill="#312e81" />
+                <path d="M-40 736 C 76 738, 175 786, 244 856 C 282 894, 300 922, 316 960 L -40 960 Z" fill="#6366f1" opacity="0.5" />
 
-            <!-- Login Form -->
-            <form method="POST" action="{{ route('login') }}" class="mt-6 space-y-4">
-                @csrf
+                <!-- Dot Grids -->
+                <g fill="#2770d4" fill-opacity="0.48">
+                    @for ($row = 0; $row < 4; $row++)
+                        @for ($col = 0; $col < 7; $col++)
+                            <circle cx="{{ 46 + ($col * 17) }}" cy="{{ 30 + ($row * 17) }}" r="2.2" />
+                        @endfor
+                    @endfor
+                </g>
+                <g fill="#ffffff" fill-opacity="0.38">
+                    @for ($row = 0; $row < 4; $row++)
+                        @for ($col = 0; $col < 6; $col++)
+                            <circle cx="{{ 48 + ($col * 17) }}" cy="{{ 758 + ($row * 17) }}" r="2.2" />
+                        @endfor
+                    @endfor
+                </g>
 
                 <!-- Email Input Field -->
                 <div>

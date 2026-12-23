@@ -196,8 +196,10 @@
                             <tr class="bg-slate-950/60 text-[10px] text-slate-400 uppercase tracking-widest border-b border-slate-800">
                                 <th class="p-5 font-black">Kode Aset</th>
                                 <th class="p-5 font-black">Merk</th>
-                                <th class="p-5 font-black">Seri / Model</th>
-                                <th class="p-5 font-black">Spesifikasi</th>
+                                <th class="p-5 font-black">Seri</th>
+                                @if(strtolower($category->name) === 'laptop')
+                                    <th class="p-5 font-black">Spesifikasi</th>
+                                @endif
                                 <th class="p-5 font-black">Lokasi</th>
                                 <th class="p-5 font-black text-center">Stok Tersedia / Total</th>
                                 <th class="p-5 font-black">Kondisi</th>
@@ -225,8 +227,10 @@
                                             <span class="text-slate-400">—</span>
                                         @endif
                                     </td>
-                                    <td class="p-5 font-medium text-slate-400 text-xs leading-snug">{{ $asset->name }}</td>
-                                    <td class="p-5 font-medium text-slate-400 text-xs leading-snug">{{ $asset->specification ?? '-' }}</td>
+                                    <td class="p-5 font-medium text-slate-400 text-xs leading-snug">{{ $asset->series_name ?: '—' }}</td>
+                                    @if(strtolower($category->name) === 'laptop')
+                                        <td class="p-5 font-medium text-slate-400 text-xs leading-snug">{{ $asset->specification ?? '-' }}</td>
+                                    @endif
                                     <td class="p-5 text-slate-400 text-xs">{{ $asset->location }}</td>
                                     <td class="p-5 text-center">
                                         <span class="bg-blue-500/10 text-blue-300 font-black px-3 py-1.5 rounded-xl border border-blue-500/20 text-xs">
