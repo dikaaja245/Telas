@@ -343,7 +343,7 @@
                     Sistem Informasi <span class="bg-gradient-to-r from-blue-400 via-indigo-400 to-purple-400 bg-clip-text text-transparent">Peminjaman Aset</span> Sekolah
                 </h1>
 
-                <p class="text-lg text-indigo-100/70 leading-relaxed max-w-xl animate-text-reveal" style="animation: text-reveal-opacity 3s ease-in-out forwards;">
+                <p class="text-lg text-indigo-100/70 leading-relaxed max-w-xl animate-fade-in-up" style="animation: fadeInUp 1s ease-out 0.3s forwards; opacity: 0;">
                     Platform digital modern untuk mengelola inventaris sekolah, memantau ketersediaan alat praktik secara real-time, dan memproses peminjaman aset dengan cepat, transparan, dan terdata.
                 </p>
 
