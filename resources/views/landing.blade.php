@@ -274,6 +274,16 @@
             opacity: 1;
             transform: translateX(0);
         }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
     </style>
 </head>
 <body class="bg-[#060818] text-slate-100 antialiased selection:bg-indigo-600 selection:text-white">
@@ -329,8 +339,8 @@
                     Sistem Inventaris Sekolah
                 </div>
 
-                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.08] text-white">
-                    Sistem Informasi <span class="bg-gradient-to-r from-blue-400 via-indigo-400 to-purple-400 bg-clip-text text-transparent animate-pulse">Peminjaman Aset</span> <span class="inline-block animate-bounce text-indigo-300">Sekolah</span>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.08] text-white animate-fade-in-up" style="animation: fadeInUp 1s ease-out forwards;">
+                    Sistem Informasi <span class="bg-gradient-to-r from-blue-400 via-indigo-400 to-purple-400 bg-clip-text text-transparent">Peminjaman Aset</span> Sekolah
                 </h1>
 
                 <p class="text-lg text-indigo-100/70 leading-relaxed max-w-xl animate-text-reveal" style="animation: text-reveal-opacity 3s ease-in-out forwards;">
