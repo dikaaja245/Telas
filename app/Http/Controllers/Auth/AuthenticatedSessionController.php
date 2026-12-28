@@ -14,8 +14,14 @@ class AuthenticatedSessionController extends Controller
     /**
      * Display the login view.
      */
-    public function create(): View
+    public function create(): View|RedirectResponse
     {
+        if (session()->has('url.intended')) {
+            session()->forget('url.intended');
+
+            return redirect()->route('landing');
+        }
+
         return view('auth.login');
     }
 
@@ -28,13 +34,7 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        // Jika role adalah siswa, langsung arahkan ke halaman pengisian identitas setelah login
-        $user = Auth::user();
-        if ($user->role === 'siswa') {
-            return redirect()->route('profile.identity.edit');
-        }
-
-        return redirect()->intended(route('dashboard', absolute: false));
+        return redirect()->route('dashboard');
     }
 
     /**

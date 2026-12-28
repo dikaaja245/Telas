@@ -66,7 +66,65 @@
             .guest-footer-text { color: #e2e8f0 !important; }
             .guest-footer-muted { color: #a5b4fc !important; }
 
-            /* ==== Mode Terang ==== */
+            @keyframes school-marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+.marquee-track {
+    display: inline-block;
+    white-space: nowrap;
+    animation: school-marquee 16s linear infinite;
+}
+.marquee-wrap:hover .marquee-track {
+    animation-play-state: paused;
+}
+@keyframes text-reveal-opacity {
+    0% { opacity: 0.1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+.animate-text-reveal {
+    animation: text-reveal-opacity 2.5s ease-in-out forwards;
+}
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 0.9; transform: scale(1.4); }
+}
+@keyframes signal-wave {
+    0% { opacity: 0.2; transform: scale(0.95); }
+    50% { opacity: 0.8; transform: scale(1.05); }
+    100% { opacity: 0.2; transform: scale(0.95); }
+}
+@keyframes server-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+}
+.animate-antenna-pulse {
+    animation: antenna-pulse 2s ease-in-out infinite;
+    transform-origin: 160px 35px;
+}
+.animate-signal-1 {
+    animation: signal-wave 3s ease-in-out infinite;
+}
+.animate-signal-2 {
+    animation: signal-wave 3s ease-in-out infinite 1s;
+}
+.animate-server-blink-1 {
+    animation: server-blink 1.5s ease-in-out infinite;
+}
+.animate-server-blink-2 {
+    animation: server-blink 1.8s ease-in-out infinite 0.5s;
+}
+@keyframes login-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+.animate-login-float {
+    animation: login-float 4s ease-in-out infinite;
+}
+.animate-login-float-delay {
+    animation: login-float 4s ease-in-out infinite 1.5s;
+}
             html.light body.guest-body { background-color: #CBE3F7; color: #0f172a; }
             html.light .guest-sky { background-image: linear-gradient(to bottom right, #E3F0FC, #CDE3F7, #B3D7F5) !important; }
             html.light .guest-badge-ring { border-color: #ffffff !important; background-image: linear-gradient(135deg, #3b82f6, #6366f1, #8b5cf6) !important; box-shadow: 0 10px 25px rgba(59, 130, 246, 0.35) !important; }
@@ -179,36 +237,12 @@
                 <!-- Divider -->
                 <div class="guest-divider h-10 w-[1.5px] hidden sm:block"></div>
 
-                <!-- SMK Telekomunikasi Tunas Harapan Logo & Text -->
-                <div class="flex items-center gap-2.5">
-                    <!-- Shield Emblem SVG -->
-                    <div class="w-10 h-11 sm:w-12 sm:h-13 relative flex-shrink-0 drop-shadow-md">
-                        <svg viewBox="0 0 100 110" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
-                            <!-- Outer Shield -->
-                            <path d="M50 5 L90 20 V65 C90 90 50 105 50 105 C50 105 10 90 10 65 V20 L50 5 Z" fill="#0E4383" stroke="#FFFFFF" stroke-width="3"/>
-                            <!-- Inner Shield Gradient -->
-                            <path d="M50 12 L83 24 V62 C83 83 50 96 50 96 C50 96 17 83 17 62 V24 L50 12 Z" fill="url(#shieldGrad)"/>
-                            <!-- Antenna Tower in Shield -->
-                            <path d="M50 25 L43 75 H57 L50 25 Z" fill="#FFFFFF"/>
-                            <path d="M40 45 H60 M42 55 H58 M45 35 H55" stroke="#0E4383" stroke-width="2.5"/>
-                            <!-- Radio Waves -->
-                            <circle cx="50" cy="25" r="4" fill="#a78bfa"/>
-                            <path d="M42 22 C40 20 40 16 42 14 M58 22 C60 20 60 16 58 14" stroke="#a78bfa" stroke-width="2" stroke-linecap="round"/>
-                            <!-- Ribbon Banner -->
-                            <path d="M10 70 Q50 82 90 70 L85 82 Q50 94 15 82 Z" fill="#0052CC" stroke="#FFFFFF" stroke-width="1.5"/>
-                            <defs>
-                                <linearGradient id="shieldGrad" x1="50" y1="12" x2="50" y2="96" gradientUnits="userSpaceOnUse">
-                                    <stop stop-color="#38BDF8"/>
-                                    <stop offset="1" stop-color="#0284C7"/>
-                                </linearGradient>
-                            </defs>
-                        </svg>
-                    </div>
-
-                    <!-- School Name Text -->
-                    <div class="guest-brand-text flex flex-col font-extrabold text-xs sm:text-sm md:text-base leading-tight">
-                        <span>SMK Telekomunikasi</span>
-                        <span>Tunas Harapan</span>
+                <!-- SMK Telekomunikasi Tunas Harapan Marquee -->
+                <div class="marquee-wrap overflow-hidden whitespace-nowrap relative w-48 sm:w-64 md:w-80">
+                    <div class="marquee-track">
+                        <span class="guest-brand-text font-extrabold text-xs sm:text-sm md:text-base tracking-wide uppercase">
+                            SMK TELEKOMUNIKASI TUNAS HARAPAN &nbsp;&bull;&nbsp; SISTEM INFORMASI PEMINJAMAN ASET &nbsp;&bull;&nbsp; SMK TELEKOMUNIKASI TUNAS HARAPAN &nbsp;&bull;&nbsp; SISTEM INFORMASI PEMINJAMAN ASET
+                        </span>
                     </div>
                 </div>
             </div>
@@ -240,10 +274,14 @@
                         <path d="M20 70 Q35 50 60 60 Q80 40 110 55 Q130 55 140 70 Z" fill="#FFFFFF" opacity="0.8"/>
 
                         <!-- Signal Waves from Antenna -->
-                        <path d="M130 60 A 40 40 0 0 0 130 110" stroke="#0066FF" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.8"/>
-                        <path d="M118 48 A 58 58 0 0 0 118 122" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.6"/>
-                        <path d="M190 60 A 40 40 0 0 1 190 110" stroke="#0066FF" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.8"/>
-                        <path d="M202 48 A 58 58 0 0 1 202 122" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.6"/>
+                        <g class="animate-signal-1">
+                            <path d="M130 60 A 40 40 0 0 0 130 110" stroke="#0066FF" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.8"/>
+                            <path d="M190 60 A 40 40 0 0 1 190 110" stroke="#0066FF" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.8"/>
+                        </g>
+                        <g class="animate-signal-2">
+                            <path d="M118 48 A 58 58 0 0 0 118 122" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.6"/>
+                            <path d="M202 48 A 58 58 0 0 1 202 122" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.6"/>
+                        </g>
 
                         <!-- Antenna Lattice Structure -->
                         <line x1="160" y1="50" x2="120" y2="360" stroke="#0B3C7A" stroke-width="4.5" stroke-linecap="round"/>
@@ -269,7 +307,7 @@
 
                         <!-- Top Antenna Tip & Red Light -->
                         <circle cx="160" cy="35" r="5" fill="#EF4444"/>
-                        <circle cx="160" cy="35" r="10" fill="#EF4444" opacity="0.3"/>
+                        <circle cx="160" cy="35" r="10" fill="#EF4444" class="animate-antenna-pulse"/>
 
                         <!-- School Building Graphic (Foreground) -->
                         <g transform="translate(10, 220)">
@@ -295,7 +333,7 @@
                     </svg>
 
                     <!-- Left Floating Glass Pill -->
-                    <div class="guest-glass absolute bottom-4 left-0 backdrop-blur-md px-3.5 py-2 rounded-xl shadow-lg border flex items-center gap-2.5">
+                    <div class="guest-glass absolute bottom-4 left-0 backdrop-blur-md px-3.5 py-2 rounded-xl shadow-lg border flex items-center gap-2.5 animate-login-float">
                         <span class="guest-on-accent w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center text-xs font-bold shadow-xs">
                             🏫
                         </span>
@@ -324,10 +362,12 @@
                     <div class="w-full h-64 relative flex items-center justify-center">
                         <svg viewBox="0 0 320 280" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full drop-shadow-xl">
                             <!-- Cloud Connection Arc -->
-                            <path d="M60 90 Q160 30 260 90" stroke="#0052CC" stroke-width="3" stroke-dasharray="6 6" fill="none" opacity="0.6"/>
-                            <circle cx="160" cy="60" r="28" fill="#FFFFFF" stroke="#0052CC" stroke-width="3"/>
-                            <!-- Cloud Icon -->
-                            <path d="M148 64 C148 58 153 54 159 54 C163 54 167 57 168 60 C171 60 173 63 173 66 C173 70 170 73 166 73 H150 C146 73 144 70 144 67 Z" fill="#0052CC"/>
+                            <path d="M60 90 Q160 30 260 90" stroke="#0052CC" stroke-width="3" stroke-dasharray="6 6" fill="none" opacity="0.6" class="animate-signal-1"/>
+                            <g class="animate-login-float">
+                                <circle cx="160" cy="60" r="28" fill="#FFFFFF" stroke="#0052CC" stroke-width="3"/>
+                                <!-- Cloud Icon -->
+                                <path d="M148 64 C148 58 153 54 159 54 C163 54 167 57 168 60 C171 60 173 63 173 66 C173 70 170 73 166 73 H150 C146 73 144 70 144 67 Z" fill="#0052CC"/>
+                            </g>
 
                             <!-- Main Rack/Server Cabinet -->
                             <rect x="50" y="100" width="220" height="150" rx="14" fill="#FFFFFF" stroke="#0E4383" stroke-width="4"/>
@@ -337,21 +377,21 @@
 
                             <!-- Server LED Lights & Ports -->
                             <!-- Server 1 -->
-                            <circle cx="82" cy="130" r="4" fill="#22C55E"/>
-                            <circle cx="96" cy="130" r="4" fill="#38BDF8"/>
-                            <circle cx="110" cy="130" r="4" fill="#6366F1"/>
+                            <circle cx="82" cy="130" r="4" fill="#22C55E" class="animate-server-blink-1"/>
+                            <circle cx="96" cy="130" r="4" fill="#38BDF8" class="animate-server-blink-2"/>
+                            <circle cx="110" cy="130" r="4" fill="#6366F1" class="animate-server-blink-1"/>
                             <rect x="140" y="124" width="100" height="12" rx="3" fill="#0052CC" opacity="0.8"/>
 
                             <!-- Server 2 -->
-                            <circle cx="82" cy="174" r="4" fill="#22C55E"/>
-                            <circle cx="96" cy="174" r="4" fill="#22C55E"/>
-                            <circle cx="110" cy="174" r="4" fill="#38BDF8"/>
+                            <circle cx="82" cy="174" r="4" fill="#22C55E" class="animate-server-blink-2"/>
+                            <circle cx="96" cy="174" r="4" fill="#22C55E" class="animate-server-blink-1"/>
+                            <circle cx="110" cy="174" r="4" fill="#38BDF8" class="animate-server-blink-2"/>
                             <rect x="140" y="168" width="100" height="12" rx="3" fill="#0052CC" opacity="0.8"/>
 
                             <!-- Server 3 -->
-                            <circle cx="82" cy="218" r="4" fill="#22C55E"/>
-                            <circle cx="96" cy="218" r="4" fill="#6366F1"/>
-                            <circle cx="110" cy="218" r="4" fill="#22C55E"/>
+                            <circle cx="82" cy="218" r="4" fill="#22C55E" class="animate-server-blink-1"/>
+                            <circle cx="96" cy="218" r="4" fill="#6366F1" class="animate-server-blink-2"/>
+                            <circle cx="110" cy="218" r="4" fill="#22C55E" class="animate-server-blink-1"/>
                             <rect x="140" y="212" width="100" height="12" rx="3" fill="#0052CC" opacity="0.8"/>
 
                             <!-- Wi-Fi Antennas on Top of Server -->
@@ -363,7 +403,7 @@
                     </div>
 
                     <!-- Right Floating Glass Card 1: Equipment Inventory -->
-                    <div class="guest-glass w-full backdrop-blur-md p-3.5 rounded-2xl shadow-lg border flex items-center justify-between gap-3">
+                    <div class="guest-glass w-full backdrop-blur-md p-3.5 rounded-2xl shadow-lg border flex items-center justify-between gap-3 animate-login-float">
                         <div class="flex items-center gap-3">
                             <span class="guest-on-accent w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-violet-600 text-white flex items-center justify-center text-base shadow-sm flex-shrink-0">
                                 💻
@@ -379,7 +419,7 @@
                     </div>
 
                     <!-- Right Floating Glass Card 2: Real-time System Status -->
-                    <div class="guest-glass w-full backdrop-blur-md p-3.5 rounded-2xl shadow-lg border flex items-center justify-between gap-3">
+                    <div class="guest-glass w-full backdrop-blur-md p-3.5 rounded-2xl shadow-lg border flex items-center justify-between gap-3 animate-login-float-delay">
                         <div class="flex items-center gap-3">
                             <span class="guest-on-accent w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-violet-600 text-white flex items-center justify-center text-base shadow-sm flex-shrink-0">
                                 📊

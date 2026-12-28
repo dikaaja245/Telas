@@ -70,6 +70,12 @@
         }
         .hero-light { display: none; }
         html.light .hero-light { display: block; }
+        html.light .bg-clip-text {
+            -webkit-background-clip: text !important;
+            background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+            background-image: linear-gradient(to right, #2563eb, #4f46e5, #7c3aed) !important;
+        }
         html.light .hero-dark { display: none; }
 
         /* Light mode: soft blue-purple gradient backgrounds for all sections */
@@ -327,7 +333,7 @@
                     Sistem Informasi <span class="bg-gradient-to-r from-blue-400 via-indigo-400 to-purple-400 bg-clip-text text-transparent">Peminjaman Aset</span> Sekolah
                 </h1>
 
-                <p class="text-lg text-indigo-100/70 leading-relaxed max-w-xl">
+                <p class="text-lg text-indigo-100/70 leading-relaxed max-w-xl animate-text-reveal" style="animation: text-reveal-opacity 3s ease-in-out forwards;">
                     Platform digital modern untuk mengelola inventaris sekolah, memantau ketersediaan alat praktik secara real-time, dan memproses peminjaman aset dengan cepat, transparan, dan terdata.
                 </p>
 

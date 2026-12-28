@@ -1,13 +1,13 @@
 <x-guest-layout>
     <div class="flex flex-col items-center">
         <!-- Main Login Card -->
-        <div class="relative w-full max-w-[440px] bg-slate-900/90 backdrop-blur-xl rounded-[32px] sm:rounded-[36px] shadow-2xl shadow-indigo-950/40 p-7 sm:p-9 border border-indigo-500/20">
-            
+        <div class="relative w-full max-w-[440px] bg-slate-900/90 backdrop-blur-xl rounded-[32px] sm:rounded-[36px] shadow-2xl shadow-indigo-950/40 p-7 sm:p-9 border border-indigo-500/20 animate-fade-up">
+
             <!-- Top Line Accent behind Badge -->
             <div class="absolute top-0 left-12 right-12 h-[2px] bg-blue-200/80 -z-0"></div>
 
-            <!-- Top Floating Circular Icon Badge -->
-            <div class="guest-on-accent guest-badge-ring absolute -top-7 left-1/2 -translate-x-1/2 w-14 h-14 bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-600 rounded-full flex items-center justify-center text-white shadow-lg shadow-indigo-600/30 border-4 border-slate-900 z-10 transition-colors duration-300">
+            <!-- Top Floating Circular Icon Badge with Bounce Animation -->
+            <div class="guest-on-accent guest-badge-ring absolute -top-7 left-1/2 -translate-x-1/2 w-14 h-14 bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-600 rounded-full flex items-center justify-center text-white shadow-lg shadow-indigo-600/30 border-4 border-slate-900 z-10 transition-colors duration-300 animate-bounce-subtle">
                 <!-- Computer / Laptop with Gear Icon -->
                 <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <rect x="3" y="4" width="18" height="12" rx="2" stroke="currentColor" stroke-width="2"/>
@@ -19,12 +19,11 @@
                 </svg>
             </div>
 
-            <!-- Card Header Title & Subtitle -->
             <div class="mt-4 text-center">
-                <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight animate-fade-in-up">
                     Selamat Datang Kembali!
                 </h1>
-                <p class="text-xs sm:text-sm text-slate-400 font-medium mt-2 leading-relaxed max-w-[280px] mx-auto">
+                <p class="text-xs sm:text-sm text-slate-400 font-medium mt-2 leading-relaxed max-w-[280px] mx-auto animate-fade-in-up-delay-1">
                     Silakan masuk ke akun <span class="guest-accent-text font-semibold">TELAS Sekolah</span> Anda untuk melanjutkan akses ke sistem.
                 </p>
             </div>
@@ -33,7 +32,7 @@
                 @csrf
 
                 <!-- Email Input Field -->
-                <div>
+                <div class="animate-fade-in-up-delay-1">
                     <div class="flex items-center gap-2 mb-1.5">
                         <span class="guest-on-accent w-6 h-6 rounded-md bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center shadow-xs">
                             <!-- Envelope / Mail Icon -->
@@ -56,7 +55,7 @@
                 </div>
 
                 <!-- Password Input Field -->
-                <div>
+                <div class="animate-fade-in-up-delay-2">
                     <div class="flex items-center justify-between mb-1.5">
                         <div class="flex items-center gap-2">
                             <span class="guest-on-accent w-6 h-6 rounded-md bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center shadow-xs">
@@ -104,7 +103,7 @@
                 </div>
 
                 <!-- Remember Me Checkbox -->
-                <div class="flex items-center pt-1">
+                <div class="flex items-center pt-1 animate-fade-in-up-delay-2">
                     <label for="remember_me" class="inline-flex items-center cursor-pointer select-none">
                         <input id="remember_me" 
                                type="checkbox" 
@@ -115,7 +114,7 @@
                 </div>
 
                 <!-- MASUK Submit Button -->
-                <div class="pt-2">
+                <div class="pt-2 animate-fade-in-up-delay-2">
                     <button type="submit" 
                             class="guest-on-accent w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-700 hover:from-blue-500 hover:via-indigo-500 hover:to-violet-600 text-white font-bold text-sm tracking-wider shadow-lg shadow-blue-600/30 hover:shadow-blue-600/40 active:scale-[0.99] transition duration-200 flex items-center justify-center gap-2.5 uppercase">
                         <!-- Login Arrow Icon -->
@@ -127,7 +126,7 @@
                 </div>
 
                 <!-- Register Link -->
-                <div class="text-center pt-3">
+                <div class="text-center pt-3 animate-fade-in-up-delay-2">
                     <p class="text-xs sm:text-sm font-semibold text-slate-400">
                         Belum punya akun? 
                         <a href="{{ route('register') }}" class="guest-link font-bold hover:underline">

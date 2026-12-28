@@ -35,7 +35,7 @@ class AuthenticationTest extends TestCase
         $response->assertRedirect(route('dashboard', absolute: false));
     }
 
-    public function test_student_login_redirects_to_identity_edit(): void
+    public function test_student_login_redirects_to_dashboard(): void
     {
         $user = User::factory()->create([
             'role' => 'siswa',
@@ -50,7 +50,25 @@ class AuthenticationTest extends TestCase
         ]);
 
         $this->assertAuthenticated();
-        $response->assertRedirect(route('profile.identity.edit', absolute: false));
+        $response->assertRedirect(route('dashboard', absolute: false));
+    }
+
+    public function test_guest_visiting_protected_page_returns_to_landing_before_login(): void
+    {
+        $this->get('/admin/maintenance')->assertRedirect(route('login'));
+
+        $this->get('/login')->assertRedirect(route('landing'));
+
+        $this->get('/login')->assertOk();
+    }
+
+    public function test_root_always_shows_landing_page(): void
+    {
+        $this->get('/')->assertOk()->assertViewIs('landing');
+
+        $user = User::factory()->create();
+
+        $this->actingAs($user)->get('/')->assertOk()->assertViewIs('landing');
     }
 
     public function test_guru_incomplete_profile_does_not_redirect_to_identity_edit(): void
