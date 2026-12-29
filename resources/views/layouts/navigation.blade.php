@@ -21,9 +21,7 @@
                     <x-nav-link :href="route('borrowings.index')" :active="request()->routeIs('borrowings.index')">
                         {{ __('Peminjaman') }}
                     </x-nav-link>
-                    <x-nav-link :href="route('profile.identity.edit')" :active="request()->routeIs('profile.identity.edit')">
-                        {{ __('Lengkapi Identitas') }}
-                    </x-nav-link>
+
                     @if(auth()->check() && auth()->user()->role === 'admin')
                         <x-nav-link :href="route('admin.assets.index')" :active="request()->routeIs('admin.assets.*')">
                             {{ __('Kelola Aset') }}
@@ -104,9 +102,7 @@
             <x-responsive-nav-link :href="route('borrowings.index')" :active="request()->routeIs('borrowings.index')">
                 {{ __('Peminjaman') }}
             </x-responsive-nav-link>
-            <x-responsive-nav-link :href="route('profile.identity.edit')" :active="request()->routeIs('profile.identity.edit')">
-                {{ __('Lengkapi Identitas') }}
-            </x-responsive-nav-link>
+
             @if(auth()->check() && auth()->user()->role === 'admin')
                 <x-responsive-nav-link :href="route('admin.assets.index')" :active="request()->routeIs('admin.assets.*')">
                     {{ __('Kelola Aset') }}

@@ -160,23 +160,27 @@
             }
         }">
         <div class="min-h-screen flex p-0 overflow-hidden">
+            @unless($hideSidebar ?? false)
             <!-- Sidebar Container -->
             <div :class="sidebarOpen ? 'w-72 overflow-hidden' : 'w-20 overflow-visible'"
                 class="hidden md:block flex-shrink-0 transition-all duration-300 ease-in-out z-50 border-r border-slate-800/60 bg-slate-900">
                 @include('layouts.sidebar')
             </div>
+            @endunless
 
             <!-- Main Content Area -->
             <div class="flex-1 flex flex-col min-w-0 bg-slate-950 transition-all duration-300 ease-in-out">
                 <!-- Top Navigation Bar (Premium Glass) -->
                 <header class="sticky top-0 z-40 px-6 py-3 flex items-center justify-between bg-slate-950/80 backdrop-blur-xl border-b border-slate-800/60 shadow-2xl flex-shrink-0">
                     <div class="flex items-center gap-3">
+                        @unless($hideSidebar ?? false)
                         <button @click="sidebarOpen = !sidebarOpen" aria-controls="app-sidebar"
                             class="text-slate-400 hover:text-white hover:bg-slate-800 p-2 rounded-xl focus:outline-none transition-all border border-slate-800">
                             <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
                             </svg>
                         </button>
+                        @endunless
                         <nav class="hidden md:flex items-center gap-1.5 text-[11px] font-black uppercase tracking-[0.2em] text-slate-200">
                             <span class="tracking-widest">{{ request()->route()->getName() }}</span>
                         </nav>
@@ -263,6 +267,7 @@
                 </div>
             </div>
             
+            @unless($hideSidebar ?? false)
             <!-- Mobile Sidebar -->
             <div x-show="sidebarOpen" x-cloak class="fixed inset-0 z-[60] md:hidden">
                 <div class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm" @click="sidebarOpen = false"></div>
@@ -270,6 +275,7 @@
                     @include('layouts.sidebar')
                 </div>
             </div>
+            @endunless
         </div>
     </body>
 </html>

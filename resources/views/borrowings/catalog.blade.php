@@ -14,6 +14,32 @@
             </div>
         @endif
 
+        @if(auth()->check())
+            <!-- PROFIL PEMINJAM (IDENTITY CARD) -->
+            <div class="bg-slate-900 rounded-3xl border border-slate-800 p-6 sm:p-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-6 relative overflow-hidden shadow-xl">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-violet-500/5 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="relative z-10">
+                    <span class="bg-violet-500/10 text-violet-300 text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest border border-violet-500/20">Siswa Aktif</span>
+                    <h3 class="text-2xl sm:text-3xl font-black text-white mt-3 tracking-tight">{{ auth()->user()->name }}</h3>
+                    <p class="text-slate-400 text-sm mt-1">Identitas terverifikasi sebagai <span class="capitalize font-bold text-violet-400">{{ auth()->user()->role }}</span></p>
+                </div>
+                <div class="bg-slate-950/50 rounded-2xl p-4 sm:p-6 border border-slate-800 w-full md:w-auto grid grid-cols-2 sm:grid-cols-3 gap-6 relative z-10">
+                    <div class="min-w-[100px]">
+                        <span class="block text-[10px] font-black text-slate-500 uppercase tracking-[0.15em]">NISN / NIP</span>
+                        <span class="font-bold text-slate-100 text-sm sm:text-base block mt-1 tracking-wider">{{ auth()->user()->identifier_number ?? '-' }}</span>
+                    </div>
+                    <div class="min-w-[80px]">
+                        <span class="block text-[10px] font-black text-slate-500 uppercase tracking-[0.15em]">Kelas</span>
+                        <span class="font-bold text-slate-100 text-sm sm:text-base block mt-1 tracking-wider">{{ auth()->user()->kelas ?? '-' }}</span>
+                    </div>
+                    <div class="col-span-2 sm:col-span-1 min-w-[120px]">
+                        <span class="block text-[10px] font-black text-slate-500 uppercase tracking-[0.15em]">Jurusan</span>
+                        <span class="font-bold text-slate-100 text-sm sm:text-base block mt-1 truncate">{{ auth()->user()->jurusan ?? '-' }}</span>
+                    </div>
+                </div>
+            </div>
+        @endif
+
         <!-- Banner -->
         <div class="catalog-banner relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-blue-950 border border-slate-800 p-8 shadow-2xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
             <div class="pointer-events-none absolute -top-24 -right-16 w-72 h-72 bg-violet-500/10 rounded-full blur-3xl"></div>
@@ -41,7 +67,7 @@
         </div>
 
         <!-- PENCARIAN ASET -->
-        <div class="bg-slate-900 rounded-3xl border border-slate-800 p-4 sm:p-5 shadow-xl" data-reveal>
+        <div class="bg-slate-900 rounded-3xl border border-slate-800 p-4 sm:p-5 shadow-xl">
             <form action="{{ route('borrowings.catalog') }}" method="GET" class="flex flex-col sm:flex-row gap-3"
                 x-data="catalogSearch({ endpoint: '{{ route('borrowings.catalog.suggestions') }}', initialQuery: @js($search) })"
                 @click.outside="close()">
@@ -146,7 +172,7 @@
             @endif
             @foreach($categories as $category)
                 @if($category->assets->isNotEmpty())
-                    <div class="catalog-category bg-slate-900 rounded-3xl border border-slate-800 overflow-hidden shadow-xl" x-data="{ open: {{ $search !== '' ? 'true' : 'false' }} }" :class="open ? 'is-open' : ''" data-reveal>
+                    <div class="catalog-category bg-slate-900 rounded-3xl border border-slate-800 overflow-hidden shadow-xl" x-data="{ open: {{ $search !== '' ? 'true' : 'false' }} }" :class="open ? 'is-open' : ''">
                         <!-- Tombol Kategori -->
                         <button @click="open = !open" class="catalog-toggle w-full p-6 text-left flex justify-between items-center hover:bg-slate-800/40 transition cursor-pointer">
                             <div class="flex items-center space-x-4">
@@ -330,42 +356,4 @@
         </div>
     </div>
 
-    <script>
-        (() => {
-            const page = document.querySelector('.catalog-page');
-
-            if (!page) {
-                return;
-            }
-
-            const items = page.querySelectorAll('[data-reveal]');
-            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-            if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-                items.forEach((item) => item.classList.add('is-revealed'));
-
-                return;
-            }
-
-            page.classList.add('js-reveal');
-
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach((entry) => {
-                    if (!entry.isIntersecting) {
-                        return;
-                    }
-
-                    entry.target.classList.add('is-revealed');
-                    observer.unobserve(entry.target);
-                });
-            }, { threshold: 0.06, rootMargin: '0px 0px -5% 0px' });
-
-            items.forEach((item, index) => {
-                item.style.setProperty('--reveal-delay', `${Math.min(index, 4) * 65}ms`);
-                observer.observe(item);
-            });
-
-            window.addEventListener('beforeunload', () => observer.disconnect(), { once: true });
-        })();
-    </script>
 </x-app-layout>

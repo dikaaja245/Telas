@@ -27,6 +27,8 @@ class ProfileUpdateController extends Controller
             'jurusan' => $request->jurusan,
         ]);
 
+        $request->session()->put('identity_completed', true);
+
         return redirect()->route('dashboard')->with('status', 'profile-updated');
     }
 }

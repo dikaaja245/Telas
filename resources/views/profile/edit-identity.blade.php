@@ -1,4 +1,4 @@
-<x-app-layout>
+<x-app-layout :hideSidebar="true">
     <x-slot name="header">
         <div class="flex flex-col gap-1">
             <span class="text-[10px] font-black text-violet-300 bg-violet-500/10 border border-violet-500/25 px-3 py-1 rounded-full uppercase tracking-widest w-fit">Account Center</span>
@@ -55,7 +55,7 @@
                 <div class="space-y-1.5">
                     <label class="text-[10px] font-black text-slate-700 dark:text-slate-300 uppercase tracking-widest">Nama Lengkap</label>
                     <div class="relative">
-                        <input type="text" name="name" value="{{ old('name', $user->name) }}" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-xs font-semibold text-white focus:outline-none focus:border-violet-500 transition shadow-inner" required />
+                        <input type="text" name="name" value="{{ old('name', session('identity_completed') ? $user->name : '') }}" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-xs font-semibold text-white focus:outline-none focus:border-violet-500 transition shadow-inner" required />
                     </div>
                 </div>
 
@@ -63,7 +63,7 @@
                 <div class="space-y-1.5">
                     <label class="text-[10px] font-black text-slate-700 dark:text-slate-300 uppercase tracking-widest">NISN / NIP</label>
                     <div class="relative">
-                        <input type="text" name="identifier_number" value="{{ old('identifier_number', $user->identifier_number) }}" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-xs font-semibold text-white focus:outline-none focus:border-violet-500 transition shadow-inner" placeholder="Contoh: 0058291823" required />
+                        <input type="text" name="identifier_number" value="{{ old('identifier_number', session('identity_completed') ? $user->identifier_number : '') }}" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-xs font-semibold text-white focus:outline-none focus:border-violet-500 transition shadow-inner" placeholder="Contoh: 0058291823" required />
                     </div>
                 </div>
 
@@ -71,7 +71,7 @@
                 <div class="space-y-1.5">
                     <label class="text-[10px] font-black text-slate-700 dark:text-slate-300 uppercase tracking-widest">Kelas</label>
                     <div class="relative">
-                        <input type="text" name="kelas" value="{{ old('kelas', $user->kelas) }}" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-xs font-semibold text-white focus:outline-none focus:border-violet-500 transition shadow-inner" placeholder="Contoh: XII TKJ 1" required />
+                        <input type="text" name="kelas" value="{{ old('kelas', session('identity_completed') ? $user->kelas : '') }}" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-xs font-semibold text-white focus:outline-none focus:border-violet-500 transition shadow-inner" placeholder="Contoh: XII TKJ 1" required />
                     </div>
                 </div>
 
@@ -79,7 +79,7 @@
                 <div class="space-y-1.5">
                     <label class="text-[10px] font-black text-slate-700 dark:text-slate-300 uppercase tracking-widest">Jurusan</label>
                     <div class="relative">
-                        <input type="text" name="jurusan" value="{{ old('jurusan', $user->jurusan) }}" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-xs font-semibold text-white focus:outline-none focus:border-violet-500 transition shadow-inner" placeholder="Contoh: Teknik Komputer & Jaringan" required />
+                        <input type="text" name="jurusan" value="{{ old('jurusan', session('identity_completed') ? $user->jurusan : '') }}" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-xs font-semibold text-white focus:outline-none focus:border-violet-500 transition shadow-inner" placeholder="Contoh: Teknik Komputer & Jaringan" required />
                     </div>
                 </div>
 
