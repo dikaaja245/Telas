@@ -172,9 +172,9 @@
             @endif
             @foreach($categories as $category)
                 @if($category->assets->isNotEmpty())
-                    <div class="catalog-category bg-slate-900 rounded-3xl border border-slate-800 overflow-hidden shadow-xl" x-data="{ open: {{ $search !== '' ? 'true' : 'false' }} }" :class="open ? 'is-open' : ''">
+                    <div class="catalog-category bg-slate-900 rounded-lg border border-slate-800 overflow-hidden shadow-xl" x-data="{ open: {{ $search !== '' ? 'true' : 'false' }} }" :class="open ? 'is-open' : ''" data-reveal>
                         <!-- Tombol Kategori -->
-                        <button @click="open = !open" class="catalog-toggle w-full p-6 text-left flex justify-between items-center hover:bg-slate-800/40 transition cursor-pointer">
+                        <button @click="open = !open" class="catalog-toggle w-full p-5 text-left flex justify-between items-center hover:bg-slate-800/40 transition cursor-pointer">
                             <div class="flex items-center space-x-4">
                                 <div>
                                     <h4 class="text-xl font-black text-white tracking-wide">{{ $category->name }}</h4>
@@ -186,10 +186,10 @@
                                 </div>
                             </div>
                             <div class="flex items-center space-x-3">
-                                <span class="bg-slate-800 text-slate-300 border border-slate-700 text-xs font-bold px-3 py-1.5 rounded-xl">
+                                <span class="bg-slate-800 text-slate-300 border border-slate-700 text-xs font-bold px-3 py-1.5 rounded-md">
                                     {{ $category->assets->count() }} Pilihan
                                 </span>
-                                <div class="catalog-toggle-icon w-10 h-10 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-center text-slate-400 transition-transform duration-300" :class="{ 'rotate-180': open }">
+                                <div class="catalog-toggle-icon w-10 h-10 rounded-md bg-slate-950 border border-slate-800 flex items-center justify-center text-slate-400 transition-transform duration-300" :class="{ 'rotate-180': open }">
                                     ↓
                                 </div>
                             </div>
@@ -198,18 +198,18 @@
                         <!-- Daftar Aset -->
                         <div class="grid transition-all duration-300 ease-out" :class="open ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'">
                         <div class="overflow-hidden">
-                        <div :class="open ? 'border-t border-slate-800' : ''" class="p-6 pt-0 bg-slate-950/40 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div :class="open ? 'border-t border-slate-800' : ''" class="p-5 pt-0 bg-slate-950/40 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                             @foreach($category->assets as $asset)
                                 @php $outOfStock = $asset->available_stock <= 0; @endphp
-                                <div id="asset-{{ $asset->id }}" class="catalog-asset-card scroll-mt-24 bg-slate-900 border rounded-3xl p-6 flex flex-col justify-between transition-all duration-300 group {{ $outOfStock ? 'border-slate-800/60 opacity-70' : 'border-slate-800 hover:border-violet-500/40 hover:shadow-2xl hover:shadow-violet-500/5 hover:-translate-y-1' }}" style="--card-delay: {{ min($loop->index, 9) * 50 }}ms">
-                                    <div>
-                                        <div class="flex justify-between items-start mb-3">
-                                            <span class="text-[10px] font-mono font-bold bg-slate-800 text-slate-400 px-3 py-1 rounded-xl border border-slate-700">{{ $asset->asset_code }}</span>
-                                            <div class="flex items-center gap-1.5">
+                                <div id="asset-{{ $asset->id }}" class="catalog-asset-card scroll-mt-24 bg-slate-900 border rounded-lg p-4 flex flex-col justify-between transition-all duration-300 group {{ $outOfStock ? 'border-slate-800/60 opacity-70' : 'border-slate-800 hover:border-violet-500/40 hover:shadow-xl hover:shadow-violet-500/5 hover:-translate-y-1' }}" style="--card-delay: {{ min($loop->index, 9) * 50 }}ms">
+                                    <div class="flex-1">
+                                        <div class="flex justify-between items-start mb-2">
+                                            <span class="text-[10px] font-mono font-bold bg-slate-800 text-slate-400 px-2 py-0.5 rounded-md border border-slate-700">{{ $asset->asset_code }}</span>
+                                            <div class="flex items-center gap-1">
                                                 @if($outOfStock)
-                                                    <span class="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-xl border bg-slate-800 text-slate-400 border-slate-700">Stok Habis</span>
+                                                    <span class="text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md border bg-slate-800 text-slate-400 border-slate-700">Stok Habis</span>
                                                 @endif
-                                                <span class="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-xl border
+                                                <span class="text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md border
                                                     @if($asset->condition == 'baik') bg-emerald-500/10 text-emerald-400 border-emerald-500/20
                                                     @elseif($asset->condition == 'rusak_ringan') bg-violet-500/10 text-violet-300 border-violet-500/25
                                                     @else bg-rose-500/10 text-rose-400 border-rose-500/20 @endif">
@@ -220,54 +220,56 @@
                                             </div>
                                         </div>
                                         @if($asset->brand)
-                                            <p class="text-[10px] font-black uppercase tracking-widest text-violet-400 mb-1">{{ $asset->brand }}</p>
+                                            <p class="text-[10px] font-black uppercase tracking-widest text-violet-400 mb-0.5">{{ $asset->brand }}</p>
                                         @endif
-                                        <h5 class="text-sm font-bold text-slate-100 transition leading-snug {{ $outOfStock ? 'text-slate-400' : 'group-hover:text-white' }}">{{ $asset->name }}</h5>
+                                        <h5 class="text-xs font-bold text-slate-100 transition leading-snug {{ $outOfStock ? 'text-slate-400' : 'group-hover:text-white' }}">{{ $asset->name }}</h5>
                                         @if($asset->specification)
-                                            <div class="mt-1.5">
-                                                <span class="text-[10px] font-bold bg-slate-800 text-violet-200 px-2 py-0.5 rounded border border-slate-700/80">{{ $asset->specification }}</span>
+                                            <div class="mt-1">
+                                                <span class="text-[10px] font-bold bg-slate-800/50 text-slate-400 px-2 py-0.5 rounded border border-slate-700/50">{{ $asset->specification }}</span>
                                             </div>
                                         @endif
-                                        <p class="text-xs text-slate-400 mt-1.5">Lokasi: <span class="text-slate-300 font-bold">{{ $asset->location }}</span></p>
-
-                                        <div class="mt-4 rounded-2xl p-3.5 flex justify-between items-center text-xs {{ $outOfStock ? 'bg-slate-800/60 border border-slate-700' : 'bg-slate-800/80 border border-slate-700' }}">
-                                            <span class="text-slate-400 font-medium">Stok:</span>
-                                            <span class="font-black text-sm {{ $outOfStock ? 'text-slate-400' : 'text-violet-300' }}">{{ $asset->available_stock }} <span class="text-slate-400 font-normal">/ {{ $asset->total_stock }}</span></span>
-                                        </div>
+                                        <p class="text-[11px] text-slate-400 mt-1">Lokasi: <span class="text-slate-300 font-bold">{{ $asset->location }}</span></p>
                                     </div>
 
-                                    <div class="mt-5 pt-3 border-t border-slate-800">
+                                    <div class="mt-4">
+                                        <div class="rounded-md p-2.5 mb-3 flex justify-between items-center text-xs bg-slate-800/40 border border-slate-800">
+                                            <span class="text-slate-400 font-medium">Stok:</span>
+                                            <span class="font-black text-xs {{ $outOfStock ? 'text-slate-500' : 'text-violet-300' }}">{{ $asset->available_stock }} <span class="text-slate-500 font-normal">/ {{ $asset->total_stock }}</span></span>
+                                        </div>
+                                        
+                                        <div class="pt-2.5 border-t border-slate-800">
                                         @if(auth()->check())
                                             @if(auth()->user()->role === 'admin' || auth()->user()->role === 'kajur')
-                                                <div class="w-full font-bold py-3 px-4 rounded-2xl text-center text-xs flex items-center justify-center space-x-2 border {{ $outOfStock ? 'bg-slate-800 text-slate-400 border-slate-700' : 'bg-blue-500/10 text-blue-300 border-blue-500/20' }}">
+                                                <div class="w-full font-bold py-2.5 px-3 rounded-md text-center text-xs flex items-center justify-center space-x-2 border {{ $outOfStock ? 'bg-slate-800 text-slate-400 border-slate-700' : 'bg-blue-500/10 text-blue-300 border-blue-500/20' }}">
                                                     <span>📦</span>
                                                     <span>Stok: {{ $asset->available_stock }}</span>
                                                 </div>
                                             @elseif($outOfStock)
-                                                <button type="button" disabled class="w-full bg-slate-800 text-slate-400 font-bold py-3 px-4 rounded-2xl text-xs flex items-center justify-center space-x-2 border border-slate-700 cursor-not-allowed">
+                                                <button type="button" disabled class="w-full bg-slate-800 text-slate-400 font-bold py-2.5 px-3 rounded-md text-xs flex items-center justify-center space-x-2 border border-slate-700 cursor-not-allowed">
                                                     <span>🚫</span>
                                                     <span>Stok Habis</span>
                                                 </button>
                                             @else
-                                                <button x-data @click="$dispatch('open-modal', 'borrow-{{ $asset->id }}')" class="catalog-borrow-btn w-full bg-gradient-to-r from-blue-500 to-violet-600 hover:from-blue-400 hover:to-violet-500 text-white font-black py-3 px-4 rounded-2xl shadow-lg shadow-violet-600/25 transition-all duration-200 text-xs uppercase tracking-widest flex items-center justify-center space-x-2">
+                                                <button x-data @click="$dispatch('open-modal', 'borrow-{{ $asset->id }}')" class="catalog-borrow-btn w-full bg-gradient-to-r from-blue-500 to-violet-600 hover:from-blue-400 hover:to-violet-500 text-white font-black py-2.5 px-3 rounded-md shadow-md shadow-violet-600/20 transition-all duration-200 text-xs uppercase tracking-widest flex items-center justify-center space-x-2">
                                                     <span>🚀</span>
                                                     <span>Pinjam</span>
                                                 </button>
                                             @endif
                                         @else
                                             @if($outOfStock)
-                                                <button type="button" disabled class="w-full bg-slate-800 text-slate-400 font-bold py-3 px-4 rounded-2xl text-xs flex items-center justify-center space-x-2 border border-slate-700 cursor-not-allowed">
+                                                <button type="button" disabled class="w-full bg-slate-800 text-slate-400 font-bold py-2.5 px-3 rounded-md text-xs flex items-center justify-center space-x-2 border border-slate-700 cursor-not-allowed">
                                                     <span>🚫</span>
                                                     <span>Stok Habis</span>
                                                 </button>
                                             @else
-                                                <a href="{{ route('login') }}" class="catalog-borrow-btn w-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold py-3 px-4 rounded-2xl transition text-xs flex items-center justify-center space-x-2 border border-slate-700">
+                                                <a href="{{ route('login') }}" class="catalog-borrow-btn w-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold py-2.5 px-3 rounded-md transition text-xs flex items-center justify-center space-x-2 border border-slate-700">
                                                     <span>Masuk untuk Pinjam</span>
                                                 </a>
                                             @endif
 
                                         @endif
                                     </div>
+                                </div>
                                 </div>
 
                                 @if(! $outOfStock)

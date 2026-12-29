@@ -6,7 +6,7 @@
     <title>{{ config('app.name', 'TELAS') }} — Sistem Informasi Peminjaman Aset Sekolah</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <script>
         function setThemeIcon(theme) {
@@ -55,7 +55,10 @@
         });
     </script>
     <style>
-        body { font-family: 'Inter', sans-serif; }
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.925rem;
+        }
         html { scroll-behavior: smooth; }
         html.light body { background-color: #f8fafc !important; color: #0f172a !important; }
         html:not(.light) .text-slate-800 { color: #64748b; }
@@ -122,6 +125,38 @@
         html.light .feature-step-card .text-blue-400,
         html.light .feature-step-card .text-indigo-400,
         html.light .feature-step-card .text-purple-400 { color: #4f46e5 !important; }
+        /* Light mode: langkah aktif disamakan dengan tampilan mode gelap */
+        html.light .feature-step-card.step-active {
+            background-color: #1e1b4b !important;
+            background-image: linear-gradient(to right, #1e3a8a, #312e81, #4c1d95) !important;
+            border-color: rgba(96, 165, 250, 0.6) !important;
+            box-shadow: 0 12px 28px rgba(30, 27, 75, 0.32), 0 0 0 1px rgba(129, 140, 248, 0.45) !important;
+        }
+        html.light .feature-step-card.step-active[data-step="1"] {
+            background-image: linear-gradient(to right, #1e3a8a, #1e1b4b, #4c1d95) !important;
+            border-color: rgba(96, 165, 250, 0.6) !important;
+        }
+        html.light .feature-step-card.step-active[data-step="2"] {
+            background-image: linear-gradient(to right, #312e81, #4c1d95, #1e3a8a) !important;
+            border-color: rgba(129, 140, 248, 0.6) !important;
+        }
+        html.light .feature-step-card.step-active[data-step="3"] {
+            background-image: linear-gradient(to right, #581c87, #312e81, #1e3a8a) !important;
+            border-color: rgba(192, 132, 252, 0.6) !important;
+        }
+        html.light .feature-step-card.step-active[data-step="4"] {
+            background-image: linear-gradient(to right, #1e3a8a, #581c87, #312e81) !important;
+            border-color: rgba(96, 165, 250, 0.6) !important;
+        }
+        html.light .feature-step-card.step-active:hover {
+            box-shadow: 0 16px 34px rgba(30, 27, 75, 0.38), 0 0 0 1px rgba(165, 180, 252, 0.55) !important;
+        }
+        html.light .feature-step-card.step-active span.font-semibold { color: #ffffff !important; }
+        html.light .feature-step-card.step-active span.text-xl { color: #e0e7ff !important; }
+        html.light .feature-step-card.step-active[data-step="1"] span.text-xl,
+        html.light .feature-step-card.step-active[data-step="4"] span.text-xl { color: #93c5fd !important; }
+        html.light .feature-step-card.step-active[data-step="2"] span.text-xl { color: #a5b4fc !important; }
+        html.light .feature-step-card.step-active[data-step="3"] span.text-xl { color: #d8b4fe !important; }
         html.light .panel-detail-steps {
             background-color: #ffffff !important;
             background-image: none !important;
@@ -309,11 +344,37 @@
                 </div>
             </a>
 
-            <div class="hidden md:flex items-center gap-8 text-sm font-semibold text-indigo-200/70">
-                <a href="#home" class="hover:text-white transition-colors">Beranda</a>
-                <a href="#tentang" class="hover:text-white transition-colors">Tentang Sistem</a>
-                <a href="#panduan" class="hover:text-white transition-colors">Panduan Peminjaman</a>
-                <a href="#katalog" class="hover:text-white transition-colors">Daftar Aset</a>
+            <div class="hidden md:flex items-center gap-8 text-sm font-semibold text-indigo-200/70"
+                x-data="{
+                    active: 'home',
+                    init() {
+                        const ids = ['home', 'katalog', 'panduan', 'tentang'];
+                        const onScroll = () => {
+                            const doc = document.documentElement;
+                            const atBottom = window.scrollY > 0 && (window.scrollY + window.innerHeight) >= (doc.scrollHeight - 5);
+                            if (atBottom) {
+                                this.active = 'tentang';
+                                return;
+                            }
+                            let current = 'home';
+                            const threshold = Math.max(140, window.innerHeight * 0.3);
+                            for (const id of ids) {
+                                const el = document.getElementById(id);
+                                if (el && el.getBoundingClientRect().top <= threshold) {
+                                    current = id;
+                                }
+                            }
+                            this.active = current;
+                        };
+                        window.addEventListener('scroll', onScroll, { passive: true });
+                        window.addEventListener('resize', onScroll, { passive: true });
+                        onScroll();
+                    }
+                }">
+                <a href="#home" :class="active === 'home' ? 'text-white border-b-2 border-indigo-400' : 'hover:text-white'" class="transition-colors pb-1">Beranda</a>
+                <a href="#katalog" :class="active === 'katalog' ? 'text-white border-b-2 border-indigo-400' : 'hover:text-white'" class="transition-colors pb-1">Daftar Aset</a>
+                <a href="#panduan" :class="active === 'panduan' ? 'text-white border-b-2 border-indigo-400' : 'hover:text-white'" class="transition-colors pb-1">Panduan Peminjaman</a>
+                <a href="#tentang" :class="active === 'tentang' ? 'text-white border-b-2 border-indigo-400' : 'hover:text-white'" class="transition-colors pb-1">Tentang Sistem</a>
             </div>
 
             <div class="flex items-center gap-4">
@@ -526,28 +587,28 @@
             <div class="grid sm:grid-cols-2 gap-10 items-start">
                 <!-- Steps Navigation -->
                 <div class="space-y-4">
-                    <button @click="active = 1" :class="active === 1 ? 'border-blue-400/50 bg-gradient-to-r from-blue-950/70 via-indigo-950/60 to-purple-950/50 shadow-lg shadow-blue-600/15' : 'border-indigo-400/15 bg-indigo-950/30 hover:border-blue-400/30 hover:bg-indigo-950/50'" class="w-full text-left p-5 rounded-[34px] border transition-all duration-300 group feature-step-card">
+                    <button data-step="1" @click="active = 1" :class="active === 1 ? 'step-active border-blue-400/50 bg-gradient-to-r from-blue-900/40 via-indigo-900/30 to-purple-900/20 shadow-lg shadow-blue-600/20 ring-1 ring-blue-500/30' : 'border-indigo-400/15 bg-indigo-950/30 hover:border-blue-400/30 hover:bg-indigo-950/50'" class="w-full text-left p-5 rounded-[34px] border transition-all duration-300 group feature-step-card">
                         <div class="flex items-center gap-5">
-                            <span class="text-xl font-bold text-blue-400 w-8 text-right">01</span>
-                            <span class="font-semibold text-white transition-colors">Masuk ke Akun</span>
+                            <span :class="active === 1 ? 'text-blue-300' : 'text-blue-400'" class="text-xl font-bold w-8 text-right transition-colors">01</span>
+                            <span :class="active === 1 ? 'text-white' : 'text-slate-300'" class="font-semibold transition-colors">Masuk ke Akun</span>
                         </div>
                     </button>
-                    <button @click="active = 2" :class="active === 2 ? 'border-indigo-400/50 bg-gradient-to-r from-indigo-950/70 via-purple-950/60 to-blue-950/50 shadow-lg shadow-indigo-600/15' : 'border-indigo-400/15 bg-indigo-950/30 hover:border-indigo-400/30 hover:bg-indigo-950/50'" class="w-full text-left p-5 rounded-[34px] border transition-all duration-300 group feature-step-card">
+                    <button data-step="2" @click="active = 2" :class="active === 2 ? 'step-active border-indigo-400/50 bg-gradient-to-r from-indigo-900/40 via-purple-900/30 to-blue-900/20 shadow-lg shadow-indigo-600/20 ring-1 ring-indigo-500/30' : 'border-indigo-400/15 bg-indigo-950/30 hover:border-indigo-400/30 hover:bg-indigo-950/50'" class="w-full text-left p-5 rounded-[34px] border transition-all duration-300 group feature-step-card">
                         <div class="flex items-center gap-5">
-                            <span class="text-xl font-bold text-indigo-400 w-8 text-right">02</span>
-                            <span class="font-semibold text-white transition-colors">Pilih Aset</span>
+                            <span :class="active === 2 ? 'text-indigo-300' : 'text-indigo-400'" class="text-xl font-bold w-8 text-right transition-colors">02</span>
+                            <span :class="active === 2 ? 'text-white' : 'text-slate-300'" class="font-semibold transition-colors">Pilih Aset</span>
                         </div>
                     </button>
-                    <button @click="active = 3" :class="active === 3 ? 'border-purple-400/50 bg-gradient-to-r from-purple-950/70 via-indigo-950/60 to-blue-950/50 shadow-lg shadow-purple-600/15' : 'border-indigo-400/15 bg-indigo-950/30 hover:border-purple-400/30 hover:bg-indigo-950/50'" class="w-full text-left p-5 rounded-[34px] border transition-all duration-300 group feature-step-card">
+                    <button data-step="3" @click="active = 3" :class="active === 3 ? 'step-active border-purple-400/50 bg-gradient-to-r from-purple-900/40 via-indigo-900/30 to-blue-900/20 shadow-lg shadow-purple-600/20 ring-1 ring-purple-500/30' : 'border-indigo-400/15 bg-indigo-950/30 hover:border-purple-400/30 hover:bg-indigo-950/50'" class="w-full text-left p-5 rounded-[34px] border transition-all duration-300 group feature-step-card">
                         <div class="flex items-center gap-5">
-                            <span class="text-xl font-bold text-purple-400 w-8 text-right">03</span>
-                            <span class="font-semibold text-white transition-colors">Isi Formulir</span>
+                            <span :class="active === 3 ? 'text-purple-300' : 'text-purple-400'" class="text-xl font-bold w-8 text-right transition-colors">03</span>
+                            <span :class="active === 3 ? 'text-white' : 'text-slate-300'" class="font-semibold transition-colors">Isi Formulir</span>
                         </div>
                     </button>
-                    <button @click="active = 4" :class="active === 4 ? 'border-blue-400/50 bg-gradient-to-r from-blue-950/70 via-purple-950/60 to-indigo-950/50 shadow-lg shadow-blue-600/15' : 'border-indigo-400/15 bg-indigo-950/30 hover:border-blue-400/30 hover:bg-indigo-950/50'" class="w-full text-left p-5 rounded-[34px] border transition-all duration-300 group feature-step-card">
+                    <button data-step="4" @click="active = 4" :class="active === 4 ? 'step-active border-blue-400/50 bg-gradient-to-r from-blue-900/40 via-purple-900/30 to-indigo-900/20 shadow-lg shadow-blue-600/20 ring-1 ring-blue-500/30' : 'border-indigo-400/15 bg-indigo-950/30 hover:border-blue-400/30 hover:bg-indigo-950/50'" class="w-full text-left p-5 rounded-[34px] border transition-all duration-300 group feature-step-card">
                         <div class="flex items-center gap-5">
-                            <span class="text-xl font-bold text-blue-400 w-8 text-right">04</span>
-                            <span class="font-semibold text-white transition-colors">Tunggu Persetujuan</span>
+                            <span :class="active === 4 ? 'text-blue-300' : 'text-blue-400'" class="text-xl font-bold w-8 text-right transition-colors">04</span>
+                            <span :class="active === 4 ? 'text-white' : 'text-slate-300'" class="font-semibold transition-colors">Tunggu Persetujuan</span>
                         </div>
                     </button>
                 </div>

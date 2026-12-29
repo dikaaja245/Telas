@@ -9,7 +9,7 @@
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=inter:300,400,500,600,700,800,900&display=swap" rel="stylesheet" />
+        <link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:300,400,500,600,700,800&display=swap" rel="stylesheet" />
 
         <!-- Scripts -->
         <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js"></script>
@@ -111,9 +111,10 @@
         <style>
             [x-cloak] { display: none !important; }
             body { 
-                font-family: 'Inter', sans-serif; 
+                font-family: 'Plus Jakarta Sans', sans-serif; 
                 -webkit-font-smoothing: antialiased;
                 -moz-osx-font-smoothing: grayscale;
+                font-size: 0.925rem; /* Ukuran dasar sedikit lebih proporsional & elegan */
             }
             ::-webkit-scrollbar { width: 6px; }
             ::-webkit-scrollbar-track { background: #0f172a; }
