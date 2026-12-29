@@ -8,11 +8,19 @@ class ProfileUpdateController extends Controller
 {
     public function edit()
     {
+        if (auth()->user()->role !== 'siswa') {
+            return redirect()->route('dashboard');
+        }
+
         return view('profile.edit-identity');
     }
 
     public function update(Request $request)
     {
+        if (auth()->user()->role !== 'siswa') {
+            return redirect()->route('dashboard');
+        }
+
         $request->validate([
             'name' => 'required|string|max:255',
             'identifier_number' => 'required|string|max:50',

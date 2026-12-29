@@ -35,7 +35,7 @@ class AuthenticationTest extends TestCase
         $response->assertRedirect(route('dashboard', absolute: false));
     }
 
-    public function test_student_login_redirects_to_dashboard(): void
+    public function test_student_login_redirects_to_identity_edit(): void
     {
         $user = User::factory()->create([
             'role' => 'siswa',
@@ -50,7 +50,7 @@ class AuthenticationTest extends TestCase
         ]);
 
         $this->assertAuthenticated();
-        $response->assertRedirect(route('dashboard', absolute: false));
+        $response->assertRedirect(route('profile.identity.edit', absolute: false));
     }
 
     public function test_guest_visiting_protected_page_returns_to_landing_before_login(): void

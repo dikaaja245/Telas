@@ -34,7 +34,11 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->route('profile.identity.edit');
+        if ($request->user()->role === 'siswa') {
+            return redirect()->route('profile.identity.edit');
+        }
+
+        return redirect()->route('dashboard');
     }
 
     /**
