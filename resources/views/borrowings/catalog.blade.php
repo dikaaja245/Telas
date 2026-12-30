@@ -14,7 +14,7 @@
             </div>
         @endif
 
-        @if(auth()->check())
+        @if(auth()->check() && auth()->user()->role === 'siswa')
             <!-- PROFIL PEMINJAM (IDENTITY CARD) -->
             <div class="bg-slate-900 rounded-3xl border border-slate-800 p-6 sm:p-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-6 relative overflow-hidden shadow-xl">
                 <div class="absolute top-0 right-0 w-32 h-32 bg-violet-500/5 rounded-full blur-3xl pointer-events-none"></div>

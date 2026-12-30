@@ -6,7 +6,7 @@
     <title>{{ config('app.name', 'TELAS') }} — Sistem Informasi Peminjaman Aset Sekolah</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <script>
         function setThemeIcon(theme) {
@@ -16,8 +16,8 @@
             }
 
             icon.innerHTML = theme === 'light'
-                ? '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>'
-                : '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+                ? '<svg class="w-5 h-5 text-amber-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>'
+                : '<svg class="w-5 h-5 text-indigo-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
         }
 
         function toggleTheme() {
@@ -52,12 +52,43 @@
             }
             setThemeIcon(document.documentElement.classList.contains('light') ? 'light' : 'dark');
             reveal();
+
+            document.querySelectorAll('.hero-desc-type').forEach((el) => {
+                const text = el.textContent.trim();
+                el.setAttribute('aria-label', text);
+                el.textContent = '';
+                let letterIndex = 0;
+
+                text.split(/(\s+)/).forEach((part) => {
+                    if (part === '') {
+                        return;
+                    }
+                    if (/^\s+$/.test(part)) {
+                        el.appendChild(document.createTextNode(part));
+                        return;
+                    }
+                    const word = document.createElement('span');
+                    word.className = 'type-word';
+                    part.split('').forEach((ch) => {
+                        const letter = document.createElement('span');
+                        letter.className = 'type-letter';
+                        letter.style.setProperty('--i', letterIndex++);
+                        letter.textContent = ch;
+                        word.appendChild(letter);
+                    });
+                    el.appendChild(word);
+                });
+
+                el.classList.add('is-ready');
+            });
         });
     </script>
     <style>
         body { 
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-family: 'Manrope', sans-serif;
             font-size: 0.925rem;
+            line-height: 1.65;
+            letter-spacing: -0.005em;
         }
         html { scroll-behavior: smooth; }
         html.light body { background-color: #f8fafc !important; color: #0f172a !important; }
@@ -327,6 +358,109 @@
                 opacity: 1;
             }
         }
+        /* Hero description: sequential letter highlight */
+        .hero-desc-type {
+            visibility: hidden;
+        }
+        .hero-desc-type.is-ready {
+            visibility: visible;
+        }
+        .hero-desc-type .type-word {
+            display: inline-block;
+            white-space: nowrap;
+        }
+        .hero-desc-type .type-letter {
+            display: inline-block;
+            opacity: 0.18;
+            animation: letterHighlight 0.55s ease forwards;
+            animation-delay: calc(0.3s + var(--i, 0) * 0.024s);
+        }
+        @keyframes letterHighlight {
+            0% {
+                opacity: 0.18;
+                text-shadow: none;
+            }
+            55% {
+                opacity: 1;
+                text-shadow: 0 0 12px currentColor;
+            }
+            100% {
+                opacity: 1;
+                text-shadow: none;
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .hero-desc-type .type-letter {
+                animation: none;
+                opacity: 1;
+            }
+        }
+        /* Clean Apple-style Coverflow Carousel */
+        .coverflow-container {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            padding: 40px 0;
+            perspective: 1200px;
+            height: 360px;
+            --coverflow-gap: 228px;
+        }
+        .coverflow-track {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            pointer-events: none; /* Let clicks pass to absolute children */
+        }
+        .coverflow-card {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            background: linear-gradient(135deg, rgba(30, 27, 75, 0.9), rgba(49, 46, 129, 0.85)) !important;
+            color: #ffffff !important;
+            border-radius: 16px !important;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.6s ease;
+            width: 200px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            cursor: pointer;
+            border: 1px solid rgba(129, 140, 248, 0.3) !important;
+            user-select: none;
+            backface-visibility: hidden;
+            pointer-events: auto; /* Enable clicks on cards */
+        }
+        .coverflow-card h3 {
+            color: #ffffff !important;
+        }
+        .coverflow-card p {
+            color: #a5b4fc !important;
+        }
+        html.light .coverflow-card {
+            background: #ffffff !important;
+            color: #111827 !important;
+            border: 1px solid rgba(0,0,0,0.08) !important;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15) !important;
+        }
+        html.light .coverflow-card h3 {
+            color: #111827 !important;
+        }
+        html.light .coverflow-card p {
+            color: #6b7280 !important;
+        }
+        @media (max-width: 640px) {
+            .coverflow-container {
+                height: 320px;
+                --coverflow-gap: 156px;
+            }
+            .coverflow-card {
+                width: 150px;
+                padding: 14px;
+            }
+        }
     </style>
 </head>
 <body class="bg-[#060818] text-slate-100 antialiased selection:bg-indigo-600 selection:text-white">
@@ -380,7 +514,7 @@
             <div class="flex items-center gap-4">
                 <!-- Theme Switcher -->
                 <button onclick="toggleTheme()" class="landing-theme-toggle p-2.5 rounded-2xl bg-indigo-950/50 border border-indigo-400/20 text-indigo-300 hover:text-white transition-all shadow-inner" title="Ubah Tema" aria-label="Ubah Tema">
-                    <span id="theme-icon" class="inline-flex items-center justify-center"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+                    <span id="theme-icon" class="inline-flex items-center justify-center"><svg class="w-5 h-5 text-indigo-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
                 </button>
 
                 <a href="{{ route('login') }}" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-sm font-bold shadow-lg shadow-indigo-600/25 hover:from-blue-500 hover:to-indigo-500 transition-all">
@@ -412,7 +546,7 @@
                     Sistem Informasi <span class="bg-gradient-to-r from-blue-400 via-indigo-400 to-purple-400 bg-clip-text text-transparent">Peminjaman Aset</span> Sekolah
                 </h1>
 
-                <p class="text-lg text-indigo-100/70 leading-relaxed max-w-xl" style="animation: fadeInSlow 5s ease-in-out forwards; opacity: 0;">
+                <p class="hero-desc-type text-lg text-indigo-100/70 leading-relaxed max-w-xl">
                     Platform digital modern untuk mengelola inventaris sekolah, memantau ketersediaan alat praktik secara real-time, dan memproses peminjaman aset dengan cepat, transparan, dan terdata.
                 </p>
 
@@ -534,43 +668,46 @@
                 </a>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-                @forelse($categories as $category)
-                    @php
-                        $imageName = match(strtolower($category->name)) {
-                            'laptop' => 'laptop_transparent.png',
-                            'wireless' => 'wireless_transparent.png',
-                            'router' => 'router_transparent.png',
-                            'switch' => 'switch_transparent.png',
-                            'kabel lan' => 'kabel_lan_transparent.png',
-                            'lan tester' => 'tester_transparent.png',
-                            'keyboard' => 'keyboard_transparent.png',
-                            default => null
-                        };
-                    @endphp
-                    <div class="group category-card p-6 rounded-[34px] bg-gradient-to-br from-blue-900/50 via-indigo-900/40 to-purple-900/55 border border-indigo-400/20 hover:border-purple-300/60 hover:shadow-2xl hover:shadow-indigo-600/30 transition-all duration-500 reveal flex flex-col items-center text-center" style="transition-delay: {{ ($loop->index % 4) * 100 }}ms">
-                        @if($imageName)
-                            <div class="relative w-full h-28 mb-4 flex items-center justify-center overflow-hidden">
-                                <div class="absolute inset-0 bg-gradient-to-b from-blue-500/10 to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                                <img src="{{ asset('images/inventory/' . $imageName) }}" 
-                                     alt="{{ $category->name }}" 
-                                     class="max-w-[160px] w-full h-full object-contain transform group-hover:scale-105 group-hover:-rotate-2 transition-transform duration-500 drop-shadow-[0_8px_16px_rgba(99,102,241,0.25)]">
-                            </div>
-                        @else
-                            <div class="w-16 h-16 rounded-2xl bg-indigo-900/40 border border-indigo-400/20 flex items-center justify-center mb-4 text-xl group-hover:scale-105 transition-transform duration-500">
-                                📦
-                            </div>
-                        @endif
-                        <h3 class="category-title font-black text-lg text-white group-hover:text-purple-300 transition-colors">{{ $category->name }}</h3>
-                        <p class="category-count text-[11px] font-bold text-indigo-200/60 uppercase tracking-widest mt-2">
-                            {{ $category->assets_count ?? $category->assets()->count() }} Jenis Aset
-                        </p>
-                    </div>
-                @empty
-                    <div class="col-span-full p-10 rounded-[34px] empty-category-card bg-indigo-950/30 border border-indigo-400/15 text-center text-indigo-200/50">
-                        Belum ada kategori aset yang tersedia.
-                    </div>
-                @endforelse
+            <div x-data="{
+                active: {{ intdiv($categories->count(), 2) }},
+                setActive(index) {
+                    this.active = index;
+                }
+            }" class="coverflow-container">
+                <div class="coverflow-track">
+                    @foreach($categories as $index => $category)
+                        @php
+                            $imageName = match(strtolower($category->name)) {
+                                'laptop' => 'laptop_transparent.png',
+                                'wireless' => 'wireless_transparent.png',
+                                'router' => 'router_transparent.png',
+                                'switch' => 'switch_transparent.png',
+                                'kabel lan' => 'kabel_lan_transparent.png',
+                                'lan tester' => 'tester_transparent.png',
+                                'keyboard' => 'keyboard_transparent.png',
+                                default => null
+                            };
+                        @endphp
+                        <div @click="setActive({{ $index }})"
+                             class="coverflow-card"
+                             :style="`transform: translate(-50%, -50%) translateX(calc(${ {{ $index }} - active } * var(--coverflow-gap))) translateZ(${({{ $index }} === active) ? 60 : -Math.abs({{ $index }} - active) * 40}px) rotateY(${({{ $index }} === active) ? 0 : (({{ $index }} - active) > 0 ? -28 : 28)}deg) scale(${({{ $index }} === active) ? 1.15 : Math.max(0.78, 1 - Math.abs({{ $index }} - active) * 0.1)}); opacity: ${({{ $index }} === active) ? 1 : Math.max(0.3, 1 - Math.abs({{ $index }} - active) * 0.28)}; z-index: ${100 - Math.abs({{ $index }} - active)};`">
+                            
+                            @if($imageName)
+                                <div class="relative w-full h-28 mb-3 flex items-center justify-center">
+                                    <img src="{{ asset('images/inventory/' . $imageName) }}" 
+                                         alt="{{ $category->name }}" 
+                                         class="max-w-[110px] w-full h-full object-contain transition-transform duration-500">
+                                </div>
+                            @else
+                                <div class="w-16 h-16 rounded-xl bg-gray-100 flex items-center justify-center mb-3 text-2xl">📦</div>
+                            @endif
+                            <h3 class="font-bold text-[11px] text-gray-800">{{ $category->name }}</h3>
+                            <p class="text-[9px] font-bold text-gray-500 uppercase tracking-widest mt-1">
+                                {{ $category->assets_count ?? $category->assets()->count() }} Aset
+                            </p>
+                        </div>
+                    @endforeach
+                </div>
             </div>
         </div>
     </section>

@@ -9,7 +9,7 @@
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:300,400,500,600,700,800&display=swap" rel="stylesheet" />
+        <link href="https://fonts.bunny.net/css?family=manrope:400,500,600,700,800&display=swap" rel="stylesheet" />
 
         <!-- Scripts -->
         <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js"></script>
@@ -86,13 +86,26 @@
                     : (document.documentElement.classList.contains('light') ? 'light' : 'dark');
 
                 document.querySelectorAll('.theme-toggle-icon').forEach(el => {
-                    el.textContent = current === 'light' ? '☀️' : '🌙';
+                    const isLight = current === 'light';
+                    el.innerHTML = isLight
+                        ? `<svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>`
+                        : `<svg class="w-4 h-4 text-indigo-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
                 });
 
                 document.querySelectorAll('.theme-toggle').forEach(el => {
-                    el.setAttribute('title', current === 'light' ? 'Ubah ke Mode Gelap' : 'Ubah ke Mode Terang');
+                    const isLight = current === 'light';
+                    el.setAttribute('title', isLight ? 'Ubah ke Mode Gelap' : 'Ubah ke Mode Terang');
                     el.setAttribute('aria-label', el.getAttribute('title'));
-                    el.setAttribute('aria-pressed', current === 'light' ? 'true' : 'false');
+                    el.setAttribute('aria-pressed', isLight ? 'true' : 'false');
+                    
+                    // Update styling based on current state
+                    if (isLight) {
+                        el.classList.remove('bg-slate-900', 'border-slate-800', 'text-slate-400', 'hover:text-white', 'hover:border-violet-500/40');
+                        el.classList.add('bg-[#eef2ff]', 'border-[#c7d2fe]', 'text-indigo-600', 'hover:text-indigo-700', 'hover:bg-[#e0e7ff]');
+                    } else {
+                        el.classList.remove('bg-[#eef2ff]', 'border-[#c7d2fe]', 'text-indigo-600', 'hover:text-indigo-700', 'hover:bg-[#e0e7ff]');
+                        el.classList.add('bg-slate-900', 'border-slate-800', 'text-slate-400', 'hover:text-white', 'hover:border-violet-500/40');
+                    }
                 });
             }
             if (! TELAS_FORCE_DARK && localStorage.getItem('telas_theme') === 'light') {
@@ -111,10 +124,12 @@
         <style>
             [x-cloak] { display: none !important; }
             body { 
-                font-family: 'Plus Jakarta Sans', sans-serif; 
+                font-family: 'Manrope', sans-serif; 
                 -webkit-font-smoothing: antialiased;
                 -moz-osx-font-smoothing: grayscale;
                 font-size: 0.925rem; /* Ukuran dasar sedikit lebih proporsional & elegan */
+                line-height: 1.65;
+                letter-spacing: -0.005em;
             }
             ::-webkit-scrollbar { width: 6px; }
             ::-webkit-scrollbar-track { background: #0f172a; }
@@ -190,9 +205,14 @@
                     <!-- User Actions -->
                     <div class="flex items-center gap-2.5">
                         <button type="button" onclick="toggleTheme()"
-                            class="theme-toggle p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:border-violet-500/40 shadow-xl transition-all"
+                            class="theme-toggle p-2.5 rounded-2xl bg-[#eef2ff] border border-[#c7d2fe] text-indigo-600 hover:text-indigo-700 hover:bg-[#e0e7ff] shadow-md shadow-indigo-500/10 transition-all"
                             title="Ubah ke Mode Terang" aria-label="Ubah ke Mode Terang" aria-pressed="false">
-                            <span class="theme-toggle-icon text-xs leading-none">🌙</span>
+                            <span class="theme-toggle-icon inline-flex items-center justify-center">
+                                <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                    <circle cx="12" cy="12" r="4"/>
+                                    <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/>
+                                </svg>
+                            </span>
                         </button>
 
                         <!-- Notification Bell -->
