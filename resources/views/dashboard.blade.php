@@ -110,18 +110,18 @@
         </div>
 
         @if($isManager && isset($categoryStats))
-            <div class="bg-slate-900 rounded-3xl border border-slate-800 p-8 shadow-xl">
-                <h3 class="text-lg font-black text-white mb-6">Statistik Kategori Peralatan</h3>
+            <div class="bg-slate-900 rounded-3xl border border-slate-800 p-4 sm:p-8 shadow-xl">
+                <h3 class="text-base sm:text-lg font-black text-white mb-3 sm:mb-6">Statistik Kategori Peralatan</h3>
                 @php $totalUnits = $totalStock ?? 1; @endphp
-                <p class="text-sm text-slate-400 mb-4">{{ round((($availableStock ?? 0) / max(1, $totalUnits)) * 100) }}% unit siap dipinjam</p>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <p class="text-xs sm:text-sm text-slate-400 mb-2 sm:mb-4">{{ round((($availableStock ?? 0) / max(1, $totalUnits)) * 100) }}% unit siap dipinjam</p>
+                <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-4">
                     @foreach($categoryStats as $cat)
-                        <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800">
-                            <div class="flex justify-between items-center mb-2">
-                                <span class="text-xs font-bold text-slate-300">{{ $cat->name }}</span>
-                                <span class="text-[10px] font-black text-violet-300" x-data="countUp({{ $cat->assets_count }})" x-text="value + ' item'">0 item</span>
+                        <div class="p-2 sm:p-4 rounded-xl sm:rounded-2xl bg-slate-950 border border-slate-800">
+                            <div class="flex justify-between items-center mb-1 sm:mb-2">
+                                <span class="text-[10px] sm:text-xs font-bold text-slate-300 truncate">{{ $cat->name }}</span>
+                                <span class="text-[9px] sm:text-[10px] font-black text-violet-300" x-data="countUp({{ $cat->assets_count }})" x-text="value + ' item'">0 item</span>
                             </div>
-                            <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                            <div class="w-full bg-slate-800 h-1 sm:h-1.5 rounded-full overflow-hidden">
                                 <div class="bg-violet-600 h-full rounded-full transition-all duration-1000 ease-out" x-data="{ width: 0 }" x-init="setTimeout(() => width = '{{ min(100, $cat->assets_count * 10) }}%', 100)" :style="'width: ' + width"></div>
                             </div>
                         </div>

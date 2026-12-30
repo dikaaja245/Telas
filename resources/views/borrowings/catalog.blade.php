@@ -198,7 +198,7 @@
                         <!-- Daftar Aset -->
                         <div class="grid transition-all duration-300 ease-out" :class="open ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'">
                         <div class="overflow-hidden">
-                        <div :class="open ? 'border-t border-slate-800' : ''" class="p-5 pt-0 bg-slate-950/40 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div :class="open ? 'border-t border-slate-800' : ''" class="p-5 pt-0 bg-slate-950/40 grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-4">
                             @foreach($category->assets as $asset)
                                 @php $outOfStock = $asset->available_stock <= 0; @endphp
                                 <div id="asset-{{ $asset->id }}" class="catalog-asset-card scroll-mt-24 bg-slate-900 border rounded-lg p-4 flex flex-col justify-between transition-all duration-300 group {{ $outOfStock ? 'border-slate-800/60 opacity-70' : 'border-slate-800 hover:border-violet-500/40 hover:shadow-xl hover:shadow-violet-500/5 hover:-translate-y-1' }}" style="--card-delay: {{ min($loop->index, 9) * 50 }}ms">
@@ -358,4 +358,13 @@
         </div>
     </div>
 
+<style>
+@media (max-width: 639px) {
+    .catalog-asset-card { padding: 0.6rem; }
+    .catalog-asset-card h5 { font-size: 0.7rem; }
+    .catalog-asset-card .text-\[10px\] { font-size: 0.6rem; }
+    .catalog-asset-card .text-\[11px\] { font-size: 0.65rem; }
+    .catalog-asset-card .text-\[9px\] { font-size: 0.55rem; }
+}
+</style>
 </x-app-layout>
