@@ -44,6 +44,8 @@ Route::middleware('auth')->group(function () {
 
     // Pemeliharaan Aset (Maintenance Logs)
     Route::get('/admin/maintenance', [MaintenanceLogController::class, 'index'])->name('admin.maintenance.index');
+    Route::get('/admin/maintenance/export', [MaintenanceLogController::class, 'exportCsv'])->name('admin.maintenance.export');
+    Route::get('/admin/maintenance/print', [MaintenanceLogController::class, 'print'])->name('admin.maintenance.print');
     Route::get('/admin/maintenance/create', [MaintenanceLogController::class, 'create'])->name('admin.maintenance.create');
     Route::post('/admin/maintenance', [MaintenanceLogController::class, 'store'])->name('admin.maintenance.store');
     Route::patch('/admin/maintenance/{log}/resolve', [MaintenanceLogController::class, 'resolve'])->name('admin.maintenance.resolve');

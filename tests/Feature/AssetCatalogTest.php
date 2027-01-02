@@ -127,6 +127,21 @@ class AssetCatalogTest extends TestCase
         $response->assertJsonPath('suggestions.0.url', route('borrowings.catalog', ['search' => 'Lenovo Idea Slim 3']).'#asset-'.$response->json('suggestions.0.id'));
     }
 
+    public function test_catalog_suggestions_match_brand_name(): void
+    {
+        $this->createLaptop('Lenovo Idea Slim 3', 'AST-001', total: 10, available: 10);
+        $this->createLaptop('HP 14-b009AU', 'AST-004', total: 2, available: 2);
+
+        Asset::where('asset_code', 'AST-004')->update(['brand' => 'Hewlett-Packard']);
+
+        $response = $this->getJson(route('borrowings.catalog.suggestions', ['search' => 'hewlett']));
+
+        $response->assertOk();
+        $response->assertJsonCount(1, 'suggestions');
+        $response->assertJsonPath('suggestions.0.name', 'HP 14-b009AU');
+        $response->assertJsonPath('suggestions.0.brand', 'Hewlett-Packard');
+    }
+
     public function test_catalog_suggestions_are_case_insensitive_and_updated_per_query(): void
     {
         $this->createLaptop('Lenovo Idea Slim 3', 'AST-001', total: 10, available: 10);

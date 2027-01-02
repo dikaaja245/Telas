@@ -46,4 +46,26 @@ class DashboardTest extends TestCase
         $response->assertSee('Total Peminjaman Saya');
         $response->assertSee('Peminjaman Terlambat');
     }
+
+    public function test_admin_dashboard_supports_period_filter(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+
+        $response = $this->actingAs($admin)->get(route('dashboard'));
+
+        $response->assertOk();
+        $response->assertSee('Filter Waktu');
+        $response->assertSee('Hari Ini');
+        $response->assertSee('Minggu Ini');
+        $response->assertSee('Bulan Ini');
+        $response->assertSee('Semua Waktu');
+
+        $filtered = $this->actingAs($admin)->get(route('dashboard', ['period' => 'today']));
+        $filtered->assertOk();
+        $filtered->assertSee('Menampilkan aktivitas peminjaman sejak');
+
+        $fallback = $this->actingAs($admin)->get(route('dashboard', ['period' => 'invalid']));
+        $fallback->assertOk();
+        $fallback->assertSee('Menampilkan ringkasan seluruh periode peminjaman');
+    }
 }

@@ -157,17 +157,10 @@
                         sessionStorage.setItem('assetsSlide', index);
                     }
                 }" class="space-y-6">
-                <!-- Filter kategori & pencarian -->
+                <!-- Filter kategori -->
                 <div class="bg-slate-900 rounded-3xl border border-slate-800 p-5 sm:p-6 space-y-4" data-reveal>
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <h3 class="text-lg font-black text-white">Data Aset per Kategori</h3>
-                        <div class="relative w-full sm:w-72">
-                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-                            </span>
-                            <input type="text" x-model="searchQuery" placeholder="Cari kode, merk, seri, lokasi..." class="w-full bg-slate-950 border border-slate-700 rounded-xl pl-11 pr-9 py-2.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition">
-                            <button type="button" x-show="searchQuery !== ''" @click="searchQuery = ''" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-white text-xs">✕</button>
-                        </div>
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-lg font-black text-white min-w-0">Data Aset per Kategori</h3>
                     </div>
 
                     <!-- Tab kategori -->

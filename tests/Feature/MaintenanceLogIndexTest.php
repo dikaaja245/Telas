@@ -41,6 +41,31 @@ class MaintenanceLogIndexTest extends TestCase
         ]);
     }
 
+    public function test_export_csv_streams_maintenance_logs(): void
+    {
+        $user = User::factory()->create();
+        $log = $this->createLogWithoutAsset();
+
+        $response = $this->actingAs($user)->get(route('admin.maintenance.export'));
+
+        $response->assertOk();
+        $response->assertHeader('Content-Type', 'text/csv; charset=UTF-8');
+        $this->assertStringContainsString($log->issue_description, $response->streamedContent());
+    }
+
+    public function test_print_page_renders_maintenance_logs(): void
+    {
+        $user = User::factory()->create();
+        $log = $this->createLogWithoutAsset();
+
+        $response = $this->actingAs($user)->get(route('admin.maintenance.print'));
+
+        $response->assertOk();
+        $response->assertSee('Laporan Log Pemeliharaan Aset');
+        $response->assertSee($log->issue_description);
+        $response->assertSee('Aset tidak ditemukan');
+    }
+
     private function createLogWithoutAsset(): MaintenanceLog
     {
         Schema::disableForeignKeyConstraints();

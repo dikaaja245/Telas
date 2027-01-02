@@ -52,14 +52,22 @@ Alpine.data('catalogSearch', (config = {}) => ({
     activeIndex: -1,
     requestId: 0,
     debounceTimer: null,
+    abortController: null,
+    suggestionCache: new Map(),
 
     onInput(value) {
         this.query = value ?? '';
         const term = this.query.trim();
+        const cacheKey = term.toLowerCase();
 
         window.clearTimeout(this.debounceTimer);
         this.activeIndex = -1;
         this.requestId += 1;
+
+        if (this.abortController) {
+            this.abortController.abort();
+            this.abortController = null;
+        }
 
         if (term === '') {
             this.suggestions = [];
@@ -70,22 +78,43 @@ Alpine.data('catalogSearch', (config = {}) => ({
             return;
         }
 
+        const cached = this.suggestionCache.get(cacheKey);
+        if (cached) {
+            this.suggestions = cached;
+            this.resultsTerm = term;
+            this.searched = true;
+            this.loading = false;
+            this.open = true;
+
+            return;
+        }
+
         this.suggestions = [];
         this.loading = true;
         this.searched = false;
         this.open = true;
 
         const token = this.requestId;
-        this.debounceTimer = window.setTimeout(() => this.fetchSuggestions(term, token), 160);
+        this.debounceTimer = window.setTimeout(() => this.fetchSuggestions(term, token), 90);
     },
 
     async fetchSuggestions(term, token) {
+        const cacheKey = term.toLowerCase();
+
+        if (this.abortController) {
+            this.abortController.abort();
+        }
+
+        const controller = new AbortController();
+        this.abortController = controller;
+
         try {
             const response = await window.fetch(`${this.endpoint}?search=${encodeURIComponent(term)}`, {
                 headers: {
                     Accept: 'application/json',
                     'X-Requested-With': 'XMLHttpRequest',
                 },
+                signal: controller.signal,
             });
 
             if (!response.ok) {
@@ -98,12 +127,20 @@ Alpine.data('catalogSearch', (config = {}) => ({
                 return;
             }
 
-            this.suggestions = Array.isArray(data.suggestions) ? data.suggestions : [];
+            const suggestions = Array.isArray(data.suggestions) ? data.suggestions : [];
+            this.suggestionCache.set(cacheKey, suggestions);
+
+            if (this.suggestionCache.size > 50) {
+                const oldestKey = this.suggestionCache.keys().next().value;
+                this.suggestionCache.delete(oldestKey);
+            }
+
+            this.suggestions = suggestions;
             this.resultsTerm = term;
             this.searched = true;
             this.open = true;
         } catch (error) {
-            if (token !== this.requestId) {
+            if (error?.name === 'AbortError' || token !== this.requestId) {
                 return;
             }
 

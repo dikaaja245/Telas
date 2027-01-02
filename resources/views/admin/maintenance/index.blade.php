@@ -17,10 +17,20 @@
         <div class="bg-slate-900 rounded-3xl shadow-xl border border-slate-800 overflow-hidden">
             <div class="p-8 border-b border-slate-800 bg-slate-950/40 flex flex-col md:flex-row justify-between items-center gap-4">
                 <h3 class="text-lg font-black text-white">Daftar Log Pemeliharaan</h3>
-                <a href="{{ route('admin.maintenance.create') }}" class="bg-gradient-to-r from-blue-500 to-violet-600 hover:from-blue-400 hover:to-violet-500 text-white font-black px-6 py-3 rounded-2xl shadow-xl shadow-violet-600/25 transition-all text-xs flex items-center space-x-2 uppercase tracking-widest">
-                    <span>+</span>
-                    <span>CATAT KERUSAKAN BARU</span>
-                </a>
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <a href="{{ route('admin.maintenance.export') }}" class="bg-emerald-600 hover:bg-emerald-500 text-white font-black px-4 py-3 rounded-2xl shadow-lg shadow-emerald-600/20 transition-all text-[11px] flex items-center space-x-2 uppercase tracking-widest">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                        <span>Export Excel</span>
+                    </a>
+                    <a href="{{ route('admin.maintenance.print') }}" target="_blank" rel="noopener" class="bg-slate-800 border border-slate-700 hover:bg-slate-700 text-slate-200 font-black px-4 py-3 rounded-2xl transition-all text-[11px] flex items-center space-x-2 uppercase tracking-widest">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                        <span>Cetak / PDF</span>
+                    </a>
+                    <a href="{{ route('admin.maintenance.create') }}" class="bg-gradient-to-r from-blue-500 to-violet-600 hover:from-blue-400 hover:to-violet-500 text-white font-black px-6 py-3 rounded-2xl shadow-xl shadow-violet-600/25 transition-all text-xs flex items-center space-x-2 uppercase tracking-widest">
+                        <span>+</span>
+                        <span>CATAT KERUSAKAN BARU</span>
+                    </a>
+                </div>
             </div>
 
             <div class="overflow-x-auto">

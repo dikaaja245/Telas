@@ -59,4 +59,49 @@ class MaintenanceLogController extends Controller
 
         return back()->with('success', 'Pemeliharaan selesai. Kondisi aset kembali Baik.');
     }
+
+    public function exportCsv()
+    {
+        $logs = MaintenanceLog::with(['asset', 'borrowing'])->latest()->get();
+
+        $filename = 'log_pemeliharaan_telas_'.date('Y-m-d').'.csv';
+
+        $headers = [
+            'Content-Type' => 'text/csv; charset=UTF-8',
+            'Content-Disposition' => "attachment; filename=\"$filename\"",
+            'Pragma' => 'no-cache',
+            'Cache-Control' => 'must-revalidate, post-check=0, pre-check=0',
+            'Expires' => '0',
+        ];
+
+        $callback = function () use ($logs) {
+            $file = fopen('php://output', 'w');
+            fwrite($file, "\xEF\xBB\xBF");
+            fputcsv($file, ['No', 'Kode Aset', 'Nama Aset', 'Deskripsi Kerusakan', 'Tindakan Perbaikan', 'Status', 'Tanggal Lapor', 'Tanggal Selesai']);
+
+            foreach ($logs as $index => $log) {
+                fputcsv($file, [
+                    $index + 1,
+                    $log->asset->asset_code ?? '-',
+                    $log->asset?->display_name ?? 'Aset tidak ditemukan',
+                    $log->issue_description,
+                    $log->repair_action ?? '-',
+                    strtoupper($log->status),
+                    $log->created_at?->format('Y-m-d') ?? '-',
+                    $log->resolved_at?->format('Y-m-d') ?? '-',
+                ]);
+            }
+
+            fclose($file);
+        };
+
+        return response()->stream($callback, 200, $headers);
+    }
+
+    public function print()
+    {
+        $logs = MaintenanceLog::with(['asset', 'borrowing'])->latest()->get();
+
+        return view('admin.maintenance.print', compact('logs'));
+    }
 }

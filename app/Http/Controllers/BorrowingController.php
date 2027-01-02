@@ -17,10 +17,17 @@ class BorrowingController extends Controller
     public function catalog(Request $request)
     {
         $search = trim((string) $request->query('search', ''));
+        $selectedCategoryId = $request->query('category');
+
+        $filterCategories = Category::withCount('assets')->orderBy('name')->get();
 
         $categories = Category::with(['assets' => function ($q) {
             $q->orderByDesc('available_stock')->orderBy('name');
         }])->get();
+
+        if ($selectedCategoryId !== null && $selectedCategoryId !== '') {
+            $categories = $categories->filter(fn (Category $category) => (string) $category->id === (string) $selectedCategoryId)->values();
+        }
 
         if ($search !== '') {
             $needle = mb_strtolower($search);
@@ -47,7 +54,7 @@ class BorrowingController extends Controller
             ->filter(fn (Category $category) => $category->assets->isNotEmpty())
             ->values();
 
-        return view('borrowings.catalog', compact('categories', 'search'));
+        return view('borrowings.catalog', compact('categories', 'search', 'filterCategories', 'selectedCategoryId'));
     }
 
     public function catalogSuggestions(Request $request)
@@ -59,10 +66,16 @@ class BorrowingController extends Controller
         }
 
         $needle = mb_strtolower($search);
+        $like = '%'.$needle.'%';
 
         $suggestions = Asset::query()
             ->with('category:id,name')
-            ->whereRaw('LOWER(name) LIKE ?', ['%'.$needle.'%'])
+            ->where(function ($query) use ($like) {
+                $query->whereRaw('LOWER(name) LIKE ?', [$like])
+                    ->orWhereRaw("LOWER(COALESCE(brand, '')) LIKE ?", [$like])
+                    ->orWhereRaw('LOWER(asset_code) LIKE ?', [$like]);
+            })
+            ->orderByRaw("CASE WHEN LOWER(name) LIKE ? THEN 0 WHEN LOWER(COALESCE(brand, '')) LIKE ? THEN 1 ELSE 2 END", [$like, $like])
             ->orderByDesc('available_stock')
             ->orderBy('name')
             ->limit(8)

@@ -11,15 +11,9 @@ $icon = $matches[0] ?? '';
 $label = trim(strip_tags(str_replace($icon, '', $slotHtml)));
 @endphp
 
-<a {{ $attributes->merge(['class' => $classes]) }} x-data="{ tip: false }"
-    @click="if (window.innerWidth < 768) { sidebarOpen = false; }"
-    @mouseenter="tip = true" @mouseleave="tip = false">
+<a {{ $attributes->merge(['class' => $classes]) }}
+    @click="if (window.innerWidth < 768) { sidebarOpen = false; }">
     <span class="flex-shrink-0 flex items-center justify-center">{!! $icon !!}</span>
 
-    <span x-show="sidebarOpen" x-transition.opacity.duration.200ms class="ml-3 truncate">{{ $label }}</span>
-
-    <span x-show="!sidebarOpen && tip" x-cloak x-transition.opacity.duration.150ms
-        class="absolute left-full top-1/2 -translate-y-1/2 ml-3 z-[70] whitespace-nowrap rounded-xl bg-slate-800 border border-slate-700 px-3 py-2 text-[11px] font-bold text-white shadow-xl pointer-events-none">
-        {{ $label }}
-    </span>
+    <span x-show="sidebarOpen" x-cloak x-transition.opacity.duration.200ms class="ml-3 truncate">{{ $label }}</span>
 </a>

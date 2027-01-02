@@ -7,7 +7,17 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#567C8D">
+    <link rel="manifest" href="{{ asset('manifest.json') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/icons/icon-192.png') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js').catch(() => {});
+            });
+        }
+    </script>
     <script>
         function setThemeIcon(theme) {
             const icon = document.getElementById('theme-icon');
@@ -98,116 +108,144 @@
         html.light .bg-blue-600.text-white { color: #ffffff !important; }
         html.light .hero-illustration {
             mix-blend-mode: normal !important;
-            filter: drop-shadow(0 10px 25px rgba(37, 99, 235, 0.15)) !important;
+            filter: drop-shadow(0 10px 25px rgba(0, 130, 166, 0.15)) !important;
             mask-image: none !important;
             -webkit-mask-image: none !important;
         }
+        /* Selaraskan ilustrasi hero light dengan latar krem-hijau (tetap terlihat jelas) */
+        html.light .hero-illustration.hero-light {
+            mix-blend-mode: multiply !important;
+            filter: hue-rotate(185deg) saturate(0.9) brightness(1.05) contrast(1.05) drop-shadow(0 10px 25px rgba(47, 65, 86, 0.15)) !important;
+            box-shadow: none !important;
+        }
         .hero-light { display: none; }
         html.light .hero-light { display: block; }
+        .bg-clip-text {
+            -webkit-background-clip: initial !important;
+            background-clip: initial !important;
+            -webkit-text-fill-color: #567C8D !important;
+            color: #567C8D !important;
+            background-image: none !important;
+            background-color: transparent !important;
+        }
         html.light .bg-clip-text {
-            -webkit-background-clip: text !important;
-            background-clip: text !important;
-            -webkit-text-fill-color: transparent !important;
-            background-image: linear-gradient(to right, #2563eb, #4f46e5, #7c3aed) !important;
+            -webkit-background-clip: initial !important;
+            background-clip: initial !important;
+            -webkit-text-fill-color: #2F4156 !important;
+            color: #2F4156 !important;
+            background-image: none !important;
+            background-color: transparent !important;
         }
         html.light .hero-dark { display: none; }
 
-        /* Light mode: soft blue-purple gradient backgrounds for all sections */
-        html.light nav { background-color: rgba(255, 255, 255, 0.95) !important; border-color: #e2e8f0 !important; }
-        html.light section {
-            background-color: #eef4ff !important;
-            background-image: linear-gradient(180deg, #dbeafe 0%, #e0e7ff 50%, #ede9fe 100%) !important;
+        /* Light mode: selaraskan badge & tombol sekunder dengan palet */
+        html.light #home .bg-indigo-500\/10 {
+            background-color: #C8D9E6 !important;
+            border-color: #567C8D !important;
         }
-        html.light #home {
-            background-color: #dbeafe !important;
-            background-image: radial-gradient(ellipse at 25% 30%, rgba(191, 219, 254, 0.7) 0%, transparent 55%),
-                             radial-gradient(ellipse at 75% 70%, rgba(221, 214, 254, 0.7) 0%, transparent 55%),
-                             linear-gradient(180deg, #dbeafe 0%, #e0e7ff 100%) !important;
+        html.light #home .bg-indigo-500\/10 .text-indigo-300 { color: #2F4156 !important; }
+        html.light #home .bg-indigo-500\/10 .bg-blue-400 { background-color: #2F4156 !important; }
+        html.light .bg-indigo-950\/50 {
+            background-color: #C8D9E6 !important;
+            border-color: #567C8D !important;
+            color: #2F4156 !important;
         }
-        html.light footer {
-            background-color: #e0e7ff !important;
-            background-image: linear-gradient(180deg, #ede9fe 0%, #e0e7ff 100%) !important;
-            border-color: #e2e8f0 !important;
+        html.light .bg-indigo-950\/50:hover,
+        html.light .hover\:bg-indigo-900\/50:hover {
+            background-color: #567C8D !important;
+            color: #ffffff !important;
+        }
+        html.light .bg-indigo-950\/60 {
+            background-color: #C8D9E6 !important;
+            border-color: #567C8D !important;
+            color: #2F4156 !important;
         }
 
-        /* Light mode: readable dark text everywhere */
+        /* Light mode: updated to new Palette (#F5EFEB, #C8D9E6, #567C8D, #2F4156) */
+        html.light nav { background-color: #F5EFEB !important; border-color: #C8D9E6 !important; }
+        html.light section {
+            background-color: #F5EFEB !important;
+            background-image: none !important;
+        }
+        html.light #home {
+            background-color: #F5EFEB !important;
+            background-image: none !important;
+        }
+        html.light footer {
+            background-color: #C8D9E6 !important;
+            background-image: none !important;
+            border-color: #567C8D !important;
+        }
+
+        /* Light mode: readable dark text using primary color */
         html.light h1, html.light h2, html.light h3, html.light h4,
         html.light p, html.light span, html.light li, html.light a, html.light button {
-            color: #1e1b4b !important;
+            color: #2F4156 !important;
         }
 
         /* Light mode: make step button active state clearly visible */
         html.light .feature-step-card {
-            background-color: #ffffff !important;
+            background-color: #F5EFEB !important;
             background-image: none !important;
-            border-color: #e5e7eb !important;
-            color: #1e1b4b !important;
-            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.08) !important;
+            border-color: #567C8D !important;
+            color: #2F4156 !important;
+            box-shadow: 0 4px 12px rgba(0, 130, 166, 0.08) !important;
         }
         html.light .feature-step-card:hover {
-            border-color: #c4b5fd !important;
-            box-shadow: 0 8px 24px rgba(79, 70, 229, 0.14) !important;
+            border-color: #2F4156 !important;
+            box-shadow: 0 8px 24px rgba(0, 130, 166, 0.14) !important;
         }
         /* When Alpine sets active class via :class, the Tailwind gradient classes get overridden */
         html.light .feature-step-card[style*=""] {
             /* no-op, kept for specificity */
         }
-        html.light .feature-step-card span.font-semibold { color: #1e1b4b !important; }
+        html.light .feature-step-card span.font-semibold { color: #2F4156 !important; }
         html.light .feature-step-card .text-blue-400,
         html.light .feature-step-card .text-indigo-400,
-        html.light .feature-step-card .text-purple-400 { color: #4f46e5 !important; }
-        /* Light mode: langkah aktif disamakan dengan tampilan mode gelap */
+        html.light .feature-step-card .text-purple-400 { color: #567C8D !important; }
+        /* Light mode: langkah aktif menggunakan warna terang bersih */
         html.light .feature-step-card.step-active {
-            background-color: #1e1b4b !important;
-            background-image: linear-gradient(to right, #1e3a8a, #312e81, #4c1d95) !important;
-            border-color: rgba(96, 165, 250, 0.6) !important;
-            box-shadow: 0 12px 28px rgba(30, 27, 75, 0.32), 0 0 0 1px rgba(129, 140, 248, 0.45) !important;
+            background-color: #ffffff !important;
+            background-image: none !important;
+            border-color: #2F4156 !important;
+            box-shadow: 0 12px 28px rgba(47, 65, 86, 0.15), 0 0 0 2px rgba(47, 65, 86, 0.25) !important;
         }
-        html.light .feature-step-card.step-active[data-step="1"] {
-            background-image: linear-gradient(to right, #1e3a8a, #1e1b4b, #4c1d95) !important;
-            border-color: rgba(96, 165, 250, 0.6) !important;
-        }
-        html.light .feature-step-card.step-active[data-step="2"] {
-            background-image: linear-gradient(to right, #312e81, #4c1d95, #1e3a8a) !important;
-            border-color: rgba(129, 140, 248, 0.6) !important;
-        }
-        html.light .feature-step-card.step-active[data-step="3"] {
-            background-image: linear-gradient(to right, #581c87, #312e81, #1e3a8a) !important;
-            border-color: rgba(192, 132, 252, 0.6) !important;
-        }
+        html.light .feature-step-card.step-active[data-step="1"],
+        html.light .feature-step-card.step-active[data-step="2"],
+        html.light .feature-step-card.step-active[data-step="3"],
         html.light .feature-step-card.step-active[data-step="4"] {
-            background-image: linear-gradient(to right, #1e3a8a, #581c87, #312e81) !important;
-            border-color: rgba(96, 165, 250, 0.6) !important;
+            background-image: none !important;
+            background-color: #ffffff !important;
         }
         html.light .feature-step-card.step-active:hover {
-            box-shadow: 0 16px 34px rgba(30, 27, 75, 0.38), 0 0 0 1px rgba(165, 180, 252, 0.55) !important;
+            box-shadow: 0 16px 34px rgba(47, 65, 86, 0.22), 0 0 0 2px rgba(47, 65, 86, 0.35) !important;
         }
-        html.light .feature-step-card.step-active span.font-semibold { color: #ffffff !important; }
-        html.light .feature-step-card.step-active span.text-xl { color: #e0e7ff !important; }
+        html.light .feature-step-card.step-active span.font-semibold { color: #2F4156 !important; }
+        html.light .feature-step-card.step-active span.text-xl { color: #2F4156 !important; }
         html.light .feature-step-card.step-active[data-step="1"] span.text-xl,
-        html.light .feature-step-card.step-active[data-step="4"] span.text-xl { color: #93c5fd !important; }
-        html.light .feature-step-card.step-active[data-step="2"] span.text-xl { color: #a5b4fc !important; }
-        html.light .feature-step-card.step-active[data-step="3"] span.text-xl { color: #d8b4fe !important; }
+        html.light .feature-step-card.step-active[data-step="4"] span.text-xl { color: #2F4156 !important; }
+        html.light .feature-step-card.step-active[data-step="2"] span.text-xl { color: #2F4156 !important; }
+        html.light .feature-step-card.step-active[data-step="3"] span.text-xl { color: #2F4156 !important; }
         html.light .panel-detail-steps {
             background-color: #ffffff !important;
             background-image: none !important;
             border-color: #e5e7eb !important;
             box-shadow: 0 14px 34px rgba(79, 70, 229, 0.10) !important;
         }
-        html.light .panel-detail-steps h3 { color: #312e81 !important; }
+        html.light .panel-detail-steps h3 { color: #2F4156 !important; }
         html.light .panel-detail-steps p { color: #475569 !important; }
         html.light .panel-detail-steps .text-blue-400,
         html.light .panel-detail-steps .text-indigo-400,
-        html.light .panel-detail-steps .text-purple-400 { color: #4f46e5 !important; }
-        html.light .text-white { color: #1e1b4b !important; }
+        html.light .panel-detail-steps .text-purple-400 { color: #567C8D !important; }
+        html.light .text-white { color: #2F4156 !important; }
         html.light .text-slate-100, html.light .text-slate-300,
-        html.light .text-indigo-100, html.light .text-indigo-200 { color: #334155 !important; }
-        html.light .text-indigo-300, html.light .text-indigo-400 { color: #4f46e5 !important; }
-        html.light .text-purple-300, html.light .text-purple-400 { color: #7e22ce !important; }
-        html.light .text-blue-300, html.light .text-blue-400 { color: #2563eb !important; }
+        html.light .text-indigo-100, html.light .text-indigo-200 { color: #2F4156 !important; }
+        html.light .text-indigo-300, html.light .text-indigo-400 { color: #567C8D !important; }
+        html.light .text-purple-300, html.light .text-purple-400 { color: #2F4156 !important; }
+        html.light .text-blue-300, html.light .text-blue-400 { color: #567C8D !important; }
         /* Keep nav brand text visible */
-        html.light nav .text-slate-400 { color: #475569 !important; }
-        html.light .text-indigo-200\/70 { color: #334155 !important; }
+        html.light nav .text-slate-400 { color: #2F4156 !important; }
+        html.light .text-indigo-200\/70 { color: #2F4156 !important; }
         /* Remove old white background overrides */
         html.light .keunggulan-text { background-color: transparent !important; }
         html.light .category-card,
@@ -216,30 +254,32 @@
         html.light .panel-detail-steps,
         html.light .cta-panel,
         html.light .empty-category-card {
-            background-color: #ffffff !important;
+            background-color: rgba(255, 255, 255, 0.45) !important;
+            backdrop-filter: blur(8px);
             background-image: none !important;
-            border-color: #e5e7eb !important;
+            border-color: #C8D9E6 !important;
             border-radius: 34px !important;
-            box-shadow: 0 14px 34px rgba(79, 70, 229, 0.10), 0 2px 6px rgba(15, 23, 42, 0.04) !important;
+            box-shadow: 0 14px 34px rgba(0, 130, 166, 0.06), 0 2px 6px rgba(15, 23, 42, 0.04) !important;
         }
         html.light .category-card:hover,
         html.light .feature-card:hover,
         html.light .feature-step-card:hover,
         html.light .panel-detail-steps:hover,
         html.light .cta-panel:hover {
-            border-color: #c4b5fd !important;
-            box-shadow: 0 22px 48px rgba(79, 70, 229, 0.18) !important;
+            background-color: rgba(255, 255, 255, 0.75) !important;
+            border-color: #2F4156 !important;
+            box-shadow: 0 22px 48px rgba(0, 130, 166, 0.12) !important;
         }
         html.light .category-title,
         html.light .feature-card h3,
         html.light .panel-detail-steps h3,
         html.light .cta-panel h3,
         html.light .keunggulan-text h2,
-        html.light .keunggulan-text h3 { color: #6d28d9 !important; }
+        html.light .keunggulan-text h3 { color: #2F4156 !important; }
         html.light .category-card:hover .category-title,
         html.light .feature-card:hover h3,
         html.light .panel-detail-steps:hover h3,
-        html.light .cta-panel:hover h3 { color: #7c3aed !important; }
+        html.light .cta-panel:hover h3 { color: #567C8D !important; }
         html.light .category-count,
         html.light .feature-card p,
         html.light .panel-detail-steps p,
@@ -247,20 +287,20 @@
         html.light .keunggulan-text p { color: #334155 !important; }
         html.light .feature-card h3,
         html.light .panel-detail-steps h3,
-        html.light .cta-panel h3 { color: #312e81 !important; }
+        html.light .cta-panel h3 { color: #2F4156 !important; }
         html.light .feature-card .text-white,
-        html.light .panel-detail-steps .text-white,
-        html.light .cta-panel .text-white { color: #1e1b4b !important; }
-        html.light .category-card img { filter: drop-shadow(0 8px 14px rgba(79, 70, 229, 0.16)); }
+        html.light .panel-detail-steps .text-white { color: #2F4156 !important; }
+        html.light .cta-panel .text-white { color: #ffffff !important; }
+        html.light .category-card img { filter: drop-shadow(0 8px 14px rgba(47, 65, 86, 0.16)); }
         html.light .feature-card .text-blue-300,
         html.light .feature-card .text-indigo-300,
         html.light .feature-card .text-purple-300,
         html.light .panel-detail-steps .text-blue-400,
         html.light .panel-detail-steps .text-indigo-400,
-        html.light .panel-detail-steps .text-purple-400 { color: #4f46e5 !important; }
+        html.light .panel-detail-steps .text-purple-400 { color: #567C8D !important; }
         html.light .feature-step-card .text-blue-400,
         html.light .feature-step-card .text-indigo-400,
-        html.light .feature-step-card .text-purple-400 { color: #4f46e5 !important; }
+        html.light .feature-step-card .text-purple-400 { color: #567C8D !important; }
         html.light .feature-step-card span:not(.text-blue-400):not(.text-indigo-400):not(.text-purple-400) { color: #0f172a !important; }
         html.light .feature-card .bg-blue-500\/15,
         html.light .feature-card .bg-indigo-500\/15,
@@ -268,48 +308,218 @@
         html.light .feature-card .border-blue-400\/30,
         html.light .feature-card .border-indigo-400\/30,
         html.light .feature-card .border-purple-400\/30 {
-            background-color: #eef2ff !important;
-            border-color: #c7d2fe !important;
+            background-color: #C8D9E6 !important;
+            border-color: #567C8D !important;
         }
         html.light .feature-card .text-blue-300,
         html.light .feature-card .text-indigo-300,
-        html.light .feature-card .text-purple-300 { color: #4338ca !important; }
+        html.light .feature-card .text-purple-300 { color: #2F4156 !important; }
         html.light .panel-detail-steps .bg-blue-500\/10,
         html.light .panel-detail-steps .bg-indigo-500\/10,
         html.light .panel-detail-steps .bg-purple-500\/10,
+        html.light .panel-detail-steps .bg-blue-500\/15,
+        html.light .panel-detail-steps .bg-indigo-500\/15,
+        html.light .panel-detail-steps .bg-purple-500\/15 {
+            background-color: #C8D9E6 !important;
+            border-color: #567C8D !important;
+            color: #2F4156 !important;
+        }
         html.light .panel-detail-steps .border-blue-500\/20,
         html.light .panel-detail-steps .border-indigo-500\/20,
         html.light .panel-detail-steps .border-purple-500\/20 {
-            background-color: #eef2ff !important;
-            border-color: #c7d2fe !important;
+            border-color: #567C8D !important;
         }
-        html.light .cta-panel .bg-indigo-950\/60 { background-color: #eef2ff !important; }
-        html.light .cta-panel .text-indigo-300 { color: #7e22ce !important; }
+        html.light .panel-detail-steps h3 {
+            color: #2F4156 !important;
+        }
+        html.light .panel-detail-steps p {
+            color: #2f6b7a !important;
+        }
+        html.light .panel-detail-steps .text-blue-400,
+        html.light .panel-detail-steps .text-indigo-400,
+        html.light .panel-detail-steps .text-purple-400,
+        html.light .panel-detail-steps .text-blue-300,
+        html.light .panel-detail-steps .text-indigo-300,
+        html.light .panel-detail-steps .text-purple-300 {
+            color: #2F4156 !important;
+        }
+        html.light .panel-detail-steps .bg-blue-500\/25,
+        html.light .panel-detail-steps .bg-purple-500\/25 {
+            background-color: rgba(134, 185, 199, 0.35) !important;
+        }
+        html.light .cta-panel .bg-indigo-950\/60 { background-color: #C8D9E6 !important; }
+        html.light .cta-panel .text-indigo-300 { color: #567C8D !important; }
+        html.light .cta-panel a[href="#katalog"] { color: #2F4156 !important; }
         html.light .keunggulan-text .bg-purple-500\/15,
         html.light .keunggulan-text .bg-blue-500\/15,
         html.light .keunggulan-text .bg-indigo-500\/15,
         html.light .keunggulan-text .border-purple-400\/25,
         html.light .keunggulan-text .border-blue-400\/25,
         html.light .keunggulan-text .border-indigo-400\/25 {
-            background-color: #eef2ff !important;
-            border-color: #c7d2fe !important;
+            background-color: #C8D9E6 !important;
+            border-color: #567C8D !important;
+        }
+
+        /* Light mode: kartu fitur 01-04 diselaraskan dengan palet teal-krem */
+        html.light .feature-card .bg-blue-500\/20,
+        html.light .feature-card .bg-indigo-500\/20,
+        html.light .feature-card .bg-purple-500\/20 {
+            background-color: rgba(134, 185, 199, 0.45) !important;
+        }
+        html.light .feature-card > span {
+            color: #2F4156 !important;
+        }
+        html.light .feature-card .bg-blue-500\/15,
+        html.light .feature-card .bg-indigo-500\/15,
+        html.light .feature-card .bg-purple-500\/15 {
+            background-color: #C8D9E6 !important;
+            border-color: #567C8D !important;
+            color: #2F4156 !important;
+        }
+        html.light .feature-card .border-blue-400\/30,
+        html.light .feature-card .border-indigo-400\/30,
+        html.light .feature-card .border-purple-400\/30 {
+            border-color: #567C8D !important;
+        }
+        html.light .feature-card .text-blue-300,
+        html.light .feature-card .text-indigo-300,
+        html.light .feature-card .text-purple-300 {
+            color: #2F4156 !important;
+        }
+        html.light .feature-card h3 {
+            color: #2F4156 !important;
+        }
+        html.light .feature-card:hover h3 {
+            color: #005f7a !important;
+        }
+        html.light .feature-card p {
+            color: #2f6b7a !important;
+        }
+
+        /* Light mode: panel detail langkah panduan diselaraskan dengan palet */
+        html.light .panel-detail-steps {
+            background-color: rgba(255, 255, 255, 0.45) !important;
+            border-color: #C8D9E6 !important;
+            box-shadow: 0 14px 34px rgba(0, 130, 166, 0.06), 0 2px 6px rgba(15, 23, 42, 0.04) !important;
+        }
+        html.light .panel-detail-steps .bg-blue-500\/25 {
+            background-color: rgba(134, 185, 199, 0.35) !important;
+        }
+        html.light .panel-detail-steps .bg-purple-500\/25 {
+            background-color: rgba(196, 222, 227, 0.65) !important;
+        }
+        html.light .panel-detail-steps .bg-blue-500\/10,
+        html.light .panel-detail-steps .bg-indigo-500\/10,
+        html.light .panel-detail-steps .bg-purple-500\/10 {
+            background-color: #C8D9E6 !important;
+            border-color: #567C8D !important;
+            color: #2F4156 !important;
+        }
+        html.light .panel-detail-steps .border-blue-500\/20,
+        html.light .panel-detail-steps .border-indigo-500\/20,
+        html.light .panel-detail-steps .border-purple-500\/20 {
+            border-color: #567C8D !important;
+        }
+        html.light .panel-detail-steps h3 {
+            color: #2F4156 !important;
+        }
+        html.light .panel-detail-steps p {
+            color: #2f6b7a !important;
+        }
+        html.light .panel-detail-steps .text-blue-400,
+        html.light .panel-detail-steps .text-indigo-400,
+        html.light .panel-detail-steps .text-purple-400 {
+            color: #2F4156 !important;
+        }
+        html.light .feature-step-card .text-blue-400,
+        html.light .feature-step-card .text-indigo-400,
+        html.light .feature-step-card .text-purple-400 {
+            color: #2F4156 !important;
+        }
+        html.light .feature-step-card .font-semibold {
+            color: #2f6b7a !important;
+        }
+        html.light .feature-step-card.step-active span.text-xl,
+        html.light .feature-step-card.step-active[data-step="1"] span.text-xl,
+        html.light .feature-step-card.step-active[data-step="2"] span.text-xl,
+        html.light .feature-step-card.step-active[data-step="3"] span.text-xl,
+        html.light .feature-step-card.step-active[data-step="4"] span.text-xl {
+            color: #C8D9E6 !important;
+        }
+
+        /* Dark mode: Harmonized with light mode teal/cyan palette (#2F4156, #567C8D, #C8D9E6) with high contrast text */
+        html:not(.light) body {
+            background-color: #000000 !important;
+            color: #E2E8F0 !important;
+        }
+        html:not(.light) section,
+        html:not(.light) footer,
+        html:not(.light) nav {
+            background-image: none !important;
+            background-color: #000000 !important;
+            border-color: rgba(134, 185, 199, 0.2) !important;
+        }
+        /* Cards & Panels in dark mode using deep teal-slate surface with teal/cyan accents matching light mode palette */
+        html:not(.light) .feature-card,
+        html:not(.light) .panel-detail-steps,
+        html:not(.light) .cta-panel,
+        html:not(.light) .feature-step-card,
+        html:not(.light) .category-card {
+            background: #0D2B33 !important;
+            border: 1px solid #567C8D !important;
+            box-shadow: 0 14px 34px rgba(0, 130, 166, 0.15) !important;
+        }
+        html:not(.light) h1, html:not(.light) h2, html:not(.light) h3, html:not(.light) h4,
+        html:not(.light) .text-white,
+        html:not(.light) .feature-card h3,
+        html:not(.light) .panel-detail-steps h3,
+        html:not(.light) .cta-panel h3 {
+            color: #FFFFFF !important;
+        }
+        html:not(.light) p,
+        html:not(.light) span:not(.font-bold):not(.text-xl),
+        html:not(.light) li,
+        html:not(.light) a {
+            color: #C8D9E6 !important;
+        }
+        html:not(.light) .text-indigo-100\/70,
+        html:not(.light) .text-indigo-100\/80,
+        html:not(.light) .text-indigo-200\/60,
+        html:not(.light) .text-slate-300,
+        html:not(.light) .text-slate-400 {
+            color: #567C8D !important;
+        }
+        html:not(.light) .text-blue-400,
+        html:not(.light) .text-indigo-400,
+        html:not(.light) .text-purple-400,
+        html:not(.light) .text-indigo-300 {
+            color: #38BDF8 !important;
+        }
+        /* Dark mode: Fix button readability for secondary action (Lihat Daftar Aset) */
+        html:not(.light) .cta-panel a[href="#katalog"] {
+            background-color: rgba(0, 130, 166, 0.2) !important;
+            border: 1px solid #567C8D !important;
+            color: #FFFFFF !important;
+        }
+        html:not(.light) .cta-panel a[href="#katalog"]:hover {
+            background-color: rgba(0, 130, 166, 0.4) !important;
         }
 
         /* Light mode: theme toggle follows light surface (white/lavender button, indigo icon) */
         html.light .landing-theme-toggle {
             background-color: #ffffff !important;
             background-image: none !important;
-            border-color: #c7d2fe !important;
-            color: #4338ca !important;
-            box-shadow: 0 6px 18px rgba(79, 70, 229, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+            border-color: #C8D9E6 !important;
+            color: #2F4156 !important;
+            box-shadow: 0 6px 18px rgba(47, 65, 86, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
         }
         html.light .landing-theme-toggle:hover {
-            background-color: #eef2ff !important;
-            border-color: #a5b4fc !important;
-            color: #3730a3 !important;
-            box-shadow: 0 10px 24px rgba(79, 70, 229, 0.22) !important;
+            background-color: #F5EFEB !important;
+            border-color: #567C8D !important;
+            color: #567C8D !important;
+            box-shadow: 0 10px 24px rgba(47, 65, 86, 0.22) !important;
         }
-        html.light .landing-theme-toggle #theme-icon { color: #4338ca !important; }
+        html.light .landing-theme-toggle #theme-icon { color: #2F4156 !important; }
 
         /* Scroll Reveal Animation Styles */
         .reveal {
@@ -416,10 +626,10 @@
             position: absolute;
             left: 50%;
             top: 50%;
-            background: linear-gradient(135deg, rgba(30, 27, 75, 0.9), rgba(49, 46, 129, 0.85)) !important;
+            background: #2F4156 !important;
             color: #ffffff !important;
             border-radius: 16px !important;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
             transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.6s ease;
             width: 200px;
             padding: 20px;
@@ -428,7 +638,7 @@
             align-items: center;
             text-align: center;
             cursor: pointer;
-            border: 1px solid rgba(129, 140, 248, 0.3) !important;
+            border: 1px solid #C8D9E6 !important;
             user-select: none;
             backface-visibility: hidden;
             pointer-events: auto; /* Enable clicks on cards */
@@ -439,17 +649,40 @@
         .coverflow-card p {
             color: #a5b4fc !important;
         }
+        .landing-category-modal-panel {
+            background: #121D2A !important;
+            border: 1px solid #567C8D !important;
+            color: #C8D9E6 !important;
+        }
+        .landing-category-modal-panel .modal-title { color: #FFFFFF !important; }
+        .landing-category-modal-panel .modal-muted { color: #C8D9E6 !important; }
+        .landing-category-modal-panel .modal-divider { border-color: rgba(86, 124, 141, 0.3) !important; }
+        .landing-category-modal-panel .modal-item { background: #2F4156 !important; border-color: #567C8D !important; }
+        .landing-category-modal-panel .modal-item-name { color: #FFFFFF !important; }
+        .landing-category-modal-panel .modal-close { background: #2F4156 !important; border: 1px solid #567C8D !important; color: #C8D9E6 !important; }
+        .landing-category-modal-panel .modal-close:hover { background: #567C8D !important; color: #ffffff !important; }
+        html.light .landing-category-modal-panel {
+            background: #F5EFEB !important;
+            border-color: #C8D9E6 !important;
+            color: #2F4156 !important;
+        }
+        html.light .landing-category-modal-panel .modal-title { color: #2F4156 !important; }
+        html.light .landing-category-modal-panel .modal-muted { color: #567C8D !important; }
+        html.light .landing-category-modal-panel .modal-divider { border-color: #C8D9E6 !important; }
+        html.light .landing-category-modal-panel .modal-item { background: #FFFFFF !important; border-color: #C8D9E6 !important; }
+        html.light .landing-category-modal-panel .modal-item-name { color: #2F4156 !important; }
+        html.light .landing-category-modal-panel .modal-close { background: #C8D9E6 !important; border-color: #567C8D !important; color: #2F4156 !important; }
         html.light .coverflow-card {
             background: #ffffff !important;
-            color: #111827 !important;
-            border: 1px solid rgba(0,0,0,0.08) !important;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15) !important;
+            color: #2F4156 !important;
+            border: 1px solid #C8D9E6 !important;
+            box-shadow: 0 10px 30px rgba(0, 130, 166, 0.1) !important;
         }
         html.light .coverflow-card h3 {
-            color: #111827 !important;
+            color: #2F4156 !important;
         }
         html.light .coverflow-card p {
-            color: #6b7280 !important;
+            color: #567C8D !important;
         }
         @media (max-width: 640px) {
             .coverflow-container {
@@ -693,22 +926,12 @@ const ids = ['home','katalog','panduan','tentang'];
 
             <!-- Hero Illustration -->
             <div class="relative group flex items-center justify-center reveal-right">
-                <div class="absolute -inset-4 bg-gradient-to-tr from-blue-600/30 via-indigo-600/20 to-transparent rounded-[2.5rem] blur-3xl pointer-events-none" aria-hidden="true"></div>
-                <div class="relative w-full overflow-hidden flex items-center justify-center">
-                    <img
-                        src="{{ asset('images/hero-teknologi.png') }}"
-                        alt="Ilustrasi teknologi Sistem Informasi Peminjaman Aset Sekolah"
-                        class="hero-illustration hero-dark w-full h-auto max-h-[520px] object-contain mix-blend-lighten saturate-125 contrast-105 brightness-95 drop-shadow-[0_20px_50px_rgba(37,99,235,0.25)] transform transition-transform duration-700 group-hover:scale-105"
-                        style="-webkit-mask-image: radial-gradient(ellipse at center, black 62%, transparent 100%); mask-image: radial-gradient(ellipse at center, black 62%, transparent 100%);"
-                        loading="eager"
-                    >
-                    <img
-                        src="{{ asset('images/hero-teknologi-light.png') }}"
-                        alt="Ilustrasi teknologi Sistem Informasi Peminjaman Aset Sekolah"
-                        class="hero-illustration hero-light w-full h-auto max-h-[520px] object-contain rounded-3xl shadow-xl shadow-blue-900/20 drop-shadow-[0_20px_50px_rgba(37,99,235,0.15)] transform transition-transform duration-700 group-hover:scale-105"
-                        loading="eager"
-                    >
-                </div>
+                <img
+                    src="{{ asset('images/hero-landing-baru.png') }}"
+                    alt="Ilustrasi teknologi Sistem Informasi Peminjaman Aset Sekolah"
+                    class="block w-auto h-auto max-w-full max-h-[420px] object-contain transform transition-transform duration-700 group-hover:scale-105"
+                    loading="eager"
+                >
             </div>
         </div>
     </section>
@@ -805,10 +1028,29 @@ const ids = ['home','katalog','panduan','tentang'];
 
             <div x-data="{
                 active: {{ intdiv($categories->count(), 2) }},
+                preview: null,
+                previewCategories: @js($categories->map(fn ($category) => [
+                    'name' => $category->name,
+                    'url' => route('borrowings.catalog', ['category' => $category->id]),
+                    'assets' => $category->assets->map(fn ($asset) => [
+                        'name' => $asset->name,
+                        'asset_code' => $asset->asset_code,
+                        'available_stock' => (int) $asset->available_stock,
+                        'total_stock' => (int) $asset->total_stock,
+                        'condition' => $asset->condition,
+                    ])->values()->all(),
+                ])->values()),
                 setActive(index) {
                     this.active = index;
+                },
+                selectCategory(index) {
+                    if (this.active === index) {
+                        this.preview = this.previewCategories[index];
+                    } else {
+                        this.active = index;
+                    }
                 }
-            }" class="coverflow-container">
+            }" class="coverflow-container" @keydown.escape.window="preview = null" x-effect="document.body.style.overflow = preview ? 'hidden' : ''">
                 <div class="coverflow-track">
                     @foreach($categories as $index => $category)
                         @php
@@ -823,7 +1065,7 @@ const ids = ['home','katalog','panduan','tentang'];
                                 default => null
                             };
                         @endphp
-                        <div @click="setActive({{ $index }})"
+                        <div @click="selectCategory({{ $index }})"
                              class="coverflow-card"
                              :style="`transform: translate(-50%, -50%) translateX(calc(${ {{ $index }} - active } * var(--coverflow-gap))) translateZ(${({{ $index }} === active) ? 60 : -Math.abs({{ $index }} - active) * 40}px) rotateY(${({{ $index }} === active) ? 0 : (({{ $index }} - active) > 0 ? -28 : 28)}deg) scale(${({{ $index }} === active) ? 1.15 : Math.max(0.78, 1 - Math.abs({{ $index }} - active) * 0.1)}); opacity: ${({{ $index }} === active) ? 1 : Math.max(0.3, 1 - Math.abs({{ $index }} - active) * 0.28)}; z-index: ${100 - Math.abs({{ $index }} - active)};`">
                             
@@ -831,7 +1073,7 @@ const ids = ['home','katalog','panduan','tentang'];
                                 <div class="relative w-full h-28 mb-3 flex items-center justify-center">
                                     <img src="{{ asset('images/inventory/' . $imageName) }}" 
                                          alt="{{ $category->name }}" 
-                                         class="max-w-[110px] w-full h-full object-contain transition-transform duration-500">
+                                         class="max-w-[110px] w-full h-full object-contain transition-transform duration-500 opacity-100">
                                 </div>
                             @else
                                 <div class="w-16 h-16 rounded-xl bg-gray-100 flex items-center justify-center mb-3 text-2xl">📦</div>
@@ -843,6 +1085,57 @@ const ids = ['home','katalog','panduan','tentang'];
                         </div>
                     @endforeach
                 </div>
+
+                <!-- Quick-View Modal Kategori -->
+                <template x-teleport="body">
+                    <div x-show="preview" x-cloak x-transition.opacity.duration.200ms
+                         class="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6"
+                         role="dialog" aria-modal="true" aria-label="Detail kategori aset">
+                        <div class="absolute inset-0 bg-slate-950/75 backdrop-blur-sm" @click="preview = null"></div>
+                        <div class="landing-category-modal-panel relative w-full max-w-2xl max-h-[85vh] rounded-[28px] shadow-2xl flex flex-col overflow-hidden"
+                             x-transition.scale.origin.center.duration.200ms @click.stop>
+                            <div class="p-6 border-b modal-divider flex items-start justify-between gap-4">
+                                <div>
+                                    <p class="modal-muted text-[10px] font-black uppercase tracking-[0.18em]">Kategori Aset</p>
+                                    <h3 class="modal-title text-2xl font-black mt-1" x-text="preview ? preview.name : ''"></h3>
+                                    <p class="modal-muted text-xs mt-1">
+                                        <span x-text="preview ? preview.assets.length : 0"></span> jenis aset tersedia
+                                    </p>
+                                </div>
+                                <button type="button" @click="preview = null"
+                                        class="modal-close w-9 h-9 rounded-xl flex items-center justify-center transition"
+                                        aria-label="Tutup detail kategori">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                                </button>
+                            </div>
+                            <div class="p-6 overflow-y-auto space-y-3">
+                                <template x-if="preview && preview.assets.length === 0">
+                                    <p class="modal-muted text-sm text-center py-8">Belum ada aset pada kategori ini.</p>
+                                </template>
+                                <template x-for="asset in (preview ? preview.assets : [])" :key="asset.asset_code + '-' + asset.name">
+                                    <div class="modal-item flex items-center justify-between gap-4 p-4 rounded-2xl border">
+                                        <div class="min-w-0">
+                                            <p class="modal-item-name text-sm font-bold truncate" x-text="asset.name"></p>
+                                            <p class="modal-muted text-[10px] font-mono mt-0.5" x-text="asset.asset_code"></p>
+                                        </div>
+                                        <div class="flex items-center gap-2 shrink-0">
+                                            <span class="text-[10px] font-black px-2.5 py-1 rounded-lg border"
+                                                  :class="asset.available_stock > 0 ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/25' : 'bg-slate-800 text-slate-400 border-slate-700'"
+                                                  x-text="asset.available_stock > 0 ? 'Stok ' + asset.available_stock + '/' + asset.total_stock : 'Stok Habis'"></span>
+                                        </div>
+                                    </div>
+                                </template>
+                            </div>
+                            <div class="p-5 border-t modal-divider flex justify-end">
+                                <a :href="preview ? preview.url : '#'"
+                                   class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-white text-xs font-black uppercase tracking-widest shadow-lg shadow-indigo-600/25 hover:brightness-110 transition-all">
+                                    Lihat di Katalog
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </template>
             </div>
         </div>
     </section>

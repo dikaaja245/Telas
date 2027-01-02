@@ -54,7 +54,7 @@
             document.addEventListener('telas:success', function(e) {
                 TELASAudio.playSuccess();
                 if (window.confetti) {
-                    var colors = ['#3b82f6', '#6366f1', '#22d3ee', '#ffffff'];
+                    var colors = ['#2F4156', '#567C8D', '#C8D9E6', '#ffffff'];
                     confetti({ particleCount: 120, spread: 70, origin: { y: 0.6 }, colors: colors });
                     setTimeout(function() { confetti({ particleCount: 80, spread: 90, origin: { y: 0.5 }, colors: colors }); }, 250);
                 }
@@ -101,9 +101,9 @@
                     // Update styling based on current state
                     if (isLight) {
                         el.classList.remove('bg-slate-900', 'border-slate-800', 'text-slate-400', 'hover:text-white', 'hover:border-violet-500/40');
-                        el.classList.add('bg-[#eef2ff]', 'border-[#c7d2fe]', 'text-indigo-600', 'hover:text-indigo-700', 'hover:bg-[#e0e7ff]');
+                        el.classList.add('bg-[#F5EFEB]', 'border-[#C8D9E6]', 'text-[#2F4156]', 'hover:text-[#567C8D]', 'hover:bg-[#C8D9E6]');
                     } else {
-                        el.classList.remove('bg-[#eef2ff]', 'border-[#c7d2fe]', 'text-indigo-600', 'hover:text-indigo-700', 'hover:bg-[#e0e7ff]');
+                        el.classList.remove('bg-[#F5EFEB]', 'border-[#C8D9E6]', 'text-[#2F4156]', 'hover:text-[#567C8D]', 'hover:bg-[#C8D9E6]');
                         el.classList.add('bg-slate-900', 'border-slate-800', 'text-slate-400', 'hover:text-white', 'hover:border-violet-500/40');
                     }
                 });
@@ -120,7 +120,17 @@
                 updateThemeButtons();
             });
         </script>
+        <meta name="theme-color" content="#2F4156">
+        <link rel="manifest" href="{{ asset('manifest.json') }}">
+        <link rel="apple-touch-icon" href="{{ asset('images/icons/icon-192.png') }}">
         @vite(['resources/css/app.css', 'resources/js/app.js'])
+        <script>
+            if ('serviceWorker' in navigator) {
+                window.addEventListener('load', () => {
+                    navigator.serviceWorker.register('/sw.js').catch(() => {});
+                });
+            }
+        </script>
         <style>
             [x-cloak] { display: none !important; }
             body { 
@@ -136,22 +146,21 @@
             ::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
             ::-webkit-scrollbar-thumb:hover { background: #475569; }
 
-            /* Transisi halus antar halaman/menu */
+/* Transisi halus antar halaman/menu */
             @view-transition { navigation: auto; }
             .custom-scrollbar { scroll-behavior: smooth; }
+            ::view-transition-group(root) {
+                animation-duration: 0.15s;
+                animation-timing-function: ease-out;
+            }
             ::view-transition-old(root) {
-                animation: telas-vt-out 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+                animation: fade-out 0.1s ease-out both;
             }
             ::view-transition-new(root) {
-                animation: telas-vt-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+                animation: fade-in 0.15s ease-in both;
             }
-            @keyframes telas-vt-out {
-                to { opacity: 0; transform: translate3d(-8px, 0, 0); }
-            }
-            @keyframes telas-vt-in {
-                from { opacity: 0; transform: translate3d(10px, 8px, 0); }
-                to { opacity: 1; transform: none; }
-            }
+            @keyframes fade-out { to { opacity: 0; } }
+            @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
             @media (prefers-reduced-motion: reduce) {
                 .page-enter { animation: none; }
                 ::view-transition-old(root),
@@ -161,11 +170,10 @@
                 0% { background-position: -1000px 0; }
                 100% { background-position: 1000px 0; }
             }
-            .skeleton {
-                background: linear-gradient(90deg, #0f172a 25%, #1e293b 50%, #0f172a 75%);
-                background-size: 1000px 100%;
-                animation: shimmer 2s infinite linear;
-            }
+        html.light .skeleton {
+            background: #e2e8f0 !important;
+            animation: shimmer 2s infinite linear;
+        }
         </style>
     </head>
     <body class="antialiased bg-slate-950 text-slate-200"
@@ -174,12 +182,13 @@
             init() {
                 this.$watch('sidebarOpen', (value) => localStorage.setItem('telasSidebarOpen', value ? '1' : '0'));
             }
-        }">
+        }"
+        @pageshow.window="sidebarOpen = false">
         <div class="min-h-screen flex p-0 overflow-hidden">
             @unless($hideSidebar ?? false)
             <!-- Sidebar Container -->
-            <div :class="sidebarOpen ? 'w-72 overflow-y-auto' : 'w-20 overflow-visible'"
-                class="hidden md:block flex-shrink-0 transition-all duration-300 ease-in-out z-50 border-r border-slate-800/60 bg-slate-900">
+            <div :class="sidebarOpen ? 'w-72 overflow-y-auto overflow-x-hidden' : 'w-20 overflow-hidden'"
+                class="hidden md:block flex-shrink-0 overflow-hidden transition-all duration-300 ease-in-out z-50 border-r border-slate-800/60 bg-slate-900">
                 @include('layouts.sidebar')
             </div>
             @endunless
@@ -206,7 +215,7 @@
                     <!-- User Actions -->
                     <div class="flex items-center gap-2.5">
                         <button type="button" onclick="toggleTheme()"
-                            class="theme-toggle p-2.5 rounded-2xl bg-[#eef2ff] border border-[#c7d2fe] text-indigo-600 hover:text-indigo-700 hover:bg-[#e0e7ff] shadow-md shadow-indigo-500/10 transition-all"
+                            class="theme-toggle p-2.5 rounded-2xl bg-[#F5EFEB] border border-[#C8D9E6] text-[#2F4156] hover:text-[#567C8D] hover:bg-[#C8D9E6] shadow-md transition-all"
                             title="Ubah ke Mode Terang" aria-label="Ubah ke Mode Terang" aria-pressed="false">
                             <span class="theme-toggle-icon inline-flex items-center justify-center">
                                 <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -332,5 +341,7 @@
     </nav>
     @endif
     @endunless
-</body>
+
+        @include('layouts.partials.toasts')
+    </body>
 </html>

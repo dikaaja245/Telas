@@ -46,6 +46,20 @@ class BorrowingIndexTest extends TestCase
         $response->assertSee('Review');
     }
 
+    public function test_borrowing_index_shows_status_tracking_timeline(): void
+    {
+        $student = User::factory()->create();
+        $this->createBorrowing($student, $this->createAsset('Laptop Lacak', 'TRK-001'), 'borrowed');
+
+        $response = $this->actingAs($student)->get(route('borrowings.index'));
+
+        $response->assertOk();
+        $response->assertSee('Lacak Status');
+        $response->assertSee('Lacak Status Peminjaman');
+        $response->assertSee('Pengajuan Dikirim');
+        $response->assertSee('Aset Dipinjam');
+    }
+
     private function createAsset(string $name, string $code): Asset
     {
         $category = Category::firstOrCreate(['name' => 'Laptop']);

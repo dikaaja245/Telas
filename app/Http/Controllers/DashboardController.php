@@ -6,10 +6,11 @@ use App\Models\Asset;
 use App\Models\Borrowing;
 use App\Models\Category;
 use App\Models\MaintenanceLog;
+use Illuminate\Http\Request;
 
 class DashboardController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
         $user = auth()->user();
 
@@ -19,22 +20,44 @@ class DashboardController extends Controller
             ->update(['status' => 'overdue']);
 
         if ($user->role === 'admin' || $user->role === 'kajur') {
+            $period = (string) $request->query('period', 'all');
+            if (! in_array($period, ['all', 'today', 'week', 'month'], true)) {
+                $period = 'all';
+            }
+
+            $periodStart = match ($period) {
+                'today' => now()->startOfDay()->toDateString(),
+                'week' => now()->startOfWeek()->toDateString(),
+                'month' => now()->startOfMonth()->toDateString(),
+                default => null,
+            };
+
             $totalAssets = Asset::count();
             $totalStock = Asset::sum('total_stock');
             $availableStock = Asset::sum('available_stock');
-            $activeBorrowings = Borrowing::whereIn('status', ['approved', 'borrowed'])->count();
-            $overdueBorrowings = Borrowing::where('status', 'overdue')->count();
+            $activeBorrowings = Borrowing::whereIn('status', ['approved', 'borrowed'])
+                ->when($periodStart !== null, fn ($query) => $query->where('borrow_date', '>=', $periodStart))
+                ->count();
+            $overdueBorrowings = Borrowing::where('status', 'overdue')
+                ->when($periodStart !== null, fn ($query) => $query->where('borrow_date', '>=', $periodStart))
+                ->count();
             $inMaintenance = MaintenanceLog::where('status', 'in_progress')->count();
 
-            $recentBorrowings = Borrowing::with(['user', 'asset'])->latest()->take(5)->get();
+            $recentBorrowings = Borrowing::with(['user', 'asset'])
+                ->when($periodStart !== null, fn ($query) => $query->where('borrow_date', '>=', $periodStart))
+                ->latest()
+                ->take(5)
+                ->get();
             $categoryStats = Category::withCount('assets')->get();
 
             // Data untuk grafik analisis
             $statusCounts = Borrowing::selectRaw('status, count(*) as total')
+                ->when($periodStart !== null, fn ($query) => $query->where('borrow_date', '>=', $periodStart))
                 ->groupBy('status')
                 ->pluck('total', 'status');
 
             $topAssets = Borrowing::selectRaw('asset_id, count(*) as total')
+                ->when($periodStart !== null, fn ($query) => $query->where('borrow_date', '>=', $periodStart))
                 ->whereNotNull('asset_id')
                 ->groupBy('asset_id')
                 ->orderByDesc('total')
@@ -49,6 +72,8 @@ class DashboardController extends Controller
                 })
                 ->take(5);
 
+            $pendingBorrowingsCount = Borrowing::where('status', 'pending')->count();
+
             return view('dashboard', compact(
                 'totalAssets',
                 'totalStock',
@@ -59,7 +84,10 @@ class DashboardController extends Controller
                 'recentBorrowings',
                 'categoryStats',
                 'statusCounts',
-                'topAssets'
+                'topAssets',
+                'period',
+                'periodStart',
+                'pendingBorrowingsCount'
             ));
         } else {
             $myBorrowingsCount = Borrowing::where('user_id', $user->id)->count();

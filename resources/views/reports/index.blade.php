@@ -6,10 +6,14 @@
                 <h1 class="text-2xl font-black text-white mt-2 tracking-tight">Laporan Peminjaman</h1>
                 <p class="text-sm text-slate-400 mt-1">Pusat pemantauan dan rekap data transaksi peminjaman aset sekolah.</p>
             </div>
-            <div class="flex items-center space-x-3">
+            <div class="flex flex-wrap items-center gap-3">
+                <a href="{{ route('reports.print', ['start_date' => $startDate, 'end_date' => $endDate, 'status' => $status ?? 'all']) }}" target="_blank" rel="noopener" class="bg-slate-800 border border-slate-700 hover:bg-slate-700 text-slate-200 font-black px-5 py-3 rounded-2xl transition-all text-xs flex items-center space-x-2 uppercase tracking-widest">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                    <span>Cetak / PDF</span>
+                </a>
                 <a href="{{ route('reports.csv', ['start_date' => $startDate, 'end_date' => $endDate, 'status' => $status ?? 'all']) }}" class="bg-gradient-to-r from-blue-500 to-violet-600 hover:from-blue-400 hover:to-violet-500 text-white font-black px-6 py-3 rounded-2xl shadow-xl shadow-violet-600/25 transition-all text-xs flex items-center space-x-2 uppercase tracking-widest">
                     <span>📥</span>
-                    <span>Export Laporan</span>
+                    <span>Export Excel</span>
                 </a>
             </div>
         </div>

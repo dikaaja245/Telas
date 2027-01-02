@@ -66,9 +66,57 @@
             @forelse($borrowings as $b)
                 @php
                     $status = $statusStyles[$b->status] ?? ['label' => strtoupper($b->status), 'badge' => 'bg-slate-800 text-slate-300 border-slate-700', 'dot' => 'bg-slate-400'];
+
+                    $isRejected = $b->status === 'rejected';
+                    $isApproved = in_array($b->status, ['approved', 'borrowed', 'returned', 'overdue']);
+                    $isBorrowed = in_array($b->status, ['borrowed', 'returned', 'overdue']);
+                    $isReturned = $b->status === 'returned';
+                    $isOverdue = $b->status === 'overdue';
+
+                    $trackingSteps = [
+                        [
+                            'title' => 'Pengajuan Dikirim',
+                            'description' => 'Pengajuan peminjaman berhasil dibuat.',
+                            'date' => $b->created_at?->format('d/m/Y H:i'),
+                            'state' => 'done',
+                        ],
+                        [
+                            'title' => $isRejected ? 'Pengajuan Ditolak' : 'Verifikasi Admin',
+                            'description' => $isRejected
+                                ? 'Pengajuan ditolak oleh admin/kajur.'
+                                : ($isApproved ? 'Pengajuan disetujui admin/kajur.' : 'Menunggu verifikasi admin/kajur.'),
+                            'date' => null,
+                            'state' => $isRejected ? 'rejected' : ($isApproved ? 'done' : 'active'),
+                        ],
+                        [
+                            'title' => 'Aset Dipinjam',
+                            'description' => $isRejected
+                                ? 'Tidak dilanjutkan karena pengajuan ditolak.'
+                                : ($isBorrowed ? 'Aset telah diserahkan ke peminjam.' : ($b->status === 'approved' ? 'Siap diserahkan ke peminjam.' : 'Menunggu persetujuan.')),
+                            'date' => $isBorrowed ? $formatDate($b->borrow_date) : null,
+                            'state' => $isRejected ? 'pending' : ($isBorrowed ? 'done' : ($b->status === 'approved' ? 'active' : 'pending')),
+                        ],
+                        [
+                            'title' => $isOverdue ? 'Melewati Tenggat' : 'Aset Dikembalikan',
+                            'description' => $isReturned
+                                ? 'Aset sudah dikembalikan dengan bukti foto.'
+                                : ($isOverdue
+                                    ? 'Batas pengembalian telah terlewat.'
+                                    : ($isBorrowed || $b->status === 'approved' ? 'Menunggu pengembalian aset.' : 'Belum ada pengembalian.')),
+                            'date' => $isReturned ? $formatDate($b->actual_return_date) : ($isOverdue ? $formatDate($b->return_plan_date) : null),
+                            'state' => $isReturned ? 'done' : ($isOverdue ? 'rejected' : ($isBorrowed ? 'active' : 'pending')),
+                        ],
+                    ];
+
+                    $trackingStyles = [
+                        'done' => ['icon' => '✓', 'card' => 'border-emerald-500/30 bg-emerald-500/10', 'dot' => 'bg-emerald-500 text-white', 'title' => 'text-emerald-300'],
+                        'active' => ['icon' => '●', 'card' => 'border-violet-500/30 bg-violet-500/10', 'dot' => 'bg-violet-500 text-white', 'title' => 'text-violet-300'],
+                        'rejected' => ['icon' => '✕', 'card' => 'border-rose-500/30 bg-rose-500/10', 'dot' => 'bg-rose-500 text-white', 'title' => 'text-rose-300'],
+                        'pending' => ['icon' => '○', 'card' => 'border-slate-700 bg-slate-950/40', 'dot' => 'bg-slate-700 text-slate-300', 'title' => 'text-slate-400'],
+                    ];
                 @endphp
 
-                <div class="bg-slate-900 rounded-2xl border border-slate-800 hover:border-slate-700 transition-all duration-300 shadow-lg">
+                <div x-data="{ trackOpen: false }" class="bg-slate-900 rounded-2xl border border-slate-800 hover:border-slate-700 transition-all duration-300 shadow-lg">
                     <div class="p-4 flex flex-col lg:flex-row lg:items-start gap-4">
                         <!-- Info utama -->
                         <div class="flex items-start gap-3 flex-1 min-w-0">
@@ -116,6 +164,12 @@
                                         <span class="font-bold">Catatan admin:</span> {{ $b->admin_note }}
                                     </p>
                                 @endif
+
+                                <button type="button" @click="trackOpen = true"
+                                    class="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-800/60 hover:bg-slate-800 text-slate-200 text-[10px] font-black uppercase tracking-wider transition">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+                                    Lacak Status
+                                </button>
                             </div>
                         </div>
 
@@ -258,6 +312,51 @@
                                     @endif
                                 </div>
                             @endif
+                        </div>
+                    </div>
+
+                    <!-- Modal Lacak Status / Timeline -->
+                    <div x-show="trackOpen" x-cloak @keydown.escape.window="trackOpen = false"
+                        class="fixed inset-0 z-[65] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm overflow-y-auto">
+                        <div @click.self="trackOpen = false" class="w-full max-w-2xl my-8">
+                            <div class="bg-slate-900 rounded-3xl border border-slate-700 shadow-2xl overflow-hidden text-left">
+                                <div class="bg-gradient-to-r from-slate-800 to-slate-900 px-6 py-5 border-b border-slate-700 flex items-start justify-between gap-4">
+                                    <div>
+                                        <h3 class="text-base font-black text-white">Lacak Status Peminjaman</h3>
+                                        <p class="text-xs text-slate-400 mt-1">{{ $b->asset?->display_name ?? 'Aset tidak ditemukan' }} — {{ $b->user->name ?? '-' }}</p>
+                                    </div>
+                                    <button type="button" @click="trackOpen = false" aria-label="Tutup"
+                                        class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center font-black transition shrink-0">✕</button>
+                                </div>
+                                <div class="p-6 space-y-4">
+                                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                                        @foreach($trackingSteps as $stepIndex => $step)
+                                            @php $stepStyle = $trackingStyles[$step['state']] ?? $trackingStyles['pending']; @endphp
+                                            <div class="rounded-2xl border p-4 {{ $stepStyle['card'] }}">
+                                                <div class="w-8 h-8 rounded-xl flex items-center justify-center text-xs font-black {{ $stepStyle['dot'] }}">
+                                                    {{ $stepStyle['icon'] }}
+                                                </div>
+                                                <p class="mt-3 text-[10px] font-black uppercase tracking-wider text-slate-400">Tahap {{ $stepIndex + 1 }}</p>
+                                                <h4 class="text-xs font-black mt-0.5 {{ $stepStyle['title'] }}">{{ $step['title'] }}</h4>
+                                                <p class="text-[11px] text-slate-400 leading-relaxed mt-1">{{ $step['description'] }}</p>
+                                                @if($step['date'])
+                                                    <p class="text-[10px] font-mono text-slate-400 mt-2">{{ $step['date'] }}</p>
+                                                @endif
+                                            </div>
+                                        @endforeach
+                                    </div>
+                                    @if($b->admin_note)
+                                        <div class="rounded-2xl border border-violet-500/25 bg-violet-500/10 p-4">
+                                            <p class="text-[10px] font-black uppercase tracking-wider text-violet-300">Catatan Admin</p>
+                                            <p class="text-xs text-slate-200 mt-1 leading-relaxed">{{ $b->admin_note }}</p>
+                                        </div>
+                                    @endif
+                                </div>
+                                <div class="px-6 py-4 border-t border-slate-800 flex justify-end">
+                                    <button type="button" @click="trackOpen = false"
+                                        class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition">Tutup</button>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>

@@ -55,6 +55,38 @@
                 : null;
         @endphp
 
+        @if($isManager)
+            @php
+                $activePeriod = $period ?? 'all';
+                $periodOptions = [
+                    'all' => 'Semua Waktu',
+                    'today' => 'Hari Ini',
+                    'week' => 'Minggu Ini',
+                    'month' => 'Bulan Ini',
+                ];
+            @endphp
+            <div class="bg-slate-900 rounded-3xl border border-slate-800 p-4 sm:p-5 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <p class="text-[10px] font-black uppercase tracking-[0.18em] text-slate-400">Filter Waktu</p>
+                    <p class="text-xs text-slate-400 mt-1">
+                        @if($activePeriod === 'all')
+                            Menampilkan ringkasan seluruh periode peminjaman.
+                        @else
+                            Menampilkan aktivitas peminjaman sejak {{ \Carbon\Carbon::parse($periodStart)->format('d M Y') }}.
+                        @endif
+                    </p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    @foreach($periodOptions as $value => $label)
+                        <a href="{{ route('dashboard', $value === 'all' ? [] : ['period' => $value]) }}"
+                           class="px-4 py-2 rounded-xl text-xs font-bold border transition-all {{ $activePeriod === $value ? 'bg-gradient-to-r from-blue-500 to-violet-600 text-white border-transparent shadow-md shadow-violet-600/25' : 'bg-slate-950 text-slate-300 border-slate-700 hover:border-violet-500/50 hover:text-white' }}">
+                            {{ $label }}
+                        </a>
+                    @endforeach
+                </div>
+            </div>
+        @endif
+
         <!-- Notification for Pending Approval -->
         @if($isManager && ($pendingBorrowingsCount = \App\Models\Borrowing::where('status', 'pending')->count()) > 0)
             <div class="relative overflow-hidden rounded-[32px] bg-gradient-to-r from-amber-500/20 via-amber-500/10 to-transparent border border-amber-500/30 p-6 flex items-center justify-between group">
