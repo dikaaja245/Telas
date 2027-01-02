@@ -14,7 +14,7 @@
             </div>
         @endif
 
-        @if(auth()->check())
+        @if(auth()->check() && auth()->user()->role === 'siswa')
             <!-- PROFIL PEMINJAM (IDENTITY CARD) -->
             <div class="bg-slate-900 rounded-3xl border border-slate-800 p-6 sm:p-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-6 relative overflow-hidden shadow-xl">
                 <div class="absolute top-0 right-0 w-32 h-32 bg-violet-500/5 rounded-full blur-3xl pointer-events-none"></div>
@@ -150,6 +150,26 @@
 
         <!-- KATEGORI & PILIHAN SERI -->
         <div class="space-y-6">
+            <!-- Mobile Category Tabs -->
+            <div class="md:hidden -mx-1">
+                <div class="flex gap-2 overflow-x-auto pb-2 px-1 scrollbar-hide">
+                    <button type="button" @click="$store.catFilter.selected = 'all'"
+                        :class="$store.catFilter.selected === 'all' ? 'bg-[#2563EB] text-white' : 'bg-[#F1F5F9] text-[#0F172A]'"
+                        class="shrink-0 px-4 py-2 rounded-full text-xs font-bold transition whitespace-nowrap">
+                        Semua
+                    </button>
+                    @foreach($categories as $cat)
+                        @if($cat->assets->isNotEmpty())
+                            <button type="button" @click="$store.catFilter.selected = '{{ $cat->id }}'"
+                                :class="$store.catFilter.selected === '{{ $cat->id }}' ? 'bg-[#2563EB] text-white' : 'bg-[#F1F5F9] text-[#0F172A]'"
+                                class="shrink-0 px-4 py-2 rounded-full text-xs font-bold transition whitespace-nowrap">
+                                {{ $cat->name }} ({{ $cat->assets->count() }})
+                            </button>
+                        @endif
+                    @endforeach
+                </div>
+            </div>
+
             @if($categories->isEmpty())
                 <div class="bg-slate-900 rounded-3xl border border-slate-800 p-10 text-center shadow-xl">
                     <div class="w-16 h-16 rounded-2xl bg-slate-800 border border-slate-700 text-violet-300 flex items-center justify-center mx-auto">
@@ -172,9 +192,9 @@
             @endif
             @foreach($categories as $category)
                 @if($category->assets->isNotEmpty())
-                    <div class="catalog-category bg-slate-900 rounded-lg border border-slate-800 overflow-hidden shadow-xl" x-data="{ open: {{ $search !== '' ? 'true' : 'false' }} }" :class="open ? 'is-open' : ''" data-reveal>
+                    <div class="catalog-category bg-slate-900 rounded-lg border border-slate-800 overflow-hidden shadow-xl" x-data="{ open: {{ $search !== '' ? 'true' : 'false' }} }" x-effect="open = ({{ $search !== '' ? 'true' : 'false' }}) || ($store.catAccordion.openId === '{{ $category->id }}')" x-show="$store.catFilter.selected === 'all' || $store.catFilter.selected === '{{ $category->id }}'" :class="open ? 'is-open' : ''" data-reveal>
                         <!-- Tombol Kategori -->
-                        <button @click="open = !open" class="catalog-toggle w-full p-5 text-left flex justify-between items-center hover:bg-slate-800/40 transition cursor-pointer">
+                        <button @click="open = !open; if (open) { $store.catAccordion.openId = '{{ $category->id }}' }" class="catalog-toggle w-full p-5 text-left flex justify-between items-center hover:bg-slate-800/40 transition cursor-pointer">
                             <div class="flex items-center space-x-4">
                                 <div>
                                     <h4 class="text-xl font-black text-white tracking-wide">{{ $category->name }}</h4>
@@ -275,43 +295,43 @@
                                 @if(! $outOfStock)
                                 <!-- Modal Form Peminjaman -->
                                 <x-modal name="borrow-{{ $asset->id }}" focusable>
-                                    <div class="bg-gradient-to-br from-slate-900 via-slate-900 to-blue-950 p-8 rounded-[36px] shadow-2xl text-white relative overflow-hidden border border-slate-700">
-                                        <div class="absolute -top-16 -right-16 w-48 h-48 bg-violet-500/10 rounded-full blur-2xl pointer-events-none"></div>
-                                        <div class="absolute -bottom-16 -left-16 w-48 h-48 bg-blue-400/10 rounded-full blur-2xl pointer-events-none"></div>
+                                    <div class="bg-gradient-to-br from-slate-900 via-slate-900 to-blue-950 p-4 sm:p-6 rounded-[28px] shadow-2xl text-white relative overflow-hidden border border-slate-700 max-h-[90vh] flex flex-col">
+                                        <div class="absolute -top-8 -right-8 w-32 h-32 bg-violet-500/10 rounded-full blur-2xl pointer-events-none"></div>
+                                        <div class="absolute -bottom-8 -left-8 w-32 h-32 bg-blue-400/10 rounded-full blur-2xl pointer-events-none"></div>
 
-                                        <form action="{{ route('borrowings.store') }}" method="POST" enctype="multipart/form-data" class="relative z-10 space-y-5">
+                                        <form action="{{ route('borrowings.store') }}" method="POST" enctype="multipart/form-data" class="relative z-10 flex-1 space-y-3 overflow-y-auto pr-2">
                                             @csrf
                                             <input type="hidden" name="asset_id" value="{{ $asset->id }}">
                                             
                                             <div class="flex items-center justify-between">
-                                                <h2 class="text-2xl font-black tracking-tight text-white">Form Peminjaman Aset</h2>
-                                                <div class="bg-slate-800 px-3 py-1.5 rounded-full border border-slate-700 text-[11px] font-mono font-bold text-violet-300">
+                                                <h2 class="text-lg font-black tracking-tight text-white">Form Peminjaman Aset</h2>
+                                                <div class="bg-slate-800 px-2 py-1 rounded-full border border-slate-700 text-[10px] font-mono font-bold text-violet-300">
                                                     {{ auth()->user()->name ?? 'Siswa' }}
                                                 </div>
                                             </div>
 
-                                            <div class="space-y-4 text-left">
+                                            <div class="space-y-3 text-left">
                                                 <!-- KODE ASET -->
                                                 <div>
-                                                    <label class="block text-[11px] font-black uppercase tracking-wider text-slate-400 mb-1.5">KODE ASET</label>
-                                                    <div class="bg-slate-800/80 border border-slate-700 rounded-2xl px-4 py-3 text-sm text-white font-mono flex items-center justify-between">
+                                                    <label class="block text-[10px] font-black uppercase tracking-wider text-slate-400 mb-1">KODE ASET</label>
+                                                    <div class="bg-slate-800/80 border border-slate-700 rounded-2xl px-3 py-2 text-xs text-white font-mono flex items-center justify-between">
                                                         <span>{{ $asset->asset_code }} — {{ $asset->display_name }}</span>
                                                         <span class="text-xs bg-violet-500/10 border border-violet-500/25 px-2 py-0.5 rounded-lg text-violet-300">Ready: {{ $asset->available_stock }}</span>
                                                     </div>
                                                 </div>
 
                                                 <!-- JUMLAH PINJAM & TANGGAL -->
-                                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                                     <div>
-                                                        <label class="block text-[11px] font-black uppercase tracking-wider text-slate-400 mb-1.5">JUMLAH PINJAM</label>
+                                                        <label class="block text-[10px] font-black uppercase tracking-wider text-slate-400 mb-1">JUMLAH PINJAM</label>
                                                         <div class="relative">
-                                                            <input type="number" name="quantity" class="w-full bg-slate-800/80 border border-slate-700 rounded-2xl text-sm text-white placeholder-slate-400 p-3.5 focus:border-violet-400 focus:ring-2 focus:ring-violet-400/30" placeholder="1" min="1" max="{{ $asset->available_stock }}" required>
+                                                            <input type="number" name="quantity" class="w-full bg-slate-800/80 border border-slate-700 rounded-2xl text-xs text-white placeholder-slate-400 p-3 focus:border-violet-400 focus:ring-2 focus:ring-violet-400/30" placeholder="1" min="1" max="{{ $asset->available_stock }}" required>
                                                         </div>
                                                     </div>
                                                     <div>
-                                                        <label class="block text-[11px] font-black uppercase tracking-wider text-slate-400 mb-1.5">TANGGAL KEMBALI</label>
+                                                        <label class="block text-[10px] font-black uppercase tracking-wider text-slate-400 mb-1">TANGGAL KEMBALI</label>
                                                         <div class="relative">
-                                                            <input type="date" name="return_plan_date" class="w-full bg-slate-800/80 border border-slate-700 rounded-2xl text-xs text-white p-3.5 focus:border-violet-400 focus:ring-2 focus:ring-violet-400/30" required>
+                                                            <input type="date" name="return_plan_date" class="w-full bg-slate-800/80 border border-slate-700 rounded-2xl text-xs text-white p-3 focus:border-violet-400 focus:ring-2 focus:ring-violet-400/30" required>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -320,27 +340,27 @@
 
                                                 <!-- TUJUAN PEMINJAMAN -->
                                                 <div>
-                                                    <label class="block text-[11px] font-black uppercase tracking-wider text-slate-400 mb-1.5">TUJUAN PEMINJAMAN</label>
-                                                    <textarea name="purpose" rows="2" class="w-full bg-slate-800/80 border border-slate-700 rounded-2xl text-sm text-white placeholder-slate-400 p-3.5 focus:border-violet-400 focus:ring-2 focus:ring-violet-400/30" placeholder="Contoh: Praktikum Jaringan Komputer" required></textarea>
+                                                    <label class="block text-[10px] font-black uppercase tracking-wider text-slate-400 mb-1">TUJUAN PEMINJAMAN</label>
+                                                    <textarea name="purpose" rows="2" class="w-full bg-slate-800/80 border border-slate-700 rounded-2xl text-xs text-white placeholder-slate-400 p-3 focus:border-violet-400 focus:ring-2 focus:ring-violet-400/30" placeholder="Contoh: Praktikum Jaringan Komputer" required></textarea>
                                                 </div>
 
                                                 <!-- UPLOAD BUKTI FOTO -->
                                                 <div>
-                                                    <label class="block text-[11px] font-black uppercase tracking-wider text-slate-400 mb-1.5">UPLOAD BUKTI FOTO KONDISI AWAL PINJAM</label>
-                                                    <label class="flex flex-col items-center justify-center w-full h-24 border-2 border-slate-700 border-dashed rounded-2xl cursor-pointer bg-slate-800/40 hover:bg-slate-800 transition group">
-                                                        <div class="flex flex-col items-center justify-center pt-2 pb-3">
-                                                            <svg class="w-6 h-6 mb-1 text-violet-300 group-hover:scale-110 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+                                                    <label class="block text-[10px] font-black uppercase tracking-wider text-slate-400 mb-1">UPLOAD BUKTI FOTO KONDISI AWAL PINJAM</label>
+                                                    <label class="flex flex-col items-center justify-center w-full h-20 border-2 border-slate-700 border-dashed rounded-2xl cursor-pointer bg-slate-800/40 hover:bg-slate-800 transition group">
+                                                        <div class="flex flex-col items-center justify-center pt-1 pb-2">
+                                                            <svg class="w-5 h-5 mb-1 text-violet-300 group-hover:scale-110 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
                                                             <p class="text-xs text-slate-300 font-medium"><span class="font-bold text-white">Klik untuk upload</span> atau seret file foto</p>
-                                                            <p class="text-[10px] text-slate-400">PNG, JPG atau JPEG (Maks. 2MB)</p>
+                                                            <p class="text-[9px] text-slate-400">PNG, JPG atau JPEG (Maks. 2MB)</p>
                                                         </div>
                                                         <input type="file" name="handover_photo" accept="image/*" class="hidden" required>
                                                     </label>
                                                 </div>
                                             </div>
 
-                                            <div class="mt-6 flex items-center justify-end space-x-3 pt-2 border-t border-slate-800">
-                                                <button type="button" x-on:click="$dispatch('close')" class="text-slate-400 font-bold text-xs hover:text-white px-4 py-2.5 transition">Batal</button>
-                                                <button type="submit" class="catalog-borrow-btn bg-gradient-to-r from-blue-500 to-violet-600 hover:from-blue-400 hover:to-violet-500 text-white font-black text-xs px-8 py-3 rounded-2xl shadow-xl shadow-violet-600/25 transition flex items-center space-x-2 uppercase tracking-widest">
+                                            <div class="mt-4 flex items-center justify-end space-x-2 pt-1 border-t border-slate-800">
+                                                <button type="button" x-on:click="$dispatch('close')" class="text-slate-400 font-bold text-xs hover:text-white px-3 py-2 transition">Batal</button>
+                                                <button type="submit" class="catalog-borrow-btn bg-gradient-to-r from-blue-500 to-violet-600 hover:from-blue-400 hover:to-violet-500 text-white font-black text-xs px-6 py-2.5 rounded-2xl shadow-xl shadow-violet-600/25 transition flex items-center space-x-2 uppercase tracking-widest">
                                                     <span>Submit</span>
                                                 </button>
                                             </div>
@@ -359,6 +379,8 @@
     </div>
 
 <style>
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+.scrollbar-hide::-webkit-scrollbar { display: none; }
 @media (max-width: 639px) {
     .catalog-asset-card { padding: 0.6rem; }
     .catalog-asset-card h5 { font-size: 0.7rem; }
@@ -367,4 +389,10 @@
     .catalog-asset-card .text-\[9px\] { font-size: 0.55rem; }
 }
 </style>
+<script>
+document.addEventListener('alpine:init', () => {
+    Alpine.store('catFilter', { selected: 'all' });
+    Alpine.store('catAccordion', { openId: null });
+});
+</script>
 </x-app-layout>

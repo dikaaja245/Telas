@@ -9,7 +9,7 @@
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:300,400,500,600,700,800&display=swap" rel="stylesheet" />
+        <link href="https://fonts.bunny.net/css?family=manrope:400,500,600,700,800&display=swap" rel="stylesheet" />
 
         <!-- Scripts -->
         <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js"></script>
@@ -86,13 +86,26 @@
                     : (document.documentElement.classList.contains('light') ? 'light' : 'dark');
 
                 document.querySelectorAll('.theme-toggle-icon').forEach(el => {
-                    el.textContent = current === 'light' ? '☀️' : '🌙';
+                    const isLight = current === 'light';
+                    el.innerHTML = isLight
+                        ? `<svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>`
+                        : `<svg class="w-4 h-4 text-indigo-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
                 });
 
                 document.querySelectorAll('.theme-toggle').forEach(el => {
-                    el.setAttribute('title', current === 'light' ? 'Ubah ke Mode Gelap' : 'Ubah ke Mode Terang');
+                    const isLight = current === 'light';
+                    el.setAttribute('title', isLight ? 'Ubah ke Mode Gelap' : 'Ubah ke Mode Terang');
                     el.setAttribute('aria-label', el.getAttribute('title'));
-                    el.setAttribute('aria-pressed', current === 'light' ? 'true' : 'false');
+                    el.setAttribute('aria-pressed', isLight ? 'true' : 'false');
+                    
+                    // Update styling based on current state
+                    if (isLight) {
+                        el.classList.remove('bg-slate-900', 'border-slate-800', 'text-slate-400', 'hover:text-white', 'hover:border-violet-500/40');
+                        el.classList.add('bg-[#eef2ff]', 'border-[#c7d2fe]', 'text-indigo-600', 'hover:text-indigo-700', 'hover:bg-[#e0e7ff]');
+                    } else {
+                        el.classList.remove('bg-[#eef2ff]', 'border-[#c7d2fe]', 'text-indigo-600', 'hover:text-indigo-700', 'hover:bg-[#e0e7ff]');
+                        el.classList.add('bg-slate-900', 'border-slate-800', 'text-slate-400', 'hover:text-white', 'hover:border-violet-500/40');
+                    }
                 });
             }
             if (! TELAS_FORCE_DARK && localStorage.getItem('telas_theme') === 'light') {
@@ -111,10 +124,12 @@
         <style>
             [x-cloak] { display: none !important; }
             body { 
-                font-family: 'Plus Jakarta Sans', sans-serif; 
+                font-family: 'Manrope', sans-serif; 
                 -webkit-font-smoothing: antialiased;
                 -moz-osx-font-smoothing: grayscale;
                 font-size: 0.925rem; /* Ukuran dasar sedikit lebih proporsional & elegan */
+                line-height: 1.65;
+                letter-spacing: -0.005em;
             }
             ::-webkit-scrollbar { width: 6px; }
             ::-webkit-scrollbar-track { background: #0f172a; }
@@ -163,7 +178,7 @@
         <div class="min-h-screen flex p-0 overflow-hidden">
             @unless($hideSidebar ?? false)
             <!-- Sidebar Container -->
-            <div :class="sidebarOpen ? 'w-72 overflow-hidden' : 'w-20 overflow-visible'"
+            <div :class="sidebarOpen ? 'w-72 overflow-y-auto' : 'w-20 overflow-visible'"
                 class="hidden md:block flex-shrink-0 transition-all duration-300 ease-in-out z-50 border-r border-slate-800/60 bg-slate-900">
                 @include('layouts.sidebar')
             </div>
@@ -182,17 +197,23 @@
                             </svg>
                         </button>
                         @endunless
-                        <nav class="hidden md:flex items-center gap-1.5 text-[11px] font-black uppercase tracking-[0.2em] text-slate-200">
-                            <span class="tracking-widest">{{ request()->route()->getName() }}</span>
-                        </nav>
+<nav class="flex md:hidden flex-col items-start gap-0 text-[11px] font-black uppercase tracking-[0.2em] text-slate-200 min-w-0 leading-tight">
+                        <span class="tracking-widest text-white">TELAS</span>
+                        <span class="text-[9px] text-slate-400 font-semibold normal-case tracking-normal">Telkom Equipment Leading &amp; Aset System</span>
+                    </nav>
                     </div>
 
                     <!-- User Actions -->
                     <div class="flex items-center gap-2.5">
                         <button type="button" onclick="toggleTheme()"
-                            class="theme-toggle p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:border-violet-500/40 shadow-xl transition-all"
+                            class="theme-toggle p-2.5 rounded-2xl bg-[#eef2ff] border border-[#c7d2fe] text-indigo-600 hover:text-indigo-700 hover:bg-[#e0e7ff] shadow-md shadow-indigo-500/10 transition-all"
                             title="Ubah ke Mode Terang" aria-label="Ubah ke Mode Terang" aria-pressed="false">
-                            <span class="theme-toggle-icon text-xs leading-none">🌙</span>
+                            <span class="theme-toggle-icon inline-flex items-center justify-center">
+                                <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                    <circle cx="12" cy="12" r="4"/>
+                                    <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/>
+                                </svg>
+                            </span>
                         </button>
 
                         <!-- Notification Bell -->
@@ -255,7 +276,7 @@
                 </header>
 
                 <!-- Page Content Wrapper -->
-                <div class="page-enter flex-1 overflow-y-auto custom-scrollbar">
+                <div class="page-enter flex-1 overflow-y-auto custom-scrollbar pb-20 md:pb-12">
                     @isset($header)
                         <div class="px-8 pt-10 pb-6">
                             {{ $header }}
@@ -270,7 +291,7 @@
             
             @unless($hideSidebar ?? false)
             <!-- Mobile Sidebar -->
-            <div x-show="sidebarOpen" x-cloak class="fixed inset-0 z-[60] md:hidden">
+            <div x-show="sidebarOpen" x-cloak class="hidden">
                 <div class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm" @click="sidebarOpen = false"></div>
                 <div class="fixed inset-y-0 left-0 w-72 bg-slate-900 shadow-2xl border-r border-slate-800">
                     @include('layouts.sidebar')
@@ -278,5 +299,38 @@
             </div>
             @endunless
         </div>
-    </body>
+    @unless($hideSidebar ?? false)
+    @if(auth()->check())
+    <nav class="md:hidden fixed bottom-4 left-4 right-4 z-50">
+        <div class="mx-auto max-w-md bg-[#141223] rounded-full px-3 py-2 flex items-center justify-around shadow-lg">
+            <a href="{{ route('dashboard') }}" class="flex items-center justify-center transition-all duration-300 {{ request()->routeIs('dashboard') ? 'bg-white text-[#141223] rounded-full px-4 py-2 gap-2' : 'text-[#8E8B9E] px-2 py-2' }}">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                @if(request()->routeIs('dashboard'))<span class="text-xs font-bold">Home</span>@endif
+            </a>
+            <a href="{{ route('borrowings.catalog') }}" class="flex items-center justify-center transition-all duration-300 {{ request()->routeIs('borrowings.catalog') ? 'bg-white text-[#141223] rounded-full px-4 py-2 gap-2' : 'text-[#8E8B9E] px-2 py-2' }}">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+                @if(request()->routeIs('borrowings.catalog'))<span class="text-xs font-bold">Peminjaman</span>@endif
+            </a>
+            <a href="{{ route('borrowings.index') }}" class="flex items-center justify-center transition-all duration-300 {{ request()->routeIs('borrowings.index') ? 'bg-white text-[#141223] rounded-full px-4 py-2 gap-2' : 'text-[#8E8B9E] px-2 py-2' }}">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                @if(request()->routeIs('borrowings.index'))<span class="text-xs font-bold">Riwayat</span>@endif
+            </a>
+            @if(auth()->user()->role === 'admin')
+            <a href="{{ route('admin.assets.index') }}" class="flex items-center justify-center transition-all duration-300 {{ request()->routeIs('admin.assets.*') ? 'bg-white text-[#141223] rounded-full px-4 py-2 gap-2' : 'text-[#8E8B9E] px-2 py-2' }}">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+                @if(request()->routeIs('admin.assets.*'))<span class="text-xs font-bold">Aset</span>@endif
+            </a>
+            @endif
+            <form method="POST" action="{{ route('logout') }}" onsubmit="return confirm('Yakin ingin keluar?')" class="flex items-center justify-center transition-all duration-300 text-[#8E8B9E] hover:text-white px-2 py-2">
+                @csrf
+                <button type="submit" class="flex items-center justify-center w-full h-full p-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>
+                    <span class="text-[9px] font-bold">Keluar</span>
+                </button>
+            </form>
+        </div>
+    </nav>
+    @endif
+    @endunless
+</body>
 </html>

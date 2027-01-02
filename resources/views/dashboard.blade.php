@@ -7,6 +7,34 @@
         </div>
     </x-slot>
 
+    <!-- Mobile Beranda View -->
+    <div class="md:hidden px-4 pt-6 pb-12 space-y-6">
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl p-5 shadow-xl">
+            <div class="flex items-center justify-between mb-5">
+                <div>
+                    <span class="text-xs font-black text-violet-300 uppercase tracking-widest">Sistem Aset</span>
+                </div>
+                <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-blue-500 to-violet-600 flex items-center justify-center text-white font-black shadow-md">
+                    {{ substr(auth()->user()->name ?? 'T', 0, 1) }}
+                </div>
+            </div>
+            <h2 class="text-xl font-black text-white mb-2 tracking-tight">Selamat Datang di Beranda</h2>
+            <p class="text-slate-400 text-sm leading-relaxed mb-6">Kelola inventaris sekolah, periksa stok aset, dan ajukan peminjaman peralatan praktik dengan mudah dan terstruktur.</p>
+            <a href="{{ route('borrowings.catalog') }}" class="w-full bg-gradient-to-r from-blue-500 to-violet-600 hover:from-blue-400 hover:to-violet-500 text-white font-black text-base py-4 rounded-2xl shadow-lg shadow-violet-600/25 transition flex items-center justify-center gap-2 uppercase tracking-widest text-sm font-bold">
+                <span>📦</span>
+                <span>MASUK KE SISTEM ASET</span>
+            </a>
+            <div class="mt-4 space-y-2">
+                <a href="{{ route('borrowings.index') }}" class="w-full flex items-center justify-center gap-2 p-3 rounded-2xl border border-slate-700 bg-slate-950/50 text-slate-300 hover:bg-slate-800 hover:text-white transition text-center text-sm font-semibold uppercase tracking-wider">
+                    <span>📋</span> <span>Panduan Peminjaman</span>
+                </a>
+                <a href="{{ route('dashboard') }}" class="w-full flex items-center justify-center gap-2 p-3 rounded-2xl border border-slate-700 bg-slate-950/50 text-slate-300 hover:bg-slate-800 hover:text-white transition text-center text-sm font-semibold uppercase tracking-wider">
+                    <span>ℹ️</span> <span>Tentang Sistem</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
     <div class="space-y-8">
         @php
             $isManager = in_array(auth()->user()->role, ['admin', 'kajur']);

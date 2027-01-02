@@ -6,7 +6,7 @@
     <title>{{ config('app.name', 'TELAS') }} — Sistem Informasi Peminjaman Aset Sekolah</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <script>
         function setThemeIcon(theme) {
@@ -16,8 +16,8 @@
             }
 
             icon.innerHTML = theme === 'light'
-                ? '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>'
-                : '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+                ? '<svg class="w-5 h-5 text-amber-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>'
+                : '<svg class="w-5 h-5 text-indigo-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
         }
 
         function toggleTheme() {
@@ -52,12 +52,43 @@
             }
             setThemeIcon(document.documentElement.classList.contains('light') ? 'light' : 'dark');
             reveal();
+
+            document.querySelectorAll('.hero-desc-type').forEach((el) => {
+                const text = el.textContent.trim();
+                el.setAttribute('aria-label', text);
+                el.textContent = '';
+                let letterIndex = 0;
+
+                text.split(/(\s+)/).forEach((part) => {
+                    if (part === '') {
+                        return;
+                    }
+                    if (/^\s+$/.test(part)) {
+                        el.appendChild(document.createTextNode(part));
+                        return;
+                    }
+                    const word = document.createElement('span');
+                    word.className = 'type-word';
+                    part.split('').forEach((ch) => {
+                        const letter = document.createElement('span');
+                        letter.className = 'type-letter';
+                        letter.style.setProperty('--i', letterIndex++);
+                        letter.textContent = ch;
+                        word.appendChild(letter);
+                    });
+                    el.appendChild(word);
+                });
+
+                el.classList.add('is-ready');
+            });
         });
     </script>
     <style>
         body { 
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-family: 'Manrope', sans-serif;
             font-size: 0.925rem;
+            line-height: 1.65;
+            letter-spacing: -0.005em;
         }
         html { scroll-behavior: smooth; }
         html.light body { background-color: #f8fafc !important; color: #0f172a !important; }
@@ -327,9 +358,231 @@
                 opacity: 1;
             }
         }
+        /* Hero description: sequential letter highlight */
+        .hero-desc-type {
+            visibility: hidden;
+        }
+        .hero-desc-type.is-ready {
+            visibility: visible;
+        }
+        .hero-desc-type .type-word {
+            display: inline-block;
+            white-space: nowrap;
+        }
+        .hero-desc-type .type-letter {
+            display: inline-block;
+            opacity: 0.18;
+            animation: letterHighlight 0.55s ease forwards;
+            animation-delay: calc(0.3s + var(--i, 0) * 0.024s);
+        }
+        @keyframes letterHighlight {
+            0% {
+                opacity: 0.18;
+                text-shadow: none;
+            }
+            55% {
+                opacity: 1;
+                text-shadow: 0 0 12px currentColor;
+            }
+            100% {
+                opacity: 1;
+                text-shadow: none;
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .hero-desc-type .type-letter {
+                animation: none;
+                opacity: 1;
+            }
+        }
+        /* Clean Apple-style Coverflow Carousel */
+        .coverflow-container {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            padding: 40px 0;
+            perspective: 1200px;
+            height: 360px;
+            --coverflow-gap: 228px;
+        }
+        .coverflow-track {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            pointer-events: none; /* Let clicks pass to absolute children */
+        }
+        .coverflow-card {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            background: linear-gradient(135deg, rgba(30, 27, 75, 0.9), rgba(49, 46, 129, 0.85)) !important;
+            color: #ffffff !important;
+            border-radius: 16px !important;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.6s ease;
+            width: 200px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            cursor: pointer;
+            border: 1px solid rgba(129, 140, 248, 0.3) !important;
+            user-select: none;
+            backface-visibility: hidden;
+            pointer-events: auto; /* Enable clicks on cards */
+        }
+        .coverflow-card h3 {
+            color: #ffffff !important;
+        }
+        .coverflow-card p {
+            color: #a5b4fc !important;
+        }
+        html.light .coverflow-card {
+            background: #ffffff !important;
+            color: #111827 !important;
+            border: 1px solid rgba(0,0,0,0.08) !important;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15) !important;
+        }
+        html.light .coverflow-card h3 {
+            color: #111827 !important;
+        }
+        html.light .coverflow-card p {
+            color: #6b7280 !important;
+        }
+        @media (max-width: 640px) {
+            .coverflow-container {
+                height: 320px;
+                --coverflow-gap: 156px;
+            }
+            .coverflow-card {
+                width: 150px;
+                padding: 14px;
+            }
+        }
+
+        /* ============================================================
+           MOBILE (<= 768px) OPTIMIZATION - TELAS LANDING
+           All desktop/tablet layouts remain unchanged.
+           ============================================================ */
+        .mobile-more { display: block; }
+        .mobile-more.is-open { display: block; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+
+        /* Mobile tab content switching */
+        .mobile-hidden { display: block; }
+
+        @media (max-width: 768px) {
+            .mobile-hidden { display: none !important; }
+            .tentang-cards { display: none !important; }
+        }
+
+        @media (max-width: 768px) {
+            /* keep hero clear of fixed mobile tab nav */
+            #home { padding-top: 7rem !important; }
+        }
+
+        @media (max-width: 768px) {
+            /* Header: slim, aligned, compact */
+            nav > div.max-w-7xl { h-20 !important; padding-top: 0.5rem !important; padding-bottom: 0.5rem !important; }
+            nav > div.max-w-7xl { height: 3.5rem !important; }
+            nav .text-[10px] { font-size: 9px !important; }
+            nav .text-lg { font-size: 1.05rem !important; }
+
+            /* Hero: compact, buttons side-by-side, small illustration */
+            #home { padding-top: 4.5rem !important; padding-bottom: 2rem !important; }
+            #home .max-w-7xl > div:first-child > h1 { font-size: 1.75rem !important; }
+            #home .space-y-7 { gap: 1rem !important; }
+            #home .hero-desc-type { font-size: 0.95rem !important; }
+            #home .flex.flex-col.sm:flex-row { flex-direction: row !important; gap: 0.75rem !important; flex-wrap: wrap; }
+            #home .flex.flex-col.sm:flex-row a { padding: 0.875rem 1.25rem !important; font-size: 0.85rem !important; }
+            #home .w-full img.hero-illustration,
+            #home .hero-illustration { max-width: 220px !important; margin-left: auto; margin-right: auto; }
+            #home .grid { gap: 1.5rem !important; }
+
+            /* About / Tentang: tighter, show more via toggle */
+            #tentang { padding-top: 2.5rem !important; padding-bottom: 2.5rem !important; }
+            .keunggulan-text { gap: 1rem !important; }
+
+            /* About paragraphs toggle on mobile */
+            @media (max-width: 768px) {
+                .mobile-more { display: none !important; }
+                .mobile-more.is-open { display: block !important; }
+            }
+
+            /* Feature cards: horizontal snap carousel, one card height */
+            .lg\:col-span-7.grid { display: flex !important; overflow-x: auto !important; scroll-snap-type: x mandatory !important; gap: 1rem !important; padding-bottom: 1rem !important; -webkit-overflow-scrolling: touch; }
+            .lg\:col-span-7.grid > div { flex: 0 0 82% !important; scroll-snap-align: center !important; margin-right: 1rem; }
+
+            /* Flow Peminjaman: accordion (stack + detail below) */
+            #panduan .grid.sm\:grid-cols-2 { display: flex !important; flex-direction: column !important; gap: 0 !important; }
+            #panduan .space-y-4 { order: 1 !important; }
+            #panduan .panel-detail-steps { order: 2 !important; margin-top: 0.5rem !important; }
+            #panduan .feature-step-card { padding: 1rem 1.25rem !important; }
+            #panduan .panel-detail-steps { padding: 1.5rem !important; min-height: 0 !important; }
+
+            /* Kategori carousel padding fixed */
+            #katalog .coverflow-container { padding: 20px 0 !important; }
+
+            /* Keunggulan & CTA: tighter */
+            #tentang .cta-panel { padding: 1.5rem !important; }
+
+            /* Footer: 2 columns for info/nav, compact */
+            footer .grid { grid-template-columns: 1fr 1fr !important; gap: 1.5rem !important; }
+            footer .py-10 { padding-top: 1.5rem !important; padding-bottom: 1.5rem !important; }
+        }
+
+        @media (max-width: 640px) {
+            /* very small screens: hero even more compact */
+            #home .space-y-7 > h1 { font-size: 1.5rem !important; }
+            #home .hero-desc-type { font-size: 0.9rem !important; }
+            #home .w-full img.hero-illustration,
+            #home .hero-illustration { max-width: 190px !important; }
+        }
     </style>
 </head>
-<body class="bg-[#060818] text-slate-100 antialiased selection:bg-indigo-600 selection:text-white">
+<body class="bg-[#060818] text-slate-100 antialiased selection:bg-indigo-600 selection:text-white" x-data="{
+        activeTab: 'home',
+        panduanActive: 1,
+        lastTap: 0,
+        init() {
+const ids = ['home','katalog','panduan','tentang'];
+                const onScroll = () => {
+                    if (window.innerWidth <= 768) return; // mobile: manual tab switching (avoid shake)
+                    if (this._progScroll) return;
+                    const doc = document.documentElement;
+                    const atBottom = window.scrollY > 0 && (window.scrollY + window.innerHeight) >= (doc.scrollHeight - 5);
+                    if (atBottom) { this.activeTab = 'tentang'; return; }
+                    const y = window.scrollY + 140;
+                    let current = 'home';
+                    for (const id of ids) {
+                        const el = document.getElementById(id);
+                        if (!el) continue;
+                        if (el.classList.contains('mobile-hidden')) continue;
+                        if (el.offsetTop <= y) current = id;
+                    }
+                    this.activeTab = current;
+                };
+            window.addEventListener('scroll', onScroll, { passive: true });
+            window.addEventListener('resize', onScroll, { passive: true });
+            onScroll();
+        },
+        goTab(id) {
+            this.activeTab = id;
+            const el = document.getElementById(id);
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth' });
+            }
+            setTimeout(() => {
+                const section = document.getElementById(id);
+                if (section) {
+                    section.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(node => node.classList.add('active'));
+                }
+            }, 120);
+        }
+    }">
 
     <!-- Navbar -->
     <nav class="fixed top-0 left-0 right-0 z-50 bg-[#070a1d]/80 backdrop-blur-xl border-b border-indigo-500/10">
@@ -380,7 +633,7 @@
             <div class="flex items-center gap-4">
                 <!-- Theme Switcher -->
                 <button onclick="toggleTheme()" class="landing-theme-toggle p-2.5 rounded-2xl bg-indigo-950/50 border border-indigo-400/20 text-indigo-300 hover:text-white transition-all shadow-inner" title="Ubah Tema" aria-label="Ubah Tema">
-                    <span id="theme-icon" class="inline-flex items-center justify-center"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+                    <span id="theme-icon" class="inline-flex items-center justify-center"><svg class="w-5 h-5 text-indigo-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
                 </button>
 
                 <a href="{{ route('login') }}" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-sm font-bold shadow-lg shadow-indigo-600/25 hover:from-blue-500 hover:to-indigo-500 transition-all">
@@ -391,8 +644,18 @@
         </div>
     </nav>
 
+    <!-- Mobile Tab Navigation -->
+    <nav class="md:hidden fixed top-[3.5rem] left-0 right-0 z-40 bg-[#070a1d]/95 backdrop-blur-xl border-b border-indigo-500/10">
+        <div class="flex items-center whitespace-nowrap overflow-x-auto scrollbar-hide">
+            <a href="#home" @click="goTab('home')" :class="activeTab === 'home' ? 'text-white border-b-2 border-indigo-400' : 'text-indigo-200/70 hover:text-white'" class="flex-1 text-center py-2.5 text-[12px] font-bold tracking-wide border-b-2 border-transparent transition-colors shrink-0 px-3">Beranda</a>
+            <a href="#katalog" @click="goTab('katalog')" :class="activeTab === 'katalog' ? 'text-white border-b-2 border-indigo-400' : 'text-indigo-200/70 hover:text-white'" class="flex-1 text-center py-2.5 text-[12px] font-bold tracking-wide border-b-2 border-transparent transition-colors shrink-0 px-3">Daftar Aset</a>
+            <a href="#panduan" @click="goTab('panduan')" :class="activeTab === 'panduan' ? 'text-white border-b-2 border-indigo-400' : 'text-indigo-200/70 hover:text-white'" class="flex-1 text-center py-2.5 text-[12px] font-bold tracking-wide border-b-2 border-transparent transition-colors shrink-0 px-3">Panduan</a>
+            <a href="#tentang" @click="goTab('tentang')" :class="activeTab === 'tentang' ? 'text-white border-b-2 border-indigo-400' : 'text-indigo-200/70 hover:text-white'" class="flex-1 text-center py-2.5 text-[12px] font-bold tracking-wide border-b-2 border-transparent transition-colors shrink-0 px-3">Tentang</a>
+        </div>
+    </nav>
+
     <!-- Hero Section -->
-    <section id="home" class="relative overflow-hidden pt-32 pb-16 px-6 bg-gradient-to-br from-blue-950/40 via-[#070b22] to-purple-950/40">
+    <section id="home" class="tab-section relative overflow-hidden pt-32 pb-16 px-6 bg-gradient-to-br from-blue-950/40 via-[#070b22] to-purple-950/40" :class="activeTab === 'home' ? '' : 'mobile-hidden'">
         <div class="absolute inset-0 -z-10 pointer-events-none overflow-hidden" aria-hidden="true">
             <!-- Gambar di pojok kanan atas, samar -->
             <div class="absolute top-0 right-0 w-1/3 h-1/2 bg-cover bg-left-top opacity-20 filter grayscale" style="background-image: url('{{ asset('images/bg-telas.jpg') }}'); -webkit-mask-image: linear-gradient(to bottom, black, transparent);"></div>
@@ -412,7 +675,7 @@
                     Sistem Informasi <span class="bg-gradient-to-r from-blue-400 via-indigo-400 to-purple-400 bg-clip-text text-transparent">Peminjaman Aset</span> Sekolah
                 </h1>
 
-                <p class="text-lg text-indigo-100/70 leading-relaxed max-w-xl" style="animation: fadeInSlow 5s ease-in-out forwards; opacity: 0;">
+                <p class="hero-desc-type text-lg text-indigo-100/70 leading-relaxed max-w-xl">
                     Platform digital modern untuk mengelola inventaris sekolah, memantau ketersediaan alat praktik secara real-time, dan memproses peminjaman aset dengan cepat, transparan, dan terdata.
                 </p>
 
@@ -454,10 +717,10 @@
 
 
     <!-- Fungsi Utama Sistem / Metodologi -->
-    <section class="py-16 px-6 bg-gradient-to-b from-indigo-950/30 via-[#080b22] to-transparent border-y border-indigo-500/10">
+    <section class="tab-section py-16 px-6 bg-gradient-to-b from-indigo-950/30 via-[#080b22] to-transparent border-y border-indigo-500/10" :class="activeTab === 'home' ? '' : 'mobile-hidden'">
         <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <!-- Left Column -->
-            <div class="lg:col-span-5 reveal space-y-5">
+            <div class="lg:col-span-5 reveal space-y-5" x-data="{ showMore: false }">
                 <div>
                     <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-indigo-400 mb-2">TENTANG KAMI</p>
                     <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-white leading-tight">Manajemen Aset &amp; Peminjaman Profesional</h2>
@@ -465,12 +728,18 @@
                 <p class="text-indigo-100/80 text-sm leading-relaxed">
                     TELAS hadir untuk membantu sekolah dan institusi pendidikan mengelola inventaris perangkat, laptop, dan alat jaringan secara analitis, terstruktur, dan transparan.
                 </p>
-                <p class="text-indigo-200/60 text-sm leading-relaxed">
-                    Platform kami dapat digunakan oleh siswa, guru, maupun pengelola aset (admin/kajur) untuk memantau ketersediaan stok, mengajukan peminjaman digital, hingga mencatat riwayat pemeliharaan secara real-time.
-                </p>
-                <p class="text-indigo-200/60 text-sm leading-relaxed">
-                    Dengan memadukan teknologi web modern dan alur kerja verifikasi yang ketat, TELAS menyederhanakan proses administrasi peminjaman tanpa mengorbankan akurasi data dan keamanan aset sekolah.
-                </p>
+                <div class="mobile-more" :class="{ 'is-open': showMore }">
+                    <p class="text-indigo-200/60 text-sm leading-relaxed">
+                        Platform kami dapat digunakan oleh siswa, guru, maupun pengelola aset (admin/kajur) untuk memantau ketersediaan stok, mengajukan peminjaman digital, hingga mencatat riwayat pemeliharaan secara real-time.
+                    </p>
+                    <p class="text-indigo-200/60 text-sm leading-relaxed mt-3">
+                        Dengan memadukan teknologi web modern dan alur kerja verifikasi yang ketat, TELAS menyederhanakan proses administrasi peminjaman tanpa mengorbankan akurasi data dan keamanan aset sekolah.
+                    </p>
+                </div>
+                <button type="button" @click="showMore = !showMore" class="md:hidden flex items-center gap-2 text-indigo-300 hover:text-indigo-200 text-sm font-semibold">
+                    <span x-text="showMore ? 'Sembunyikan' : 'Baca selengkapnya'"></span>
+                    <svg :class="showMore ? 'rotate-180' : ''" class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </button>
             </div>
 
             <!-- Right Column (2x2 grid) -->
@@ -520,7 +789,7 @@
     </section>
 
     <!-- Categories / Daftar Aset -->
-    <section id="katalog" class="py-16 px-6 bg-gradient-to-b from-transparent via-indigo-950/30 to-purple-950/25">
+    <section id="katalog" class="tab-section py-16 px-6 bg-gradient-to-b from-transparent via-indigo-950/30 to-purple-950/25" :class="activeTab === 'katalog' ? '' : 'mobile-hidden'">
         <div class="max-w-7xl mx-auto">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8 reveal">
                 <div class="max-w-2xl">
@@ -534,49 +803,52 @@
                 </a>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-                @forelse($categories as $category)
-                    @php
-                        $imageName = match(strtolower($category->name)) {
-                            'laptop' => 'laptop_transparent.png',
-                            'wireless' => 'wireless_transparent.png',
-                            'router' => 'router_transparent.png',
-                            'switch' => 'switch_transparent.png',
-                            'kabel lan' => 'kabel_lan_transparent.png',
-                            'lan tester' => 'tester_transparent.png',
-                            'keyboard' => 'keyboard_transparent.png',
-                            default => null
-                        };
-                    @endphp
-                    <div class="group category-card p-6 rounded-[34px] bg-gradient-to-br from-blue-900/50 via-indigo-900/40 to-purple-900/55 border border-indigo-400/20 hover:border-purple-300/60 hover:shadow-2xl hover:shadow-indigo-600/30 transition-all duration-500 reveal flex flex-col items-center text-center" style="transition-delay: {{ ($loop->index % 4) * 100 }}ms">
-                        @if($imageName)
-                            <div class="relative w-full h-28 mb-4 flex items-center justify-center overflow-hidden">
-                                <div class="absolute inset-0 bg-gradient-to-b from-blue-500/10 to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                                <img src="{{ asset('images/inventory/' . $imageName) }}" 
-                                     alt="{{ $category->name }}" 
-                                     class="max-w-[160px] w-full h-full object-contain transform group-hover:scale-105 group-hover:-rotate-2 transition-transform duration-500 drop-shadow-[0_8px_16px_rgba(99,102,241,0.25)]">
-                            </div>
-                        @else
-                            <div class="w-16 h-16 rounded-2xl bg-indigo-900/40 border border-indigo-400/20 flex items-center justify-center mb-4 text-xl group-hover:scale-105 transition-transform duration-500">
-                                📦
-                            </div>
-                        @endif
-                        <h3 class="category-title font-black text-lg text-white group-hover:text-purple-300 transition-colors">{{ $category->name }}</h3>
-                        <p class="category-count text-[11px] font-bold text-indigo-200/60 uppercase tracking-widest mt-2">
-                            {{ $category->assets_count ?? $category->assets()->count() }} Jenis Aset
-                        </p>
-                    </div>
-                @empty
-                    <div class="col-span-full p-10 rounded-[34px] empty-category-card bg-indigo-950/30 border border-indigo-400/15 text-center text-indigo-200/50">
-                        Belum ada kategori aset yang tersedia.
-                    </div>
-                @endforelse
+            <div x-data="{
+                active: {{ intdiv($categories->count(), 2) }},
+                setActive(index) {
+                    this.active = index;
+                }
+            }" class="coverflow-container">
+                <div class="coverflow-track">
+                    @foreach($categories as $index => $category)
+                        @php
+                            $imageName = match(strtolower($category->name)) {
+                                'laptop' => 'laptop_transparent.png',
+                                'wireless' => 'wireless_transparent.png',
+                                'router' => 'router_transparent.png',
+                                'switch' => 'switch_transparent.png',
+                                'kabel lan' => 'kabel_lan_transparent.png',
+                                'lan tester' => 'tester_transparent.png',
+                                'keyboard' => 'keyboard_transparent.png',
+                                default => null
+                            };
+                        @endphp
+                        <div @click="setActive({{ $index }})"
+                             class="coverflow-card"
+                             :style="`transform: translate(-50%, -50%) translateX(calc(${ {{ $index }} - active } * var(--coverflow-gap))) translateZ(${({{ $index }} === active) ? 60 : -Math.abs({{ $index }} - active) * 40}px) rotateY(${({{ $index }} === active) ? 0 : (({{ $index }} - active) > 0 ? -28 : 28)}deg) scale(${({{ $index }} === active) ? 1.15 : Math.max(0.78, 1 - Math.abs({{ $index }} - active) * 0.1)}); opacity: ${({{ $index }} === active) ? 1 : Math.max(0.3, 1 - Math.abs({{ $index }} - active) * 0.28)}; z-index: ${100 - Math.abs({{ $index }} - active)};`">
+                            
+                            @if($imageName)
+                                <div class="relative w-full h-28 mb-3 flex items-center justify-center">
+                                    <img src="{{ asset('images/inventory/' . $imageName) }}" 
+                                         alt="{{ $category->name }}" 
+                                         class="max-w-[110px] w-full h-full object-contain transition-transform duration-500">
+                                </div>
+                            @else
+                                <div class="w-16 h-16 rounded-xl bg-gray-100 flex items-center justify-center mb-3 text-2xl">📦</div>
+                            @endif
+                            <h3 class="font-bold text-[11px] text-gray-800">{{ $category->name }}</h3>
+                            <p class="text-[9px] font-bold text-gray-500 uppercase tracking-widest mt-1">
+                                {{ $category->assets_count ?? $category->assets()->count() }} Aset
+                            </p>
+                        </div>
+                    @endforeach
+                </div>
             </div>
         </div>
     </section>
 
     <!-- Panduan Peminjaman -->
-    <section id="panduan" class="py-16 px-6 bg-gradient-to-b from-purple-950/20 via-indigo-950/30 to-blue-950/25 border-t border-indigo-500/10" x-data="{ active: 1 }">
+    <section id="panduan" class="tab-section py-16 px-6 bg-gradient-to-b from-purple-950/20 via-indigo-950/30 to-blue-950/25 border-t border-indigo-500/10" :class="activeTab === 'panduan' ? '' : 'mobile-hidden'">
         <div class="max-w-7xl mx-auto">
             <div class="text-center max-w-2xl mx-auto mb-10 reveal">
                 <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-indigo-400 mb-2">Panduan Peminjaman</p>
@@ -587,28 +859,28 @@
             <div class="grid sm:grid-cols-2 gap-10 items-start">
                 <!-- Steps Navigation -->
                 <div class="space-y-4">
-                    <button data-step="1" @click="active = 1" :class="active === 1 ? 'step-active border-blue-400/50 bg-gradient-to-r from-blue-900/40 via-indigo-900/30 to-purple-900/20 shadow-lg shadow-blue-600/20 ring-1 ring-blue-500/30' : 'border-indigo-400/15 bg-indigo-950/30 hover:border-blue-400/30 hover:bg-indigo-950/50'" class="w-full text-left p-5 rounded-[34px] border transition-all duration-300 group feature-step-card">
+                    <button data-step="1" @click="panduanActive = 1" :class="panduanActive === 1 ? 'step-active border-blue-400/50 bg-gradient-to-r from-blue-900/40 via-indigo-900/30 to-purple-900/20 shadow-lg shadow-blue-600/20 ring-1 ring-blue-500/30' : 'border-indigo-400/15 bg-indigo-950/30 hover:border-blue-400/30 hover:bg-indigo-950/50'" class="w-full text-left p-5 rounded-[34px] border transition-all duration-300 group feature-step-card">
                         <div class="flex items-center gap-5">
-                            <span :class="active === 1 ? 'text-blue-300' : 'text-blue-400'" class="text-xl font-bold w-8 text-right transition-colors">01</span>
-                            <span :class="active === 1 ? 'text-white' : 'text-slate-300'" class="font-semibold transition-colors">Masuk ke Akun</span>
+                            <span :class="panduanActive === 1 ? 'text-blue-300' : 'text-blue-400'" class="text-xl font-bold w-8 text-right transition-colors">01</span>
+                            <span :class="panduanActive === 1 ? 'text-white' : 'text-slate-300'" class="font-semibold transition-colors">Masuk ke Akun</span>
                         </div>
                     </button>
-                    <button data-step="2" @click="active = 2" :class="active === 2 ? 'step-active border-indigo-400/50 bg-gradient-to-r from-indigo-900/40 via-purple-900/30 to-blue-900/20 shadow-lg shadow-indigo-600/20 ring-1 ring-indigo-500/30' : 'border-indigo-400/15 bg-indigo-950/30 hover:border-indigo-400/30 hover:bg-indigo-950/50'" class="w-full text-left p-5 rounded-[34px] border transition-all duration-300 group feature-step-card">
+                    <button data-step="2" @click="panduanActive = 2" :class="panduanActive === 2 ? 'step-active border-indigo-400/50 bg-gradient-to-r from-indigo-900/40 via-purple-900/30 to-blue-900/20 shadow-lg shadow-indigo-600/20 ring-1 ring-indigo-500/30' : 'border-indigo-400/15 bg-indigo-950/30 hover:border-indigo-400/30 hover:bg-indigo-950/50'" class="w-full text-left p-5 rounded-[34px] border transition-all duration-300 group feature-step-card">
                         <div class="flex items-center gap-5">
-                            <span :class="active === 2 ? 'text-indigo-300' : 'text-indigo-400'" class="text-xl font-bold w-8 text-right transition-colors">02</span>
-                            <span :class="active === 2 ? 'text-white' : 'text-slate-300'" class="font-semibold transition-colors">Pilih Aset</span>
+                            <span :class="panduanActive === 2 ? 'text-indigo-300' : 'text-indigo-400'" class="text-xl font-bold w-8 text-right transition-colors">02</span>
+                            <span :class="panduanActive === 2 ? 'text-white' : 'text-slate-300'" class="font-semibold transition-colors">Pilih Aset</span>
                         </div>
                     </button>
-                    <button data-step="3" @click="active = 3" :class="active === 3 ? 'step-active border-purple-400/50 bg-gradient-to-r from-purple-900/40 via-indigo-900/30 to-blue-900/20 shadow-lg shadow-purple-600/20 ring-1 ring-purple-500/30' : 'border-indigo-400/15 bg-indigo-950/30 hover:border-purple-400/30 hover:bg-indigo-950/50'" class="w-full text-left p-5 rounded-[34px] border transition-all duration-300 group feature-step-card">
+                    <button data-step="3" @click="panduanActive = 3" :class="panduanActive === 3 ? 'step-active border-purple-400/50 bg-gradient-to-r from-purple-900/40 via-indigo-900/30 to-blue-900/20 shadow-lg shadow-purple-600/20 ring-1 ring-purple-500/30' : 'border-indigo-400/15 bg-indigo-950/30 hover:border-purple-400/30 hover:bg-indigo-950/50'" class="w-full text-left p-5 rounded-[34px] border transition-all duration-300 group feature-step-card">
                         <div class="flex items-center gap-5">
-                            <span :class="active === 3 ? 'text-purple-300' : 'text-purple-400'" class="text-xl font-bold w-8 text-right transition-colors">03</span>
-                            <span :class="active === 3 ? 'text-white' : 'text-slate-300'" class="font-semibold transition-colors">Isi Formulir</span>
+                            <span :class="panduanActive === 3 ? 'text-purple-300' : 'text-purple-400'" class="text-xl font-bold w-8 text-right transition-colors">03</span>
+                            <span :class="panduanActive === 3 ? 'text-white' : 'text-slate-300'" class="font-semibold transition-colors">Isi Formulir</span>
                         </div>
                     </button>
-                    <button data-step="4" @click="active = 4" :class="active === 4 ? 'step-active border-blue-400/50 bg-gradient-to-r from-blue-900/40 via-purple-900/30 to-indigo-900/20 shadow-lg shadow-blue-600/20 ring-1 ring-blue-500/30' : 'border-indigo-400/15 bg-indigo-950/30 hover:border-blue-400/30 hover:bg-indigo-950/50'" class="w-full text-left p-5 rounded-[34px] border transition-all duration-300 group feature-step-card">
+                    <button data-step="4" @click="panduanActive = 4" :class="panduanActive === 4 ? 'step-active border-blue-400/50 bg-gradient-to-r from-blue-900/40 via-purple-900/30 to-indigo-900/20 shadow-lg shadow-blue-600/20 ring-1 ring-blue-500/30' : 'border-indigo-400/15 bg-indigo-950/30 hover:border-blue-400/30 hover:bg-indigo-950/50'" class="w-full text-left p-5 rounded-[34px] border transition-all duration-300 group feature-step-card">
                         <div class="flex items-center gap-5">
-                            <span :class="active === 4 ? 'text-blue-300' : 'text-blue-400'" class="text-xl font-bold w-8 text-right transition-colors">04</span>
-                            <span :class="active === 4 ? 'text-white' : 'text-slate-300'" class="font-semibold transition-colors">Tunggu Persetujuan</span>
+                            <span :class="panduanActive === 4 ? 'text-blue-300' : 'text-blue-400'" class="text-xl font-bold w-8 text-right transition-colors">04</span>
+                            <span :class="panduanActive === 4 ? 'text-white' : 'text-slate-300'" class="font-semibold transition-colors">Tunggu Persetujuan</span>
                         </div>
                     </button>
                 </div>
@@ -618,7 +890,7 @@
                     <div class="absolute -top-16 -right-16 w-48 h-48 bg-blue-500/25 rounded-full blur-3xl pointer-events-none"></div>
                     <div class="absolute -bottom-16 -left-16 w-48 h-48 bg-purple-500/25 rounded-full blur-3xl pointer-events-none"></div>
 
-                    <div x-show="active === 1" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0" class="relative z-10">
+                    <div x-show="panduanActive === 1" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0" class="relative z-10">
                         <div class="w-16 h-16 rounded-2xl bg-blue-500/10 text-blue-400 flex items-center justify-center mb-6 border border-blue-500/20">
                             <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
                         </div>
@@ -626,7 +898,7 @@
                         <p class="text-indigo-100/80 leading-relaxed text-base sm:text-lg">Login menggunakan akun siswa atau guru yang sudah terdaftar di sistem. Pastikan informasi login Anda aman dan tidak diberikan kepada orang lain.</p>
                     </div>
 
-                    <div x-show="active === 2" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0" class="relative z-10">
+                    <div x-show="panduanActive === 2" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0" class="relative z-10">
                         <div class="w-16 h-16 rounded-2xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center mb-6 border border-indigo-500/20">
                             <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                         </div>
@@ -634,7 +906,7 @@
                         <p class="text-indigo-100/80 leading-relaxed text-base sm:text-lg">Lihat katalog inventaris, periksa ketersediaan stok, dan pilih peralatan yang ingin dipinjam. Anda dapat menggunakan filter untuk mempercepat pencarian.</p>
                     </div>
 
-                    <div x-show="active === 3" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0" class="relative z-10">
+                    <div x-show="panduanActive === 3" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0" class="relative z-10">
                         <div class="w-16 h-16 rounded-2xl bg-purple-500/10 text-purple-400 flex items-center justify-center mb-6 border border-purple-500/20">
                             <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                         </div>
@@ -642,7 +914,7 @@
                         <p class="text-indigo-100/80 leading-relaxed text-base sm:text-lg">Lengkapi formulir peminjaman dengan memasukkan jumlah, tanggal pengembalian, serta tujuan penggunaan. Unggah foto kondisi awal aset untuk arsip.</p>
                     </div>
 
-                    <div x-show="active === 4" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0" class="relative z-10">
+                    <div x-show="panduanActive === 4" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0" class="relative z-10">
                         <div class="w-16 h-16 rounded-2xl bg-blue-500/10 text-blue-400 flex items-center justify-center mb-6 border border-blue-500/20">
                             <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                         </div>
@@ -655,7 +927,7 @@
     </section>
 
     <!-- Keunggulan Sistem / Tentang Sistem -->
-    <section id="tentang" class="py-16 px-6 bg-gradient-to-b from-indigo-950/25 via-purple-950/20 to-blue-950/25">
+    <section id="tentang" class="tab-section py-16 px-6 bg-gradient-to-b from-indigo-950/25 via-purple-950/20 to-blue-950/25" :class="activeTab === 'tentang' ? '' : 'mobile-hidden'">
         <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-10 lg:gap-12 items-center">
             <div class="max-w-xl reveal-left keunggulan-text">
                 <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-purple-400 mb-2">Tentang Sistem</p>
@@ -663,7 +935,7 @@
                 <p class="text-indigo-100/70 leading-relaxed mb-7">
                     TELAS dirancang khusus untuk kebutuhan inventaris sekolah. Semua proses peminjaman dan pengembalian aset tercatat rapi sehingga pengelolaan sarana prasarana lebih efisien.
                 </p>
-                <div class="space-y-4">
+                <div class="tentang-cards space-y-4">
                     <div class="flex gap-4">
                         <div class="w-10 h-10 rounded-xl bg-purple-500/15 text-purple-300 flex items-center justify-center flex-shrink-0 border border-purple-400/25">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
@@ -707,7 +979,7 @@
     </section>
 
     <!-- Footer -->
-    <footer class="bg-gradient-to-b from-[#080b22] to-purple-950/35 text-indigo-200/70 border-t border-indigo-500/10">
+    <footer class="tab-section bg-gradient-to-b from-[#080b22] to-purple-950/35 text-indigo-200/70 border-t border-indigo-500/10" :class="activeTab === 'tentang' ? '' : 'mobile-hidden'">
         <div class="max-w-7xl mx-auto px-6 py-10 grid md:grid-cols-3 gap-8">
             <div class="reveal">
                 <div class="flex items-center gap-3 mb-3">
